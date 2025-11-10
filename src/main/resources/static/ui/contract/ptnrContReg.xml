@@ -1,0 +1,874 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+    	<w2:type>COMPONENT</w2:type>
+    	<w2:buildDate />
+    	<w2:MSA />
+    	<xf:model>
+    		<w2:dataCollection baseNode="map">
+    			<w2:dataMap baseNode="map" id="dma_contReg" firstSet="true">
+					<w2:keyInfo>
+						<w2:key id="contMsgNo" name="관리번호" dataType="text" />
+						<w2:key id="contNo" name="관련문서번호" dataType="text" />
+						<w2:key id="contSts" name="계약상태" dataType="text" />
+						<w2:key id="contBiz" name="계약업무" dataType="text" />
+						<w2:key id="contKind" name="계약유형" dataType="text" />
+						<w2:key id="autoRenewYn" name="자동연장여부" dataType="text"/>
+						<w2:key id="autoAlarmKind" name="만료통보" dataType="text" />
+						<w2:key id="contSecrty" name="문서 보안등급" dataType="text" />
+						<w2:key id="contSubject" name="계약명" dataType="text" />
+						<w2:key id="contId" name="회사아이디" dataType="text" />
+						<w2:key id="contIdNm" name="경동" dataType="text" />
+						<w2:key id="companyNm" name="경동" dataType="text" />
+						<w2:key id="contBizNo" name="사업자번호" dataType="text" />
+						<w2:key id="contAddress" name="주소" dataType="text" />
+						<w2:key id="contRep" name="대표자" dataType="text" />
+						<w2:key id="contPerson" name="계약담당" dataType="text" />
+						<w2:key id="contPersonNm" name="계약담당" dataType="text" />
+						<w2:key id="contDept" name="담당부서" dataType="text" />
+						<w2:key id="contDeptNm" name="담당부서명" dataType="text" />
+						<w2:key id="contDeptTel" name="부서 전화번호" dataType="text" />
+						<w2:key id="contCurntPerson" name="현재담당" dataType="text" />
+						<w2:key id="contCurntPersonNm" name="현재담당" dataType="text" />
+						<w2:key id="contCenterId" name="지역코드" dataType="text" />
+						<w2:key id="contPartnerId" name="계약 거래처코드" dataType="text" />
+						<w2:key id="contPartnerNm" name="협력업체" dataType="text" />
+						<w2:key id="contPartnerAddr" name="거래처 주소" dataType="text" />
+						<w2:key id="contPartnerZip" name="거래처 우편번호" dataType="text" />
+						<w2:key id="contPartnerRep" name="거래처 대표자" dataType="text" />
+						<w2:key id="contPartnerBizNo" name="거래처 사업자번호" dataType="text" />
+						<w2:key id="contPartnerTel" name="거래처 전화번호" dataType="text" />
+						<w2:key id="contPartnerHp" name="거래처 휴대폰번호" dataType="text" />
+						<w2:key id="contPartnerFax" name="거래처 팩스번호" dataType="text" />
+						<w2:key id="contPartnerBizNm" name="거래처 업종" dataType="text" />
+						<w2:key id="contDay" name="작성일자" dataType="text" />
+						<w2:key id="contFromDay" name="계약기간" dataType="text" />
+						<w2:key id="contToDay" name="계약기간" dataType="text" />
+						<w2:key id="formatContFromDay" name="계약기간" dataType="text" />
+						<w2:key id="formatContToDay" name="계약기간" dataType="text" />
+						<w2:key id="signkeyKd" name="경동 공인인증키" dataType="text" />
+						<w2:key id="signKdEmp" name="경동 인증 담당자" dataType="text" />
+						<w2:key id="signKdDate" name="경동 공인인증일" dataType="text" />
+						<w2:key id="signkeyPartner" name="거래처 공인인증키" dataType="text" />
+						<w2:key id="signPartner" name="인증 거래처코드" dataType="text" />
+						<w2:key id="signPartnerDate" name="거래처 공인인증일" dataType="text" />
+						<w2:key id="signkeyCnclKd" name="경동 공인인증키 취소?" dataType="text" />
+						<w2:key id="signKdCnclEmp" name="경동 취소담당자?" dataType="text" />
+						<w2:key id="signKdCnclDate" name="경동 취소일자" dataType="text" />
+						<w2:key id="signkeyCnclPartner" name="거래처 공인인증키 취소?" dataType="text" />
+						<w2:key id="signCnclPartner" name="취소 거래처코드" dataType="text" />
+						<w2:key id="signCnclPtnrDate" name="취소일자" dataType="text" />
+						<w2:key id="remark" name="비고" dataType="text" />
+						<w2:key id="deleteYn" name="삭제여부" dataType="text" />
+						<w2:key id="updateId" name="수정자" dataType="text" />
+						<w2:key id="updateDate" name="수정일" dataType="text" />
+						<w2:key id="createId" name="등록자" dataType="text" />
+						<w2:key id="createDate" name="등록일" dataType="text" />
+						<w2:key id="docuYn" name="문서여부" dataType="text" defaultValue="N"/>
+						<w2:key id="confirmYn" name="수정가능여부" dataType="text" /> <!-- 수정권한 -->
+						<w2:key id="empNo" name="empNo" dataType="text" /> <!-- 임시로... -->
+						<w2:key id="partnerYn" name="협력사여부" dataType="text" defaultValue="Y"/>
+						<w2:key id="contKdOk" name="contKdOk" dataType="text" />
+						<w2:key id="contPartnerOk" name="contPartnerOk" dataType="text" />
+					</w2:keyInfo>
+				</w2:dataMap>
+				
+				<w2:dataMap baseNode="map" id="dma_contPartnerAuth" firstSet="true">
+					<w2:keyInfo>
+						<w2:key id="contMsgNo" name="관리번호" dataType="text" />
+						<w2:key id="contPartnerId" name="contPartnerId" dataType="text" />
+					</w2:keyInfo>
+				</w2:dataMap>
+				
+				<w2:dataMap baseNode="map" id="dma_search" firstSet="true">
+					<w2:keyInfo>
+						<w2:key id="contMsgNo" name="관리번호" dataType="text" />
+						<w2:key id="partnerId" name="partnerId" dataType="text" /> <!-- 임시로... -->
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="dlt_file" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="clsfct1" name="boardIdx" dataType="text"></w2:column>
+						<w2:column id="clsfct2" name="" dataType="text"></w2:column>
+						<w2:column id="clsfct3" name="" dataType="text"></w2:column>
+						<w2:column id="classType" name="유형(전자계약AA/전자입찰BB/공지사항CC)" dataType="text"></w2:column>
+						<w2:column id="psnr" name="psnr" dataType="text"></w2:column>
+						<w2:column id="floc" name="저장위치" dataType="text"></w2:column>
+						<w2:column id="fname" name="파일명" dataType="text"></w2:column>
+						<w2:column id="deleteYn" name="삭제여부" dataType="text"></w2:column>
+						<w2:column id="createDate" name="등록일" dataType="text"></w2:column>
+						<w2:column id="checkYn" name="checkYn" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="map" id="dma_fileSearch">
+					<w2:keyInfo>
+						<w2:key id="clsfct1" name="clsfct1" dataType="text"></w2:key>
+						<w2:key id="clsfct2" name="clsfct2" dataType="text"></w2:key>
+						<w2:key id="clsfct3" name="clsfct2" dataType="text"></w2:key>
+						<w2:key id="classType" name="classType" dataType="text"></w2:key>
+						<w2:key id="psnr" name="psnr" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+    		</w2:dataCollection>
+    		<w2:workflowCollection />
+    		<xf:submission id="sbm_getContMstDtl" ref="data:json,dma_search" target="data:json,dma_contReg"
+				action="/api/contract/getContMstDtl" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getContMstDtl_submitdone">
+			</xf:submission>
+			<xf:submission id="sbm_getEditPartnerAuth" ref="data:json,dma_search" target='data:json,dma_contPartnerAuth'
+				action="/api/contract/getEditPartnerAuth" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getEditPartnerAuth_submitdone">
+			</xf:submission>
+			<xf:submission id="sbm_saveCertContMst" ref='data:json,{"action":"modified","id":"dma_contReg"}' target=''
+				action="/api/contract/saveCertContMst" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="저장중..." ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_saveCertContMst_submitdone">
+			</xf:submission>
+			<xf:submission id="sbm_saveCancelContMst" ref='data:json,{"action":"modified","id":"dma_contReg"}' target=''
+				action="/api/contract/saveCancelContMst" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="저장중..." ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_saveCancelContMst_submitdone">
+			</xf:submission>
+			<xf:submission id="sbm_getFileList" ref='data:json,dma_fileSearch' target='data:json,dlt_file' action="/api/file/getFileList" method="post"
+				mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="조회중입니다."
+				ev:submit="" ev:submitdone="scwin.sbm_getFileList_submitdone" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+			<xf:submission abortTrigger="" action="/api/file/saveFileList" customHandler="" encoding="UTF-8" errorHandler="" ev:submit=""
+				ev:submitdone="scwin.sbm_saveFile_submitdone" ev:submiterror="" id="sbm_saveFile" instance="" mediatype="application/json" method="post"
+				mode="asynchronous" processMsg="" ref='data:json,dlt_file' replace="" target="">
+			</xf:submission>
+    	</xf:model>
+    	<w2:layoutInfo />
+    	<w2:publicInfo method="" />
+    	<script lazy="false" type="text/javascript"><![CDATA[scwin.param = com.data.getParameter();
+scwin.authenticationResolve = null;
+
+scwin.onpageload = function() {
+
+    if (scwin.param != null) {
+        dma_search.setJSON(scwin.param);
+        com.sbm.execute(sbm_getContMstDtl);
+    }
+
+	var codeOptions = [{ "code": "AABIZK", "compID": "sbx_contKind" },
+                        { "code": "AASTSS", "compID": "sbx_contSts" }];
+	com.data.setElecContCommonCode(codeOptions);
+};
+
+scwin.btn_onclick = function(type) {
+    if (type == "CERT") { // 공인인증
+        scwin.certContract();
+    } else if (type == "CANCEL") { // 계약해지
+        scwin.cancelContract();
+    } else {
+        scwin.print();
+    }
+};
+
+scwin.certContract = function(e) {
+    com.win.confirm("공인인증 하시겠습니까? (사업자공인인증 필수사용)", function(res){
+        if (res.clickValue) {
+
+            if (!validateEmptyDoc) {
+                return;
+            }
+
+            if (!validateEditPartnerAuth) {
+                return;
+            }
+
+            if (dma_contReg.get("contBiz") == "ZZ") {
+                com.win.alert("공인인증이 필요없는 계약서입니다. 계약완료로 진행");
+                return;
+            }
+
+            let valInfo = [ 
+                {id : "contMsgNo", mandatory: true},
+                {id : "contSts", mandatory: true,
+                        valFunc: function (value) {
+                            // B : 당사확인
+                        if (!["B"].includes(value)) {
+                            return "계약서상태가 당사확인 일때만 공인인증 가능합니다.";
+                        }
+                    }
+                }
+            ];
+
+            if (!com.data.validateGroup(tbl_contReg, valInfo)) {
+                return;
+            }
+
+             scwin.authentication()
+                .then(async function(res) {
+                    console.log("첫 번째 시도 res===== ", res);
+                    if (!res || !res.signerDN) {
+                        // 두 번째 시도
+                        console.log("두 번째 번째 시도 res===== ", res);
+                        return scwin.authentication();
+                    }
+                    return res;
+                })
+                .then(async function(res) {
+                    if (!res || !res.signerDN) {
+                        // 두 번째 시도
+                        console.log("세 번째 번째 시도 res===== ", res);
+                        return scwin.authentication();
+                    }
+                    return res;
+                })
+                .then(function(res) {
+                    if (!res || !res.signerDN) {
+                        com.win.alert("공인인증에 실패했습니다.");
+                        return;
+                    }
+                    
+                    // 성공 시 처리
+                    dma_contReg.set("signPartnerDate", res.certi_dt);
+                    dma_contReg.set("signkeyPartner", res.signerDN);
+                    com.sbm.execute(sbm_saveCertContMst);
+                })
+                .catch(function(error) {
+                    console.error("인증 처리 중 오류 발생:", error);
+                    com.win.alert("인증 처리 중 오류가 발생했습니다.");
+                });
+            
+        }
+    });
+};
+
+scwin.sbm_saveCertContMst_submitdone = function(e) {
+    if (e.responseJSON.result.STATUS == "F") {
+        com.win.alert("등록된 공인인증서가 아닙니다. 공인인증서 등록하고 사용여부를 확인하세요.");
+    } else {
+        com.win.alert("공인인증이 정상처리되었습니다.");
+        com.sbm.execute(sbm_getContMstDtl);
+    }
+};
+
+scwin.cancelContract = function(e) {
+    com.win.confirm("계약해지 하시겠습니까? (사업자공인인증 필수사용)", function(res){
+        if (res.clickValue) {
+
+             if (!validateEmptyDoc) {
+                return;
+            }
+
+            if (!validateEditPartnerAuth) {
+                return;
+            }
+
+            let valInfo = [ 
+                {id : "contMsgNo", mandatory: true},
+                {id : "contSts", mandatory: true,
+                    valFunc: function (value) {
+                        // E : 당사계약해지
+                    if (!["E"].includes(value)) {
+                        return "당사계약해지 상태일때만 가능합니다." + dma_contReg.get("contMsgNo");
+                    }
+                }
+            }];
+
+            if (!com.data.validateGroup(tbl_contReg, valInfo)) {
+                return;
+            }
+
+             scwin.authentication()
+                .then(async function(res) {
+                    console.log("첫 번째 시도 res===== ", res);
+                    if (!res || !res.signerDN) {
+                        // 두 번째 시도
+                        console.log("두 번째 번째 시도 res===== ", res);
+                        return scwin.authentication();
+                    }
+                    return res;
+                })
+                .then(async function(res) {
+                    if (!res || !res.signerDN) {
+                        // 두 번째 시도
+                        console.log("세 번째 번째 시도 res===== ", res);
+                        return scwin.authentication();
+                    }
+                    return res;
+                })
+                .then(function(res) {
+                    if (!res || !res.signerDN) {
+                        com.win.alert("공인인증에 실패했습니다.");
+                        return;
+                    }
+                    
+                    // 성공 시 처리
+                    dma_contReg.set("signCnclPtnrDate", res.certi_dt);
+                    dma_contReg.set("signkeyCnclPartner", res.signerDN);
+
+                    com.sbm.execute(sbm_saveCancelContMst);
+                })
+                .catch(function(error) {
+                    console.error("인증 처리 중 오류 발생:", error);
+                    com.win.alert("인증 처리 중 오류가 발생했습니다.");
+                });
+        }
+    });
+};
+
+scwin.sbm_saveCancelContMst_submitdone = function(e) {
+    if (e.responseJSON.dma_contReg.STATUS == "F") {
+        com.win.alert("등록된 공인인증서가 아닙니다. 공인인증서 등록하고 사용여부를 확인하세요.");
+    } else {
+        com.win.alert("계약해지가 정상처리되었습니다.");
+        com.sbm.execute(sbm_getContMstDtl);
+    }
+};
+
+scwin.print = function(e) {
+    com.win.confirm("계약서를 출력 하시겠습니까?", function(res){
+        if (res.clickValue) {
+
+            if (dma_contReg.get("contSts") != "D") {
+                com.win.alert("계약완료 상태 일때만 출력가능합니다.");
+                return;
+            }
+
+            if (dma_contReg.get("contBiz") == "SD") {
+                showOnPopup({                    
+                        data : {
+                            id : 'EC_'+ 'SDREPORT',
+                            ozrParam : {
+                                'data' : dlt_file.getAllJSON(),
+                                'info' : dma_contReg.getJSON()
+                            },
+                        }
+                    });
+            } else {
+                showOnPopup({                    
+                        data : {
+                            id : 'EC_'+ 'ZZREPORT',
+                            ozrParam : {
+                                'data' : dlt_file.getAllJSON(),
+                                'info' : dma_contReg.getJSON()
+                            },
+                        }
+                    });
+            }
+        }
+    });
+}
+
+const showOnPopup = function(option) {
+    // SNOP 개발 SSL 반영으로 인해 SRM 운영 OZ Viewer로 사용하기로 협의함(김소형 매니저)_2024.05.13
+    // const url = 'http://172.28.52.11:8080/oz80/sample/viewer.jsp';
+    const url = 'https://srmozr.kdiwin.com/oz80/sample/viewer.jsp';
+    /* const url = globalScope.activeProfile === 'prod'?
+            'https://srmozr.kdiwin.com/oz80/sample/viewer.jsp'
+            :'http://172.28.52.11:8080/oz80/sample/viewer.jsp';
+    */
+    return new Promise(resolve => {
+        let popWidth = option.width || 600; // 창의 가로 길이
+        let popHeight = option.height || 430; // 창의 세로 길이
+        let winHeight = document.body.clientHeight; // 현재창의 높이
+        let winWidth = document.body.clientWidth; // 현재창의 너비
+        let winX = window.screenLeft; // 현재창의 x좌표
+        let winY = window.screenTop; // 현재창의 y좌표
+        let popX = winX + (winWidth - popWidth) / 2;
+        let popY = winY + (winHeight - popHeight) / 2;
+        const form = document.createElement('form');
+        Object.keys(option.data).forEach(key => {
+            const elem = document.createElement('input');
+            elem.name = key;
+            elem.value = option.data[key] instanceof Object ? JSON.stringify(option.data[key]) : option.data[key];
+            form.appendChild(elem);
+        });
+        const popup = window.open(
+                "",
+                "popupForReport",
+                "width=" +
+                popWidth +
+                "px,height=" +
+                popHeight +
+                "px,top=" +
+                popY +
+                ",left=" +
+                popX +
+                ",menubar=no, toolbar=no, location=no, status=no, scrollbars=1"
+        );
+        form.style.display = 'none';
+        form.method = 'post';
+        form.action = url;
+        form.target = 'popupForReport';
+        document.body.appendChild(form);
+        form.submit();
+        setTimeout(function() {
+            form.remove();
+        }, 2000);
+    })
+};
+
+function validateEmptyDoc() {
+    if (com.util.isEmpty(dma_contReg.get("contMsgNo"))){
+        com.win.alert("계약관리번호가 없습니다");
+        return false;
+    }
+    return true;
+}
+
+function validateEditPartnerAuth() {
+    com.sbm.execute(sbm_getEditPartnerAuth);
+}
+
+
+scwin.sbm_getEditPartnerAuth_submitdone = function(e) {
+    if (dma_contPartnerAuth.get("contPartnerId") != gcm.user.partnerCd) {
+            com.win.alert("계약서 파트너사만 권한이 있습니다.");
+            return false;         
+    }
+    return true;
+}
+
+
+scwin.authentication = function(param) {
+    return new Promise(function(resolve) {
+        scwin.authenticationResolve = resolve;
+        let popup = window.open('', 'popupChk', 'width=500, height=700, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no');
+
+        try {
+            popup.focus();
+            
+            let form = document.createElement('form');
+            form.method = 'post';
+            form.action = "https://auth2.kdiwin.com/MagicLine4Web/MagicLine4Web/Certification.jsp";
+            form.target = 'popupChk';
+
+            let inputs = [
+                { name: 'vendorCD', value: gcm.user.partnerCd }, // 회사코드 필수 (이게 없으면 폐기라고 나옴)
+                { name: 'CONTENT_NO', value: "" }, // 계약관리번호
+                { name: 'CONTENT_TYPE', value: "" }, // 계약업무
+                { name: 'actionURL', value: `${location.origin}/chk_sdr_success` } // TODO: 운영서버 주소로 변경해야함
+            ];
+
+            inputs.forEach((item) => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = item.name;
+                input.value = item.value;
+                form.appendChild(input);
+            });
+
+            // 로깅
+            console.log('=== Form HTML ===');
+            console.log(form.outerHTML);
+
+
+            document.body.appendChild(form);
+            form.submit();
+            form.parentElement.removeChild(form);
+
+            window.removeEventListener('message', scwin.authenticationCallback);
+            window.addEventListener('message', scwin.authenticationCallback);
+
+        } catch (e) {
+            popup.close();
+            com.win.alert("팝업이 차단되었습니다.차단을 해제하고 다시 시도하시거나,직접 열기 버튼을 클릭하여 진행해 주세요." + e.message);
+            resolve(null);
+        }
+    });
+}
+
+scwin.authenticationCallback = function(res) {
+    console.log("just res ====", res);
+    scwin.authenticationResolve(res.data);
+};
+
+scwin.sbm_getContMstDtl_submitdone = function(e) {
+    if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+        if (dma_contReg.get("contMsgNo")) {
+            dma_fileSearch.set("clsfct1", dma_contReg.get("contMsgNo"));
+            dma_fileSearch.set("classType", "AA");
+
+            com.sbm.execute(sbm_getFileList);
+        }
+    }
+};
+
+scwin.grd_file_oncelldblclick = function(row,col,colId) {
+    let rowObject = this.getRowJSON(row);    
+
+    if (colId == "fname") {
+        if (rowObject.floc && rowObject.fname) {
+            let downloadUrl = gcm.CONTEXT_PATH + "/api/file/download" + 
+                            "?filePath=" + encodeURIComponent(rowObject.floc) + 
+                            "&fileName=" + encodeURIComponent(rowObject.fname);
+
+            // 새 창에서 다운로드
+            window.open(downloadUrl, '_blank');
+
+            dlt_file.setCellData(row, "checkYn", "Y");
+            com.sbm.execute(sbm_saveFile);
+        } else {
+            com.win.alert("파일 정보가 올바르지 않습니다.");
+        }
+    }
+};
+]]></script>
+    	<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+    	<!-- <w2:require as="udc_fileMultiUploadBasic" type="page" variableClone="true" src="/cm/udc/fileMultiUploadBasic.xml"></w2:require> -->
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    	
+    <xf:group id="" class="sub_contents flex_gvw"><xf:group style="" id="" class="table-head">
+    		<xf:group style="" id="" class="right">
+    			<xf:trigger ev:onclick="scwin.btn_onclick('CERT')" style="" id="" type="button" class="btn_cm ico-auth">
+    				<xf:label><![CDATA[공인인증]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger ev:onclick="scwin.btn_onclick('CANCEL')" style="" id="" type="button" class="btn_cm ico-end">
+    				<xf:label><![CDATA[계약해지]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger ev:onclick="scwin.btn_onclick('PRINT')" style="" id="" type="button" class="btn_cm ico-print">
+    				<xf:label><![CDATA[]]></xf:label>
+    			</xf:trigger>
+    		</xf:group>
+    	</xf:group>
+    	<xf:group style="margin-bottom:30px;" id="tbl_contReg" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="관리 번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class="" ref="data:dma_contReg.contMsgNo" readOnly="true" mandatory="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="경동"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class="" ref="data:dma_contReg.contIdNm" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="사업자번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contBizNo" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="대표자"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contRep" readOnly="true"></xf:input>
+    				</xf:group>
+    			</xf:group>
+
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약유형"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 ref="data:dma_contReg.contKind" submenuSize="auto" appearance="minimal"
+    						disabledClass="w2selectbox_disabled" disabled="true" style="width:100%;" allOption="" id="sbx_contKind"
+    						direction="auto" mandatory="true" chooseOption="true" chooseOptionLabel="없음">
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약상태"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 ref="data:dma_contReg.contSts" submenuSize="auto" appearance="minimal"
+    						disabledClass="w2selectbox_disabled" disabled="true" style="width:100%;" allOption="" id="sbx_contSts"
+    						direction="auto" mandatory="true" chooseOption="true" chooseOptionLabel="없음">
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="주소"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contAddress" readOnly="true"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group><xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="협력사"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="" class="search-inp">
+    						<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerNm" readOnly="true"></xf:input>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="대표자"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerRep" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="사업자번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerBizNo" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="업종"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerBizNm" readOnly="true"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="주소"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerAddr" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="우편번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerZip" readOnly="true"></xf:input>
+    				</xf:group>
+
+    				<xf:group style="" class="" tagname="th">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<w2:textbox id="" label="전화" style="" tagname="span"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" class="">
+    					<w2:attributes></w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerTel" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" class="">
+    					<w2:attributes></w2:attributes>
+    					<w2:textbox id="" label="HP" style="" tagname="span"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" class="">
+    					<w2:attributes></w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contPartnerHp" readOnly="true"></xf:input>
+    				</xf:group></xf:group>
+    		</xf:group>
+    	</xf:group><xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약담당"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contCurntPersonNm" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="전화"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contDeptTel" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="지역"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contCenterId" readOnly="true"></xf:input>
+    				</xf:group>
+    				<xf:group style="" class="" tagname="td">
+	    				<w2:attributes>
+		    				<w2:colspan>2</w2:colspan>
+		    				<w2:rowspan>1</w2:rowspan>
+	    				</w2:attributes>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox id="" label="계약명" style="" tagname="span"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>7</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contSubject" readOnly="true"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group><xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="작성일자"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contDay" readOnly="true" displayFormat="####-##-##"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약기간"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>5</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="" class="flex gap10">
+    						<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contFromDay" readOnly="true" displayFormat="####-##-##"></xf:input>
+    						<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.contToDay" readOnly="true" displayFormat="####-##-##"></xf:input>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="비고"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="" >
+    					<w2:attributes>
+    						<w2:colspan>7</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;" ref="data:dma_contReg.remark" readOnly="true"></xf:input>
+    				</xf:group>
+
+    			</xf:group>
+    		</xf:group>
+
+
+    	</xf:group><xf:group id="" class="wrap-type2">
+    		<xf:group style="height:400px;" id="" class="tab-type2">
+	    		<w2:gridView adaptive="" adaptiveThreshold="" autoFit="allColumn" captionTitle="" checkReadOnlyOnCut="" class=""
+						dataList="data:dlt_file" focusMode="row" id="grd_file" keepDefaultColumnWidth="true"
+						rowStatusHeaderValue="상태" rowStatusVisible="false" rowStatusWidth="" style="height:243px;" tooltipDisplay="true"
+						visibleRowNum="3" ev:oncelldblclick="scwin.grd_file_oncelldblclick">
+						<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header style="" id="header1">
+							<w2:row style="" id="row1">
+								<w2:column width="100" inputType="text" style="" id="column2" value="협력사확인여부" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+								<w2:column width="70" inputType="text" style="" id="column1" value="파일명" displayMode="label"></w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody style="" id="gBody1">
+							<w2:row style="" id="row2">								
+								<w2:column blockSelect="false" checkboxLabel="선택" displayMode="label" id="checkYn" inputType="checkbox"
+									removeBorderStyle="false" style="" value="" width="70" valueType="other" trueValue="Y" escapeFormatter="" falseValue="N" readOnly="true">
+								</w2:column>
+								<w2:column width="70" inputType="text" style="" id="fname" value="" displayMode="label" textAlign="left" readOnly="true"></w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+	    		<w2:textbox class="desc1" id="" label="※ 인감이 날인된 계약서를 스캐닝한 PDF 파일로 등록하시기 바랍니다. (공인인증을 통하여 체결되는 전자계약서는 제외)" style="margin-top:5px;"></w2:textbox>
+    		</xf:group>
+    	</xf:group></xf:group></body>
+</html>

@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+    	<w2:type>COMPONENT</w2:type>
+    	<w2:buildDate />
+    	<w2:MSA />
+    	<xf:model>
+    		<w2:dataCollection baseNode="map">
+    			<w2:dataList baseNode="list" repeatNode="map" id="dataList1" saveRemovedData="true">
+    				<w2:columnInfo>
+    					<w2:column id="col1" name="" dataType="text"></w2:column>
+    					<w2:column id="col2" name="사번" dataType="text"></w2:column>
+    					<w2:column id="col3" name="성명" dataType="text"></w2:column>
+    					<w2:column id="col4" name="부서" dataType="text"></w2:column>
+    				</w2:columnInfo>
+    				<w2:data use="true">
+    					<w2:row>
+    						<col2><![CDATA[사번입니다]]></col2>
+    						<col3><![CDATA[홍길동]]></col3>
+    						<col4><![CDATA[마케팅팀]]></col4>
+    					</w2:row>
+    					<w2:row>
+    						<col2><![CDATA[사번입니다]]></col2>
+    						<col3><![CDATA[홍길동2]]></col3>
+    						<col4><![CDATA[마케팅팀]]></col4>
+    					</w2:row>
+    					<w2:row>
+    						<col2><![CDATA[사번입니다]]></col2>
+    						<col3><![CDATA[홍길동3]]></col3>
+    						<col4><![CDATA[마케팅팀]]></col4>
+    					</w2:row>
+    					<w2:row>
+    						<col2><![CDATA[사번입니다]]></col2>
+    						<col3><![CDATA[홍길동4]]></col3>
+    						<col4><![CDATA[마케팅팀]]></col4>
+    					</w2:row>
+    				</w2:data>
+    			</w2:dataList>
+    		</w2:dataCollection>
+    		<w2:workflowCollection />
+    	</xf:model>
+    	<w2:layoutInfo />
+    	<w2:publicInfo method="" />
+    	<script lazy="false" type="text/javascript"><![CDATA[
+scwin.onpageload = function() {
+	
+};
+]]></script>
+    	<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+    	<w2:require as="udc_fileMultiUploadBasic2" type="page" variableClone="true" src="/cm/udc/fileMultiUploadBasic2.xml"></w2:require>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    	
+    <xf:group id="" class="sub_contents flex_gvw"><xf:group style="" id="" class="table-head">
+    		<xf:group style="" id="" class="right">
+    			<xf:trigger ev:onclick="scwin.btn_cancelGrp_onclick" style="" id="" type="button" class="btn_cm ico-auth">
+    				<xf:label><![CDATA[공인인증]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger ev:onclick="scwin.btn_cancelGrp_onclick" style="" id="" type="button" class="btn_cm ico-end">
+    				<xf:label><![CDATA[계약해지]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger ev:onclick="scwin.btn_cancelGrp_onclick" style="" id="" type="button" class="btn_cm ico-print">
+    				<xf:label><![CDATA[]]></xf:label>
+    			</xf:trigger>
+
+    		</xf:group>
+    	</xf:group><xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="관리 번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class=""></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="경동"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class=""></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="사업자번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="대표자"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    			</xf:group>
+
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약유형"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 ref="" submenuSize="auto" appearance="minimal" disabledClass="w2selectbox_disabled" chooseOption="" disabled="false" style="width:100%;" allOption="" id="" direction="auto">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[선택]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약상태"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class=""></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="주소"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group><xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="협력사"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="" class="search-inp">
+    						<xf:input style="width:100%;" id="" class=""></xf:input>
+    						<xf:trigger type="button" style="" id="" class="btn-pop">
+    							<xf:label><![CDATA[]]></xf:label>
+    						</xf:trigger>
+    					</xf:group></xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="대표자"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class=""></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="사업자번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="업종"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="주소"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="우편번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class=""></xf:input>
+    				</xf:group>
+
+    				<xf:group style="" class="" tagname="th">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<w2:textbox id="" label="전화" style="" tagname="span"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" class="">
+    					<w2:attributes></w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" class="">
+    					<w2:attributes></w2:attributes>
+    					<w2:textbox id="" label="HP" style="" tagname="span"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" class="">
+    					<w2:attributes></w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group></xf:group>
+    		</xf:group>
+    	</xf:group><xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약담당"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class=""></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="전화"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="" class=""></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="지역"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group class="search-inp" id="" style="">
+    						<xf:input class="" id="" style="width:100%;"></xf:input>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group style="" class="" tagname="td">
+    				<w2:attributes><w2:colspan>2</w2:colspan><w2:rowspan>1</w2:rowspan></w2:attributes></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox id="" label="계약명" style="" tagname="span"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>7</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group><xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="작성일자"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<w2:inputCalendar style="width:100%;" id="" calendarValueType="yearMonthDate"></w2:inputCalendar>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="계약기간"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>5</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="" class="flex gap10">
+    						<w2:udc_fromToCalendar refStDt="" refDataMap="" style="" id="" refEdDt=""></w2:udc_fromToCalendar>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="비고"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>7</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:60%;" id="" class=""></xf:input>
+    				</xf:group>
+
+    			</xf:group>
+    		</xf:group>
+
+
+    	</xf:group><xf:group id="" class="wrap-type2">
+    		<xf:group style="" id="" class="tab-type2">
+    		<w2:tabControl alwaysDraw="false" style="" id="">
+    				<w2:tabs disabled="false" style="" id="tabs1" label="하도급"></w2:tabs>
+    				<w2:content src="/ui/PUB/ctrRegTab2.xml" alwaysDraw="false" style="height:170px" id="content1"></w2:content>
+    				<w2:tabs disabled="false" style="" id="tabs2" label="비하도급"></w2:tabs>
+    				<w2:content src="/ui/PUB/ctrRegTab2.xml" alwaysDraw="false" style="height:170px" id="content2"></w2:content>
+    				<w2:tabs disabled="false" style="" id="tabs3" label="업로드"></w2:tabs>
+    				<w2:content src="/ui/PUB/ctrRegTab2.xml" alwaysDraw="false" style="height:170px" id="content3"></w2:content>
+    			</w2:tabControl></xf:group>
+    	</xf:group></xf:group></body>
+</html>

@@ -1,0 +1,155 @@
+server:
+  port: 443
+  servlet:
+    context-path: /
+    session:
+      timeout: 1800
+      cookie:
+        name: KDEC-JSESSIONID
+  ssl:
+    enabled: true
+    key-store-password: kdadmin123
+    key-store-type: JKS
+    key-store: classpath:Wildcard.kdiwin.com_jks.jks
+
+spring:
+  cache:
+    type: none
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+    jpa:
+      properties:
+        hibernate:
+          globally_quoted_identifiers: true
+          format_sql: true
+      hibernate:
+        naming:
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  profiles:
+    active: prod
+    include:
+      - websquare-config
+      - database-db
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-store: true
+  mail:
+    host: 128.5.0.152
+    port: 25
+    username: noreply@kdemail.com
+    password: 5ldh=7&ko@4j
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+              enable: false
+  batch:
+    job:
+      enabled: false
+    main:
+      allow-bean-definition-overriding: true
+    jdbc:
+      initialize-schema: never
+#  servlet:
+#    multipart:
+#      max-file-size: 10MB
+#      max-request-size: 10MB
+
+security:
+  filter:
+    url-exclusion-list: /,/login,/signup
+
+jwt:
+  secret:
+    key: q0MlCBTUoJvad19PvrRehrA/jI3DpMBRcty5sol5UCc=
+  tokenValidityInSeconds: 3600
+
+kakao:
+  address:
+    api:
+      key: KakaoAK ffce605ae9aabe6f57fea90f6881cf74
+
+custom:
+  mail:
+    url: http://gqms.kdiwin.com/
+    from: contract-admin@kdiwin.com
+crypto:
+  secretkey: 12345678901234567890123456789012
+  iv: 1234567890abcdef
+  username: kdiwin
+  password: kdiwin1!
+
+api:
+  key:
+    groupware:
+      cont: 8547bdbd2fec416e92277b53b2f499b2			   
+
+mngaccountvalid: false			  
+#
+#jasypt:
+#  encryptor:
+#    bean: jasyptStringEncryptor
+#    password: jonsoft
+#    algorithm: PBEWithMD5AndDES
+#
+#---
+#spring:
+#  config:
+#    activate:
+#      on-profile:
+#        - test
+#        - local
+#
+#apiurl:
+#  dyerp:
+#    salesorder:
+#      add: http://14.51.248.71:8299/wisen.dymif/webSvc/wisen/mif/control/Z_JJ_SCM_SALES_ORDER_SC
+#      delete: http://14.51.248.71:8299/wisen.dymif/webSvc/wisen/mif/control/Z_JJ_SCM_SALES_ORDER_DELETE_SC
+#    mfgplan:
+#      add: http://14.51.248.71:8299/wisen.dymif/webSvc/wisen/mif/control/Z_PP_JPLAN_SCHEDULE_SC
+#
+#logging:
+#  level:
+#    com.jns.scmppmng: debug
+#    jdbc:
+#      audit: OFF
+#      resultset: OFF
+#      resultsettable: OFF
+#      sqlonly: OFF
+#      sqltiming: INFO
+#      connection: OFF
+#
+#---
+#spring:
+#  config:
+#    activate:
+#      on-profile:
+#        - dev
+#
+#---
+#spring:
+#  config:
+#    activate:
+#      on-profile:
+#        - stg
+#
+#---
+#spring:
+#  config:
+#    activate:
+#      on-profile:
+#        - prod
+#
+#apiurl:
+#  dyerp:
+#    salesorder:
+#      add: http://14.51.248.77:8299/wisen.dymif/webSvc/wisen/mif/control/Z_JJ_SCM_SALES_ORDER_SC
+#      delete: http://14.51.248.77:8299/wisen.dymif/webSvc/wisen/mif/control/Z_JJ_SCM_SALES_ORDER_DELETE_SC
+#    mfgplan:
+#      add: http://14.51.248.77:8299/wisen.dymif/webSvc/wisen/mif/control/Z_PP_JPLAN_SCHEDULE_SC

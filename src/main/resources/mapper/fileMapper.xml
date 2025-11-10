@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.common.mapper.FileMapper">
+
+    <select id="selectFileList" resultType="FileDto">
+		/* FileMapper.selectFileList */
+        SELECT 
+		    CLSFCT1 AS clsfct1,
+		    CLSFCT2 AS clsfct2,
+		    CLSFCT3 AS clsfct3,
+		    CLASS AS classType,
+		    PSNR AS psnr,
+		    FLOC AS floc,
+		    FNAME AS fname,
+		    DELETE_YN AS deleteYn,
+		    CREATEDATE AS createDate,
+		    CHECKYN AS checkYn
+		FROM T_COM_FILEUPLOAD
+		WHERE 1=1
+			AND DELETE_YN != 'Y'
+		<if test="clsfct1 != null and clsfct1 != ''">
+			AND CLSFCT1 = #{clsfct1}
+		</if>
+		<if test="clsfct2 != null and clsfct2 != ''">
+			AND CLSFCT2 = #{clsfct2}
+		</if>
+		<if test="clsfct3 != null and clsfct3 != ''">
+			AND CLSFCT3 = #{clsfct3}
+		</if>
+		<if test="classType != null and classType != ''">
+			AND CLASS = #{classType}
+		</if>
+		<if test="floc != null and floc != ''">
+			AND FLOC = #{floc}
+		</if>
+		<if test="psnr != null and psnr != ''">
+			AND PSNR = #{psnr}
+		</if>
+    </select>
+
+	<select id="selectFileInfo" resultType="FileDto">
+		/* FileMapper.selectFileInfo */
+		SELECT TOP 1
+			CLSFCT1 AS clsfct1,
+			CLSFCT2 AS clsfct2,
+			CLSFCT3 AS clsfct3,
+			CLASS AS classType,
+			PSNR AS psnr,
+			FLOC AS floc,
+			FNAME AS fname,
+			DELETE_YN AS deleteYn,
+			CREATEDATE AS createDate,
+			CHECKYN AS checkYn
+		FROM T_COM_FILEUPLOAD
+		WHERE FLOC = #{floc}
+			AND DELETE_YN != 'Y'
+	</select>
+    
+    <insert id="insertFile">
+		/* FileMapper.insertFile */
+		<if test="floc != null and floc != '' and fname != null and fname != ''">
+    	INSERT INTO
+		T_COM_FILEUPLOAD (
+				CLSFCT1,
+				CLSFCT2,
+				CLSFCT3,
+				CLASS,
+				PSNR,
+				FLOC,
+				FNAME,
+				DELETE_YN,
+				CREATEDATE,
+				CHECKYN
+			)
+			VALUES (
+				#{clsfct1},
+				#{clsfct2},
+				#{clsfct3},
+				#{classType},
+				#{psnr},
+				#{floc},
+				#{fname},
+				'N',
+				GETDATE(),
+				#{checkYn}
+			)
+		</if>
+    </insert>
+    
+    <update id="updateFile">
+		/* FileMapper.updateFile */
+        UPDATE T_COM_FILEUPLOAD
+        SET
+            CHECKYN = #{checkYn}
+        WHERE 
+            CLSFCT1 = #{clsfct1} 
+				AND CLSFCT2 = #{clsfct2}
+				AND CLSFCT3 = #{clsfct3}
+				AND CLASS = #{classType}
+				AND PSNR = #{psnr}
+    </update>
+
+	<update id="deleteFile">
+		/* FileMapper.deleteFile */
+		UPDATE T_COM_FILEUPLOAD
+		SET
+			DELETE_YN = 'Y'
+		WHERE
+			CLSFCT1 = #{clsfct1}
+				AND CLSFCT2 = #{clsfct2}
+				AND CLSFCT3 = #{clsfct3}
+				AND CLASS = #{classType}
+				AND PSNR = #{psnr}
+				AND FLOC = #{floc}
+	</update>
+
+	<select id="selectBidFileInfo" resultType="FileDto">
+		/* FileMapper.selectBidFileInfo */
+		SELECT TOP 1
+			CLSFCT1 AS clsfct1,
+			CLSFCT2 AS clsfct2,
+			CLSFCT3 AS clsfct3,
+			CLASS AS classType,
+			PSNR AS psnr,
+			FLOC AS floc,
+			FNAME AS fname,
+			DELETE_YN AS deleteYn,
+			CREATEDATE AS createDate
+		FROM T_BID_FILEUPLOAD
+		WHERE FLOC = #{floc}
+			AND DELETE_YN != 'Y'
+	</select>
+
+
+	<insert id="insertBidFile">
+		/* FileMapper.insertBidFile */
+		INSERT INTO
+			T_BID_FILEUPLOAD (
+				CLSFCT1,
+				CLSFCT2,
+				CLSFCT3,
+				CLASS,
+				PSNR,
+				FLOC,
+				FNAME,
+				DELETE_YN,
+				CREATEDATE
+			)
+			VALUES (
+				#{clsfct1},
+				#{clsfct2},
+				#{clsfct3},
+				#{classType},
+				#{psnr},
+				#{floc},
+				#{fname},
+				#{deleteYn},
+				GETDATE()
+			)
+	</insert>
+
+	<update id="updateBidFile">
+		/* FileMapper.updateBidFile */
+		UPDATE T_BID_FILEUPLOAD
+			SET
+				FLOC = #{floc},
+				FNAME = #{fname},
+				DELETE_YN = #{delYn}
+		WHERE
+			CLSFCT1 = #{clsfct1}
+			AND CLSFCT2 = #{clsfct2}
+			AND CLSFCT3 = #{clsfct3}
+			AND CLASS = #{classType}
+			AND PSNR = #{psnr}
+	</update>
+
+	<update id="deleteBidFile">
+		/* FileMapper.deleteBidFile */
+		UPDATE T_BID_FILEUPLOAD
+			SET
+				DELETE_YN = 'Y'
+		WHERE
+			CLSFCT1 = #{clsfct1}
+			AND CLSFCT2 = #{clsfct2}
+			AND CLSFCT3 = #{clsfct3}
+			AND CLASS = #{classType}
+			AND PSNR = #{psnr}
+			AND FLOC = #{floc}
+	</update>
+
+	<update id="mergeFile">
+		/* FileMapper.mergeFile */
+		<if test="floc != null and floc != '' and fname != null and fname != ''">
+			MERGE INTO T_COM_FILEUPLOAD AS target
+			USING (
+			SELECT
+			#{clsfct1} AS CLSFCT1,
+			#{clsfct2} AS CLSFCT2,
+			#{clsfct3} AS CLSFCT3,
+			#{classType} AS CLASS,
+			#{psnr} AS PSNR,
+			#{floc} AS FLOC,
+			#{fname} AS FNAME,
+			#{checkYn} AS CHECKYN
+			) AS source
+			ON (
+			target.CLSFCT1 = source.CLSFCT1
+			AND target.CLSFCT2 = source.CLSFCT2
+			AND target.CLSFCT3 = source.CLSFCT3
+			AND target.CLASS = source.CLASS
+			AND target.PSNR = source.PSNR
+			AND target.FLOC = source.FLOC
+			AND target.FNAME = source.FNAME
+			)
+			WHEN NOT MATCHED THEN
+			INSERT (
+			CLSFCT1,
+			CLSFCT2,
+			CLSFCT3,
+			CLASS,
+			PSNR,
+			FLOC,
+			FNAME,
+			DELETE_YN,
+			CREATEDATE,
+			CHECKYN
+			)
+			VALUES (
+			source.CLSFCT1,
+			source.CLSFCT2,
+			source.CLSFCT3,
+			source.CLASS,
+			source.PSNR,
+			source.FLOC,
+			source.FNAME,
+			'N',
+			GETDATE(),
+			source.CHECKYN
+			)
+			WHEN MATCHED THEN
+			UPDATE SET
+			DELETE_YN = 'N',
+			CREATEDATE = GETDATE(),
+			CHECKYN = source.CHECKYN;
+		</if>
+	</update>
+</mapper>

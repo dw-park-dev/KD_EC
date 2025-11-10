@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.login.mapper.UserMapper">
+
+    <select id="findByUsername" resultType="User">
+        SELECT
+            M.MEMBER_ID as username,
+            M.PASSWORD as loginPwd,
+            M.MEMBER_NM as memberNm,
+            M.PHONE_NO as phoneNo,
+            M.PARTNER_CD as partnerCd,
+            M.PARTNER_NM as partnerNm,
+            M.DEPT_CD as deptCd,
+            M.DEPT_NM as deptNm,
+            M.JOIN_STATUS_CD as joinStatusCd,
+            M.KD_EMP_YN as kdEmpYn,
+            M.MAIN_LAYOUT_CD as mainLayoutCd,
+            D.COMPANYCD AS companyId,
+            D.COMPANYNM AS companyNm
+        FROM EC_MEMBER M
+        LEFT JOIN T_COM_DEPT D ON D.DEPTCD = M.DEPT_CD
+        WHERE MEMBER_ID = #{username}
+    </select>
+
+    <select id="findAuthoritiesByUsername" resultType="string">
+        SELECT AUTHORITY_CD
+        FROM EC_MEMBER_AUTHORITY
+        WHERE MEMBER_ID = #{username}
+    </select>
+
+    <select id="checkOtpRequired" resultType="Integer">
+        SELECT CASE
+        WHEN LAST_VERIFY_DAY = #{today} THEN 0
+        ELSE 1
+        END AS OTP_REQUIRED
+        FROM EC_LOGIN_OTP
+        WHERE MEMBER_ID = #{username}
+        AND DEVICE_ID = #{deviceId}
+    </select>
+
+    <insert id="insertOTP">
+        MERGE INTO EC_LOGIN_OTP AS A
+        USING (SELECT
+        #{username} AS MEMBER_ID,
+        #{deviceId} AS DEVICE_ID,
+        #{otpCode} AS CODE,
+        DATEADD(MINUTE, 3, GETDATE()) AS EXPIRE_DATE
+        ) AS B
+        ON (A.MEMBER_ID = B.MEMBER_ID AND A.DEVICE_ID = B.DEVICE_ID)
+        WHEN MATCHED THEN
+        UPDATE SET
+        A.CODE = B.CODE,
+        A.EXPIRE_DATE = B.EXPIRE_DATE,
+        A.LAST_VERIFY_DAY = ''
+        WHEN NOT MATCHED THEN
+        INSERT (MEMBER_ID, DEVICE_ID, CODE, EXPIRE_DATE, LAST_VERIFY_DAY)
+        VALUES (B.MEMBER_ID, B.DEVICE_ID, B.CODE, B.EXPIRE_DATE, '');
+    </insert>
+
+    <select id="validateOtp" resultType="int">
+        SELECT count(*)
+        FROM EC_LOGIN_OTP
+        WHERE 1=1
+        AND MEMBER_ID = #{username}
+        AND DEVICE_ID = #{deviceId}
+        AND CODE = #{otpCode}
+        AND EXPIRE_DATE > GETDATE()
+    </select>
+
+    <update id="updateOtpLastVerifyDay">
+        UPDATE EC_LOGIN_OTP
+        SET LAST_VERIFY_DAY = FORMAT(GETDATE(), 'yyyyMMdd')
+        WHERE 1=1
+        AND MEMBER_ID = #{username}
+        AND DEVICE_ID = #{deviceId}
+    </update>
+
+    <update id="updatePasswordWithOTP">
+        UPDATE EC_MEMBER
+        SET PASSWORD = #{encodedPassword}
+        WHERE MEMBER_ID = #{username}
+        AND DEL_YN = 'N'
+        AND EXISTS (
+        SELECT 1
+        FROM EC_LOGIN_OTP
+        WHERE MEMBER_ID = #{username}
+        AND DEVICE_ID = #{deviceId}
+        AND CODE = #{otpCode}
+        )
+    </update>
+
+    <select id="isPasswordInitialized" resultType="boolean">
+        SELECT CASE
+        WHEN COUNT(*) > 0 THEN 1
+        ELSE 0
+        END
+        FROM EC_MEMBER
+        WHERE MEMBER_ID = #{username}
+        AND DEL_YN = 'N'
+        AND (PASSWORD is null OR PASSWORD = '')
+    </select>
+
+    <select id="selectMemberPhoneNo" resultType="string">
+        SELECT PHONE_NO as phoneNo
+        FROM EC_MEMBER M
+        WHERE MEMBER_ID = #{username}
+    </select>
+
+    <!-- 협력사 조회 -->
+    <select id="findByPartnerCd" resultType="ContPartnerDto">
+        SELECT
+            PARTNER_ID as partnerId,
+            PARTNER_CLASS as partnerClass,
+            PARTNER_NM as partnerNm,
+            PARTNER_NM2 as partnerNm2,
+            PARTNER_ADDR as partnerAddr,
+            PARTNER_ZIP as partnerZip,
+            PARTNER_REP as partnerRep,
+            PARTNER_BIZNO as partnerBizNo,
+            PARTNER_BIZNM as partnerBizNm,
+            PARTNER_TEL as partnerTel,
+            PARTNER_HP as partnerHp,
+            PARTNER_FAX as partnerFax,
+            PARTNER_EMAIL as partnerEmail,
+            PARTNER_KDGRP as partnerKdGrp,
+            PARTNER_VKGRP as partnerVkGrp,
+            SPERR as sperr,
+            SPERM as sperm,
+            USEYN as useYn,
+            MODEMPNO as modEmpNo,
+            CREATEDATE as createDate,
+            DELYN as delYn
+        FROM T_COM_PARTNERINFO
+        WHERE PARTNER_ID = #{partnerCd}
+        AND PARTNER_CLASS = #{loginType}
+        AND (DELYN IS NULL OR DELYN != 'Y')
+        AND (USEYN IS NULL OR USEYN != 'N')
+    </select>
+
+    <!-- 직원 조회 -->
+    <select id="findByEmpId" resultType="EmployeeDto">
+        SELECT
+            ID as id,
+            NAME as name,
+            EMAIL as email,
+            DEPTCD as deptCd,
+            JIKGUB as jikgub,
+            SECURE_GRADE as secureGrade,
+            TEL as tel,
+            MOBILE as mobile,
+            PASSYN as passYn,
+            LOGINYN as loginYn,
+            CHIEFYN as chiefYn,
+            PASSWD as passwd,
+            MODEMPNO as modEmpNo,
+            DELYN as delYn
+        FROM T_COM_EMP
+        WHERE ID = #{id}
+        AND (DELYN IS NULL OR DELYN != 'Y')
+        AND (LOGINYN IS NULL OR LOGINYN = 'Y')
+    </select>
+
+    <!-- 회원 등록 -->
+    <insert id="insertMember">
+        INSERT INTO EC_MEMBER (
+            MEMBER_ID,
+            CREATE_BY,
+            CREATE_DATE,
+            LAST_UPDATE_BY,
+            LAST_UPDATE_DATE,
+            PASSWORD,
+            MEMBER_NM,
+            PHONE_NO,
+            PARTNER_CD,
+            PARTNER_NM,
+            JOIN_STATUS_CD,
+            DEL_YN,
+            EMAIL,
+            KD_EMP_YN,
+            MAIN_LAYOUT_CD,
+            DEPT_CD
+        ) VALUES (
+            #{username},
+            'admin',
+            GETDATE(),
+            'admin',
+            GETDATE(),
+            #{password},
+            #{memberNm},
+            #{phoneNo},
+            #{partnerCd},
+            #{partnerNm},
+            #{joinStatusCd},
+            #{delYn},
+            #{email},
+            #{kdEmpYn},
+            'T',
+            #{deptCd}
+        )
+    </insert>
+
+    <!-- 회원 권한 등록 -->
+    <insert id="insertMemberAuthority">
+        MERGE INTO EC_MEMBER_AUTHORITY AS target
+        USING (
+        SELECT
+            #{memberId} AS MEMBER_ID,
+            #{authorityCd} AS AUTHORITY_CD
+        ) AS source
+        ON (
+            target.MEMBER_ID = source.MEMBER_ID
+            AND target.AUTHORITY_CD = source.AUTHORITY_CD
+        )
+        WHEN MATCHED THEN
+        UPDATE SET
+            target.AUTHORITY_CD = source.AUTHORITY_CD
+        WHEN NOT MATCHED THEN
+        INSERT (
+        MEMBER_ID,
+        AUTHORITY_CD
+        )
+        VALUES (
+        source.MEMBER_ID,
+        source.AUTHORITY_CD
+        );
+    </insert>
+
+</mapper>

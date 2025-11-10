@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_date="2021.02.25">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="dma_search">
+					<w2:keyInfo>
+						<w2:key id="tbCd" name="게시판코드" dataType="text"></w2:key>
+						<w2:key id="vendorId" name="아이디" dataType="text"></w2:key>
+						<w2:key id="currentPage" name="현재페이지" dataType="text"></w2:key>
+						<w2:key id="pageSize" name="페이지개수" dataType="text"></w2:key>
+						<w2:key id="type" name="검색 조건" dataType="text"></w2:key>
+						<w2:key id="keyword" name="검색어" dataType="text"></w2:key>
+						<w2:key id="boardTitle" name="게시판명" dataType="text"></w2:key>
+						<w2:key id="seq" name="시퀀스" dataType="text"></w2:key>
+						<w2:key id="replyYn" name="댓글 유무" dataType="text"></w2:key>
+						<w2:key id="fileYn" name="첨부파일 유무" dataType="text"></w2:key>
+						<w2:key id="receptionYn" name="수신 유무" dataType="text"></w2:key>
+						<w2:key id="catnYn" name="카테고리 유무" dataType="text"></w2:key>
+						<w2:key id="fromDate" name="시작일" dataType="text"></w2:key>
+						<w2:key id="toDate" name="종료일" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data>
+
+
+
+
+
+					</w2:data>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="dlt_boardFileList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="seq" name="시퀀스" dataType="text"></w2:column>
+						<w2:column id="boardNo" name="게시판번호" dataType="text"></w2:column>
+						<w2:column id="fcapname" name="파일명" dataType="text"></w2:column>
+						<w2:column id="saveDate" name="저장날짜" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data>
+						<w2:row>
+							<seq><![CDATA[1]]></seq>
+							<boardNo><![CDATA[2]]></boardNo>
+							<fcapname><![CDATA[3]]></fcapname>
+							<saveDate><![CDATA[4]]></saveDate>
+
+
+
+
+
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataMap baseNode="map" id="dma_boardDetail">
+					<w2:keyInfo>
+						<w2:key id="no" name="NO." dataType="text"></w2:key>
+						<w2:key id="replyCnt" name="댓글수" dataType="text"></w2:key>
+						<w2:key id="viewCnt" name="조회수" dataType="text"></w2:key>
+						<w2:key id="fileCnt" name="파일수" dataType="text"></w2:key>
+						<w2:key id="seq" name="SEQ" dataType="text"></w2:key>
+						<w2:key id="sortl" name="SORTL" dataType="text"></w2:key>
+						<w2:key id="content" name="내용" dataType="text"></w2:key>
+						<w2:key id="userId" name="USERID" dataType="text"></w2:key>
+						<w2:key id="vendorId" name="VENDOR_ID" dataType="text"></w2:key>
+						<w2:key id="tbCd" name="TB_CD" dataType="text"></w2:key>
+						<w2:key id="catnTitle" name="카테고리명" dataType="text"></w2:key>
+						<w2:key id="title" name="제목" dataType="text"></w2:key>
+
+
+						<w2:key id="agency" name="이름" dataType="text"></w2:key>
+						<w2:key id="writeDay" name="작성일" dataType="text"></w2:key>
+
+
+
+
+
+
+
+
+						<w2:key id="nicon" name="신규여부" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data>
+
+					</w2:data>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_boardRelpyList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="seq" name="시퀀스" dataType="text"></w2:column>
+						<w2:column id="content" name="내용" dataType="text"></w2:column>
+						<w2:column id="userId" name="사용자ID" dataType="text"></w2:column>
+						<w2:column id="name" name="사용자명" dataType="text"></w2:column>
+						<w2:column id="writeDay" name="작성일" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="map" id="dma_boardPrevNext">
+					<w2:keyInfo>
+						<w2:key id="preNo" name="이전글번호" dataType="text"></w2:key>
+						<w2:key id="prevSeq" name="이전글순번" dataType="text"></w2:key>
+						<w2:key id="prevTitle" name="이전글제목" dataType="text"></w2:key>
+						<w2:key id="prewAgency" name="이전글기관" dataType="text"></w2:key>
+						<w2:key id="prevWriteAgency" name="이전글작성일" dataType="text"></w2:key>
+						<w2:key id="nextNo" name="다음글번호" dataType="text"></w2:key>
+						<w2:key id="nextSeq" name="다음글순번" dataType="text"></w2:key>
+						<w2:key id="nextTitle" name="다음글제목" dataType="text"></w2:key>
+						<w2:key id="nextAgency" name="다음글기관" dataType="text"></w2:key>
+						<w2:key id="nextWriteDay" name="다음글작성일" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data>
+						<preNo><![CDATA[잘 해결되었습니다 감사합니다.]]></preNo>
+						<prevSeq><![CDATA[대구북구대리점]]></prevSeq>
+						<prevTitle><![CDATA[수정]]></prevTitle>
+						<prewAgency><![CDATA[삭제]]></prewAgency>
+						<prevWriteAgency><![CDATA[2024-02-02 12:00:00]]></prevWriteAgency>
+					</w2:data>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_boardReceptionList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="seq" name="수신리스트의 고유식별번호" dataType="text"></w2:column>
+						<w2:column id="mandt" name="클라이언트ID" dataType="text"></w2:column>
+						<w2:column id="tbCd" name="테이블코드" dataType="text"></w2:column>
+						<w2:column id="boardNo" name="게시글번호" dataType="text"></w2:column>
+						<w2:column id="vendorId" name="공급업체ID" dataType="text"></w2:column>
+						<w2:column id="receptionDay" name="수신일자" dataType="text"></w2:column>
+						<w2:column id="receptionFlag" name="수신여부플래그" dataType="text"></w2:column>
+						<w2:column id="sortl" name="고객단축명" dataType="text"></w2:column>
+						<w2:column id="isCard" name="카드사용여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_boardDtl" ref='data:json,dma_search' target='data:json,["dma_boardDetail","dlt_boardFileList","dlt_boardRelpyList","dma_boardPrevNext","dlt_boardReceptionList"]' action="/board/getBoardDetail" method="post"
+				mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="조회중입니다."
+				ev:submit="" ev:submitdone="scwin.sbm_boardDtl_submitdone" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+	
+};
+
+
+scwin.btn_trigger1_onclick = function(e) {
+	com.win.closePopup();
+};]]></script>
+		<style type="text/css"><![CDATA[
+		
+		.right-type div{ background:#f2f2f2 !important; }
+		 ]]></style>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group adaptiveThreshold="" class="pop_contents" id="" style="">
+			<xf:group class="popup-head" id="" style="">
+				<xf:group class="title" id="" style="">
+					<xf:group class="tit" id="">
+						<w2:textbox id="" label="공지사항 상세" style="" tagname="strong"></w2:textbox>
+					</xf:group>
+				</xf:group>
+				<xf:group class="" id="" style="">
+					<xf:trigger class="btn-popup-close" ev:onclick="scwin.btn_trigger1_onclick" id="btn_trigger1" style="" type="button">
+						<xf:label><![CDATA[닫기]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group><xf:group id="" class="">
+				<xf:group style="" id="" class="board-head">
+					<w2:textbox tagname="p" ref="" style="" id="" label="전자계약" class="label3"></w2:textbox>
+
+					<xf:group id="" class="etc">
+						<xf:group id="" class="left">
+							<w2:textbox tagname="h2" ref="" style="" id="" label="제목" class="subj"></w2:textbox>
+						</xf:group>
+						<xf:group id="" class="left">
+							<xf:group tagname="div" id="" class="">
+								<w2:textbox tagname="span" style="" id="" label="작성일"></w2:textbox>
+								<w2:textbox tagname="span" ref="" style="margin-left:5px;" id="" label="2025-12-12 12:25"></w2:textbox>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="div" style="" class="board-view">
+					<w2:attributes>
+						<w2:colspan>4</w2:colspan>
+					</w2:attributes>
+					<w2:textbox ref="" tagname="div" style="margin-bottom:30px;" id=""
+						label="안녕하십니까. 영업관리팀 입니다.&lt;br/&gt; 품목별 설치적합성 검사 신청 현황( 중대형보일러,  캐스케이드, NCB900,  지열히트펌프)  안내드립니다.&lt;br/&gt; 설치적합성 검사는 설치 품질 향상을 위해 도입된 제도로, 대리점에서 설치정보등록APP으로 현장을 등록하셔야만 센터에서 현장 확인이 가능합니다. 검사 신청률을 판매 권한 평가 요소로 활용하고 있으며, 각 품목별 검사 신청률 30% 미만시 판매 권한이 회수될 수 있기 때문에 대리점 대표님들의 &amp;nbsp;적극적인 협조를 요청드립니다. (매년 7/1부터 1년간 누계 평가) 품목별 설치적합성 검사 신청률 및 진행 프로세스에 대해 아래 내용을 통해 확인 부탁드립니다. &lt;br/&gt; 프로세스에 대한 상세 내용은 별도 첨부파일을 통해 확인 바라며, 각 대리점별 현황은 지사 담당자에게 문의해주시기 바랍니다."
+						escape="false">
+					</w2:textbox>
+
+					<xf:group id="" class="file-list-notice">
+						<w2:textbox escape="false" id="" label="첨부파일" ref="" style="" tagname="div" class="tit"></w2:textbox>
+						<xf:group style="" id="grp_fileList" class="file-list list">
+
+							<w2:gridView hideHeader="true" oddEvenColorDisplay="false" rowMouseOver="false" focusMode="none"
+								checkAllType="false" dataList="data:dma_boardDetail" style="min-height:50px;" autoFit="allColumn" id="" visibleRowNum="3"
+								defaultCellHeight="20">
+								<w2:caption style="" id="caption3" value="this is a grid caption."></w2:caption>
+								<w2:header style="" id="header3">
+									<w2:row style="" id="row5">
+										<w2:column width="40" inputType="text" style="" minWidth="40" id="column22" value="파일확장자"
+											displayMode="label" fixColumnWidth="true">
+										</w2:column>
+										<w2:column width="70" inputType="text" style="" id="column21" value="파일명" displayMode="label"></w2:column>
+									</w2:row>
+								</w2:header>
+								<w2:gBody style="" id="gBody3">
+									<w2:row style="" id="row6">
+										<w2:column expression="scwin.fn_displayFile(rowIndex())" width="70" inputType="expression"
+											readOnly="true" style="" id="col1" value="" displayMode="label">
+										</w2:column>
+										<w2:column expression="scwin.fn_setFcapname(rowIndex())" textAlign="left" width="70"
+											inputType="expression" style="" readOnly="true" id="col2" value="" displayMode="label">
+										</w2:column>
+									</w2:row>
+								</w2:gBody>
+							</w2:gridView>
+						</xf:group>
+
+					</xf:group>
+				</xf:group>
+				<xf:group style="" id="" class="board-foot">
+					<xf:group tagname="dl" ev:onclick="scwin.dl_next_onclick" id="dl_next" class="">
+						<xf:group tagname="dt" id="">
+							<w2:textbox tagname="span" style="" id="" label="다음글"></w2:textbox>
+
+						</xf:group>
+						<xf:group tagname="dd" style="" id="">
+							<xf:group style="" id="">
+								<w2:textbox ref="" tagname="div" ev:onclick="scwin.lbl_nextTitleDiv_onclick" style="" id=""
+									label="게시판 타이틀입니다.">
+								</w2:textbox>
+								<w2:textbox ref="data:dma_boardPrevNext.nextTitle" tagname="em" style="" id="lbl_nextTitleEm"
+									label="다음 글이 없습니다.">
+								</w2:textbox>
+							</xf:group>
+							<w2:textbox ref="data:dma_boardPrevNext.nextWriteDay" style="" id="" label="2025-12-12" class="date"></w2:textbox>
+						</xf:group>
+
+					</xf:group>
+					<xf:group tagname="dl" ev:onclick="scwin.dl_prev_onclick" style="" id="dl_prev" class="">
+						<xf:group tagname="dt" id="">
+							<w2:textbox tagname="span" style="" id="" label="이전글"></w2:textbox>
+						</xf:group>
+						<xf:group tagname="dd" style="" id="">
+							<xf:group style="" id="">
+								<w2:textbox ref="data:dma_boardPrevNext.prevTitle" tagname="div" ev:onclick="scwin.lbl_prevTitleDiv_onclick"
+									style="" id="lbl_prevTitleDiv" label="이전 글이 없습니다.">
+								</w2:textbox>
+								<w2:textbox ref="" tagname="em" style="" id="" label="이전 글이 없습니다."></w2:textbox>
+							</xf:group>
+							<w2:textbox ref="data:dma_boardPrevNext.nextWriteDay" style="" id="" label="2025-12-12" class="date"></w2:textbox>
+						</xf:group>
+
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group style="margin-bottom:40px;" id="" class="btn-area right">
+				<xf:trigger style="" id="" type="button" class="btn_cm btn-blue ">
+					<xf:label><![CDATA[목록]]></xf:label>
+				</xf:trigger>
+			</xf:group>
+			
+		</xf:group>
+
+	</body>
+</html>

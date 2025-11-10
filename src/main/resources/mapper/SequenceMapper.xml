@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.common.mapper.SequenceMapper">
+
+	<!-- T_COM_COMCODE 조회 -->
+	<select id="getComCode" resultType="ContCommonCodeDto">
+		SELECT CD, CD2, CD3, CD4, CD5, CD6
+		FROM T_COM_COMCODE
+		WHERE BSPCD = #{bspCd}
+		AND CD_IND = #{cdInd}
+		AND CD = #{snInd}
+		AND USEYN = 'Y'
+	</select>
+
+	<!-- T_COM_SN01에서 시퀀스 조회 -->
+	<select id="getSnSeq" resultType="SnSeqDTO">
+		SELECT BSPCD, SN_IND, SN_KEY, SN_SEQ
+		FROM T_COM_SN01
+		WHERE BSPCD = #{bspCd}
+		AND SN_IND = #{snInd}
+		AND SN_KEY = #{snKey}
+	</select>
+
+	<!-- T_COM_SN01에서 시퀀스 업데이트 -->
+	<update id="updateSnSeq">
+		UPDATE T_COM_SN01
+		SET SN_SEQ = #{snSeq}
+		WHERE BSPCD = #{bspCd}
+		AND SN_IND = #{snInd}
+		AND SN_KEY = #{snKey}
+	</update>
+
+	<!-- T_COM_SN01에서 시퀀스 삽입 -->
+	<insert id="insertSnSeq">
+		INSERT INTO T_COM_SN01 (BSPCD, SN_IND, SN_KEY, SN_SEQ)
+		VALUES (#{bspCd}, #{snInd}, #{snKey}, #{snSeq})
+	</insert>
+
+	<!-- 특정 조건에 따라 데이터 삭제 -->
+	<delete id="deleteContFileChk">
+		DELETE FROM T_CONTFILE_CHK
+		WHERE CLSFCT1 = #{outNextSn}
+	</delete>
+
+</mapper>

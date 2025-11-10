@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="현장주소" dataType="text"></w2:column>
+						<w2:column id="col4" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col5" name="적용시작일" dataType="text"></w2:column>
+						<w2:column id="col6" name="적용종료일" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList11" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="name1" dataType="text"></w2:column>
+						<w2:column id="col2" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col3" name="품목" dataType="text"></w2:column>
+						<w2:column id="col4" name="자제" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제내역" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="할인총수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="기출교수량" dataType="text"></w2:column>
+						<w2:column id="col9" name="출고잔량" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList12" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="납품문서" dataType="text"></w2:column>
+						<w2:column id="col4" name="품목" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="기출고수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="출고잔량" dataType="text"></w2:column>
+						<w2:column id="col9" name="삭제" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[001300]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[0237361]]></col3>
+							<col4><![CDATA[01030]]></col4>
+							<col5><![CDATA[0138938PWNA]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[0]]></col8>
+							<col9><![CDATA[1]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+scwin.mainSetPop = "";
+
+scwin.btn_cancel_onclick = function () {
+	com.win.closePopup();
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents">
+    	<xf:group id="" class="popup-head">
+    		<xf:group style="" id="" class="title">
+    			<xf:group id="" class="tit">
+    				<w2:textbox tagname="strong" style="" id="" label="테이블 샘플"></w2:textbox>
+    			</xf:group>
+
+    		</xf:group>
+
+    	</xf:group>
+    	<w2:textbox id="" label="글쓰기폼" style="margin-bottom:15px;" tagname="div" class="title1 "></w2:textbox>
+    	<xf:group id="" class="" style="margin-bottom:40px;">
+    		<xf:group class="table-write2" id="" style="margin-bottom:40px;">
+    			<xf:group adaptive="" adaptiveThreshold="" class="" id="" style="" tabIndex="" tagname="table">
+    				<w2:attributes>
+    					<w2:summary></w2:summary>
+    				</w2:attributes>
+    				<xf:group tagname="colgroup">
+    					<xf:group style="width:180px;" tagname="col"></xf:group>
+    					<xf:group style="width:280px;" tagname="col"></xf:group>
+    					<xf:group style="width:180px;" tagname="col"></xf:group>
+    					<xf:group style="" tagname="col"></xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="배송유형 선택" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>1</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+    							ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:200px;" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[배송요청]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[자가수송]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[설치만 요청]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[소량배송요청]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[지역자가수송]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="배송주소" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>1</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:group class="search-inp" id="" style="">
+    							<xf:input class="" id="" style="width:100%;"></xf:input>
+    							<xf:trigger class="btn-srch" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="대상자제 등록" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:group class="flex gap10" id="">
+    							<xf:group class="search-inp" id="" style="width:70%;">
+    								<xf:input class="" id="" style="width:100%;"></xf:input>
+    								<xf:trigger class="btn-srch" id="" style="" type="button">
+    									<xf:label></xf:label>
+    								</xf:trigger>
+    							</xf:group>
+    							<xf:trigger class="btn_cm btn-gray ico-download-white" id="" style="" type="button">
+    								<xf:label><![CDATA[자제리스트]]></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="제품계층구조 1" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:select appearance="full" cols="" id="" ref="" renderType="checkboxgroup" rows="" selectedindex="1"
+    							style="">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[NA_온수기]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[NA_기타품목]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select>
+    					</xf:group>
+    				</xf:group>
+
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="check disabled" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:select appearance="full" cols="" id="" ref="" renderType="checkboxgroup" rows="" selectedindex="1" style=""
+    							disabled="true">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[LN]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[LP]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[FP]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[FE]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select>
+    					</xf:group>
+    				</xf:group>
+    				
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="check disabled" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:select1 appearance="full" cols="" id="" ref="" renderType="radiogroup" rows="" selectedIndex="1"
+    							style="">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[일반]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[현장단납]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[시뮬레이션]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    						<xf:trigger class="btn_cm btn-gray" id="" style="width:80px;margin-left:30px;" type="button">
+    							<xf:label><![CDATA[등록]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="radio disabled" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:select1 appearance="full" cols="" id="" ref="" renderType="radiogroup" rows="" selectedIndex="1"
+    							style="" disabled="true">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[일반]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[현장단납]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[시뮬레이션]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="input disabled" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:input id="" style="width:100%;" disabled="true" initValue="경동나비엔" class=""></xf:input>
+    					</xf:group>
+    				</xf:group>
+    				
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="" style="" tagname="th">
+    						<w2:textbox id="" label="calendar" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<w2:inputCalendar calendarValueType="yearMonthDate" class="" focusOnDateSelect="false" footerDiv="true" id=""
+    							renderDiv="true" renderType="" rightAlign="false" setCurrentDate="true" style="">
+    						</w2:inputCalendar>
+    					</xf:group>
+    				</xf:group>
+    				
+    				
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    </xf:group>
+	</body>
+</html>

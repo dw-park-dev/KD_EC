@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.batch.common.empDept.mapper.DeptEmpIftMapper">
+
+    <select id="selectAllDeptInfo" resultType="DeptInfoDto">
+        SELECT
+            DEPTCD as deptCd,
+            DEPTNM as deptNm,
+            COMPANYCD as companyCd,
+            COMPANYNM as companyNm
+        FROM EC_IF_DEPTINFO
+    </select>
+
+    <select id="selectAllUserInfo" resultType="UserInfoDto">
+        SELECT
+            ID as id,
+            NAME as name,
+            MOBILE as mobile,
+            DEPTCD as deptCd,
+            JIKGUB as jikGub,
+            EMAIL as email
+        FROM EC_IF_USERINFO
+    </select>
+
+    <insert id="insertComDept">
+        INSERT INTO T_COM_DEPT (
+            DEPTCD,
+            DEPTNM,
+            COMPANYCD,
+            COMPANYNM,
+            USEYN,
+            MODEMPNO
+        ) VALUES (
+            #{deptCd},
+            #{deptNm},
+            #{companyCd},
+            #{companyNm},
+            COALESCE(#{useYn}, 'Y'),
+            #{modEmpNo}
+        )
+    </insert>
+
+    <update id="updateComDept">
+        UPDATE T_COM_DEPT SET
+            DEPTNM = #{deptNm},
+            COMPANYCD = #{companyCd},
+            COMPANYNM = #{companyNm},
+            USEYN = COALESCE(#{useYn}, 'Y'),
+            MODEMPNO = #{modEmpNo}
+        WHERE DEPTCD = #{deptCd}
+    </update>
+
+    <select id="selectComDeptByDeptCd" parameterType="String" resultType="ComDeptDto">
+        SELECT
+            DEPTCD as deptCd,
+            DEPTNM as deptNm,
+            COMPANYCD as companyCd,
+            COMPANYNM as companyNm,
+            USEYN as useYn,
+            MODEMPNO as modEmpNo
+        FROM T_COM_DEPT
+        WHERE DEPTCD = #{deptcd}
+    </select>
+
+    <insert id="insertComEmp">
+        INSERT INTO T_COM_EMP (
+            ID,
+            NAME,
+            EMAIL,
+            DEPTCD,
+            JIKGUB,
+            SECURE_GRADE,
+            TEL,
+            MOBILE,
+            PASSYN,
+            LOGINYN,
+            CHIEFYN,
+            PASSWD,
+            MODEMPNO,
+            DELYN
+        ) VALUES (
+            #{id},
+            #{name},
+            #{email},
+            #{deptCd},
+            #{jikGub},
+            #{secureGrade},
+            #{tel},
+            #{mobile},
+            #{passYn},
+            COALESCE(#{loginYn}, 'Y'),
+            #{chiefYn},
+        CASE WHEN #{passwd} IS NULL OR #{passwd} = '' THEN #{id} ELSE #{passwd} END,
+        #{modEmpNo},
+        COALESCE(#{delYn}, 'N')
+        )
+    </insert>
+
+    <update id="updateComEmp">
+        UPDATE T_COM_EMP SET
+            NAME = #{name},
+            EMAIL = #{email},
+            DEPTCD = #{deptCd},
+            JIKGUB = #{jikGub},
+            SECURE_GRADE = #{secureGrade},
+            TEL = #{tel},
+            MOBILE = #{mobile},
+            PASSYN = #{passYn},
+            LOGINYN = COALESCE(#{loginYn}, 'Y'),
+            CHIEFYN = #{chiefYn},
+            PASSWD = CASE WHEN #{passwd} IS NULL OR #{passwd} = '' THEN #{id} ELSE #{passwd} END,
+            MODEMPNO = #{modEmpNo},
+            DELYN = COALESCE(#{delYn}, 'N')
+        WHERE ID = #{id}
+    </update>
+
+    <select id="selectComEmpById" parameterType="String" resultType="ComEmpDto">
+        SELECT
+            ID as id,
+            NAME as name,
+            EMAIL as email,
+            DEPTCD as deptCd,
+            JIKGUB as jikGub,
+            SECURE_GRADE as secureGrade,
+            TEL as tel,
+            MOBILE as mobile,
+            PASSYN as passYn,
+            LOGINYN as loginYn,
+            CHIEFYN as chiefYn,
+            PASSWD as passwd,
+            MODEMPNO as modEmpNo,
+            DELYN as delYn
+        FROM T_COM_EMP
+        WHERE ID = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+        <w2:type>DEFAULT</w2:type>
+        <w2:buildDate/>
+        <xf:model>
+            <xf:instance>
+                <data xmlns="" />
+            </xf:instance>
+            <w2:dataCollection baseNode="map"/>
+            <w2:workflowCollection/>
+        </xf:model>
+        <style>
+            .w2_proc {
+                position: absolute;
+                z-index: 9800;
+            }
+            /* 모달 배경 */
+            .w2_proc_modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.3);
+                z-index: 9700;
+            }
+            /* 스피너 컨테이너 */
+            .spinner-wrapper {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 9800;
+            }
+            /* 똥글뱅이 로딩 */
+            .spinner {
+                border: 6px solid #F3F3F3;
+                border-top: 6px solid #0F2F6E;
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+                animation: spin 1s linear infinite;
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+        <script type="text/javascript" lazy="false"><![CDATA[
+            scwin.onpageload = function() {
+                // 페이지 로드시 로딩 표시
+                $p.getComponentById("group_wrapper").setStyle("display", "block");
+            };
+            scwin.onpageunload = function() {};
+            scwin.btn_hide_onclick = function() {
+                $p._getProcessMsgTargetFrame().hideProcessMessage();
+            };
+            scwin.btn_cancel_onclick = function() {
+                var submissionList = $p._getProcessMsgTargetFrame()._processMsgQueue;
+                for (var i = 0; i < submissionList.length; i++) {
+                    WebSquare.ModelUtil.abort(submissionList[i].org_id, submissionList[i].scope_id);
+                }
+            };
+        ]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+        <!-- 배경 딤처리 -->
+        <div class="w2_proc_modal" id="modal" style="display:none;"></div>
+        <!-- 스피너 -->
+        <xf:group class="spinner-wrapper" id="group_wrapper" style="display:none;">
+            <div class="spinner"></div>
+        </xf:group>
+    </body>
+</html>

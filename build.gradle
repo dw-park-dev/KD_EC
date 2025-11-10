@@ -1,0 +1,151 @@
+plugins {
+    id 'java'
+
+    // SpringBoot2
+    id 'org.springframework.boot' version '2.7.18'
+    id 'io.spring.dependency-management' version '1.1.5'
+}
+
+group = 'com.kdiwin.kdpp'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+
+
+bootJar {
+    // 기본 설정
+    archiveFileName = "${archiveBaseName.get()}-${archiveVersion.get()}.${archiveExtension.get()}"
+
+    // 추가 디렉토리들을 JAR에 포함
+    from('WebContent') {
+        into 'BOOT-INF/classes/static/WebContent'
+    }
+
+    from('WebSquare Configure') {
+        into 'BOOT-INF/classes/WebSquare Configure'
+    }
+
+    from('WebSquare Docs') {
+        into 'BOOT-INF/classes/WebSquare Docs'
+    }
+
+    from('websquare_home') {
+        into 'BOOT-INF/classes/websquare_home'
+    }
+}
+
+ext {
+    // Servlet4 기반 웹스퀘어 참조 라이브러리
+    orgApachePoiVersion = '3.10-FINAL'
+    // Spring Cloud 버전 추가
+    springCloudVersion = '2021.0.8'
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Spring Cloud 의존성 관리 추가
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
+}
+
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.3.0'
+    implementation 'org.bgee.log4jdbc-log4j2:log4jdbc-log4j2-jdbc4.1:1.16'
+//    implementation 'org.springframework.session:spring-session-core'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'com.microsoft.sqlserver:mssql-jdbc:12.4.1.jre11'
+    implementation 'org.springframework.boot:spring-boot-starter-batch'
+
+    //	jwt
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+    // developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    // Servlet4 기반 웹스퀘어 라이브러리
+//    implementation files('local_libs/websquare_5.0_5.5158B.20240229.085845_1.5.jar')
+    implementation files('local_libs/websquare-5.0_5.5170B.20240319.123453_1.5.jar')
+    implementation("org.springframework.cloud:spring-cloud-starter-openfeign:4.2.1")
+    compileOnly 'org.projectlombok:lombok'
+
+    annotationProcessor 'org.projectlombok:lombok'
+
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation platform('com.fasterxml.jackson:jackson-bom:2.16.1')
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'com.fasterxml.jackson.core:jackson-core'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations'
+    implementation("com.google.code.gson:gson:2.13.1")
+    implementation 'org.apache.commons:commons-lang3'
+
+
+    /**
+     * WebSquare Engine Dependency Library
+     **/
+    runtimeOnly('org.antlr:antlr-complete:3.5.2') {
+        exclude group: 'org.antlr', module: 'antlr'
+        exclude group: 'org.antlr', module: 'antlr-runtime'
+        exclude group: 'org.antlr', module: 'gunit'
+    }
+
+    // 웹스퀘어 참조 라이브러리 
+    runtimeOnly 'commons-fileupload:commons-fileupload:1.2.1'
+    runtimeOnly 'commons-io:commons-io:2.5'
+
+    runtimeOnly 'commons-logging:commons-logging:1.0.4'
+
+    runtimeOnly('dom4j:dom4j:1.6.1') {
+        exclude group: 'xml-apis', module: 'xml-apis'
+    }
+    compileOnly 'com.googlecode.json-simple:json-simple:1.1'
+    runtimeOnly 'log4j:log4j:1.2.14'
+    runtimeOnly('org.apache.poi:ooxml-schemas:1.1') {
+        exclude group: 'org.apache.xmlbeans', module: 'xmlbeans'
+    }
+    runtimeOnly 'net.sf.opencsv:opencsv:1.8'
+    runtimeOnly("org.apache.poi:poi:${orgApachePoiVersion}") {
+        exclude group: 'commons-codec', module: 'commons-codec'
+    }
+    runtimeOnly "org.apache.poi:poi-ooxml:${orgApachePoiVersion}"
+    runtimeOnly("org.apache.poi:poi-excelant:${orgApachePoiVersion}") {
+        exclude group: 'org.apache.ant', module: 'ant'
+    }
+    runtimeOnly "org.apache.poi:poi-scratchpad:${orgApachePoiVersion}"
+    runtimeOnly "org.apache.poi:poi-ooxml-schemas:${orgApachePoiVersion}"
+
+    runtimeOnly 'xerces:xercesImpl:2.7.1'
+
+
+    /**
+     * Central Maven Repository에 등록되지 않는 수동 등록 라이브러리
+     */
+    runtimeOnly files('local_libs/batik-all-1.7.1-20150510.jar')
+    runtimeOnly files('local_libs/pdf-transcoder-1.0beta2.jar')
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:3.0.3'
+
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

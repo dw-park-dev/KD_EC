@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.certification.mapper.CertMapper">
+
+    <!-- 경동공인인증등록 - 리스트 CNT -->
+    <select id="selectCertKdCnt" resultType="int">
+        /* CertMapper.selectCertKdCnt */
+        SELECT
+            COUNT(*) AS totalCnt
+        FROM T_KD_SIGN K
+        INNER JOIN T_COM_COMPANY C ON K.COMPANY_ID = C.COMPANY_ID
+        LEFT OUTER JOIN T_COM_EMP E ON K.CREATE_ID = E.ID
+        <include refid="certKdWhere"/>
+    </select>
+
+    <!-- 경동공인인증등록 - 리스트 조회 -->
+    <select id="selectCertKdList" resultType="CertKdDto">
+        /* CertMapper.selectCertKdList */
+        SELECT
+            K.COMPANY_ID AS companyId,
+            C.COMPANY_NM AS companyNm,
+            K.PSNR AS psnr,
+            K.SIGNKEY_KD AS signkeyKd,
+            K.CREATE_ID AS createId,
+            E.NAME AS name,
+            FORMAT(K.CREATEDATE, 'yyyy-MM-dd') AS createDate,
+            C.COMPANY_BIZNO AS companyBizNo,
+            K.USE_YN AS useYn,
+            K.DEL_YN AS delYn
+        FROM T_KD_SIGN K
+        INNER JOIN T_COM_COMPANY C ON K.COMPANY_ID = C.COMPANY_ID
+        LEFT OUTER JOIN T_COM_EMP E ON K.CREATE_ID = E.ID
+        <include refid="certKdWhere"/>
+        ORDER BY K.COMPANY_ID, K.PSNR
+
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <sql id="certKdWhere">
+        <where>
+            K.DEL_YN != 'Y'
+            <if test="companyId != null and companyId != ''">
+                AND K.COMPANY_ID LIKE '%' + #{companyId} + '%'
+            </if>
+                AND K.CREATE_ID = #{empNo}
+        </where>
+    </sql>
+
+    <!-- 경동공인인증등록 - 중복체크-->
+    <select id="countKdCertSignKey" resultType="int">
+        /* CertMapper.countKdCertSignKey */
+        SELECT COUNT(*)
+        FROM T_KD_SIGN
+        WHERE SIGNKEY_KD = #{signkeyKd}
+            AND CREATE_ID = #{empNo}
+            AND DEL_YN != 'Y'
+    </select>
+
+    <!-- 경동공인인증등록 - 공인인증서 저장 -->
+    <insert id="insertCertSignkeyKd">
+        /* CertMapper.insertCertSignkeyKd */
+        INSERT INTO T_KD_SIGN (
+            COMPANY_ID,
+            PSNR,
+            SIGNKEY_KD,
+            CREATE_ID,
+            CREATEDATE,
+            USE_YN,
+            DEL_YN
+        )
+            SELECT
+                #{companyId},
+                dbo.ufn_lpad(CONVERT(VARCHAR, CONVERT(NUMERIC, ISNULL(MAX(PSNR), 0)) + 1), 10, '0'),
+                #{signkeyKd},
+                #{createId},
+                GETDATE(),
+                'N',
+                'N'
+            FROM T_KD_SIGN
+            WHERE COMPANY_ID = #{companyId}
+    </insert>
+
+    <update id="updateCertKd">
+        /* CertMapper.updateCertKd */
+        UPDATE T_KD_SIGN
+        SET
+            USE_YN = #{useYn},
+            DEL_YN = #{delYn}
+        WHERE
+            COMPANY_ID = #{companyId}
+                AND PSNR = #{psnr}
+                AND CREATE_ID = #{empNo}
+    </update>
+
+    <!-- 협력사 공인인증등록현황 - 리스트 CNT -->
+    <select id="selectCertPartnerCnt" resultType="int">
+        /* CertMapper.selectCertPartnerCnt */
+        SELECT COUNT(*) AS totalCnt
+        FROM T_COM_PARTNERINFO TCP
+        <choose>
+            <when test='"Y".equals(regYn)'>
+                INNER JOIN T_PARTNER_SIGN TPS ON TPS.CONT_PARTNER_ID = TCP.PARTNER_ID AND TPS.CONT_BIZ = TCP.PARTNER_CLASS
+            </when>
+        </choose>
+        <include refid="certPartnerWhere"/>
+    </select>
+
+    <!-- 협력사 공인인증등록현황 - 리스트 조회 -->
+    <select id="selectCertPartnerList" resultType="CertPartnerDto">
+        /* CertMapper.selectCertPartnerList */
+        SELECT
+        TCP.PARTNER_ID AS partnerId,
+        CASE
+        WHEN LEFT(TCP.PARTNER_ID, 4) = '0000' THEN SUBSTRING(TCP.PARTNER_ID, 5, LEN(TCP.PARTNER_ID))
+        ELSE TCP.PARTNER_ID
+        END AS formatPartnerId,
+        TCP.PARTNER_CLASS AS partnerClass,
+        CASE
+        WHEN TCP.PARTNER_CLASS = 'SD' THEN '영업'
+        WHEN TCP.PARTNER_CLASS = 'ZZ' THEN '일반'
+        ELSE PARTNER_CLASS
+        END AS partnerClassNm,
+        TCP.PARTNER_NM AS partnerNm,
+        TCP.PARTNER_NM2 AS partnerNm2,
+        TCP.PARTNER_ADDR AS partnerAddr,
+        TCP.PARTNER_ZIP AS partnerZip,
+        TCP.PARTNER_REP AS partnerRep,
+        TCP.PARTNER_BIZNO AS partnerBizNo,
+        TCP.PARTNER_BIZNM AS partnerBizNm,
+        TCP.PARTNER_TEL AS partnerTel,
+        TCP.PARTNER_HP AS partnerHp,
+        TCP.PARTNER_FAX AS partnerFax,
+        TCP.PARTNER_EMAIL AS partnerEmail
+        FROM T_COM_PARTNERINFO TCP
+        <choose>
+            <when test='"Y".equals(regYn)'>
+                INNER JOIN T_PARTNER_SIGN TPS ON TPS.CONT_PARTNER_ID = TCP.PARTNER_ID AND TPS.CONT_BIZ = TCP.PARTNER_CLASS
+            </when>
+        </choose>
+        <include refid="certPartnerWhere"/>
+        ORDER BY TCP.PARTNER_ID ASC
+
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <sql id="certPartnerWhere">
+        <where>
+            TCP.PARTNER_CLASS != 'MM'
+            <if test="partnerNm != null and partnerNm != ''">
+                AND (TCP.PARTNER_NM LIKE '%' + #{partnerNm} + '%' OR TCP.PARTNER_NM2 LIKE '%' + #{partnerNm} + '%' OR TCP.PARTNER_ID LIKE '%' + #{partnerId} + '%')
+            </if>
+            <if test="partnerClass != null and partnerClass != ''">
+                AND (#{partnerClass} = CASE WHEN #{partnerClass} = '' THEN '' ELSE TCP.PARTNER_CLASS END)
+            </if>
+        </where>
+    </sql>
+
+    <!-- 협력사 공인인증등록현황 - 엑셀 다운로드 -->
+    <select id="selectCertPartnerListForExcel" resultType="CertPartnerDto">
+        /* CertMapper.selectCertPartnerListForExcel */
+        SELECT
+            PARTNER_ID AS partnerId,
+            CASE
+                WHEN LEFT(PARTNER_ID, 4) = '0000' THEN SUBSTRING(PARTNER_ID, 5, LEN(PARTNER_ID))
+                ELSE PARTNER_ID
+            END AS formatPartnerId,
+            PARTNER_CLASS AS partnerClass,
+            CASE
+                WHEN PARTNER_CLASS = 'SD' THEN '영업'
+                WHEN PARTNER_CLASS = 'MM' THEN '구매'
+                WHEN PARTNER_CLASS = 'ZZ' THEN '일반'
+                ELSE PARTNER_CLASS
+            END AS partnerClassNm,
+            PARTNER_NM AS partnerNm,
+            PARTNER_NM2 AS partnerNm2,
+            PARTNER_ADDR AS partnerAddr,
+            PARTNER_ZIP AS partnerZip,
+            PARTNER_REP AS partnerRep,
+            PARTNER_BIZNO AS partnerBizNo,
+            PARTNER_BIZNM AS partnerBizNm,
+            PARTNER_TEL AS partnerTel,
+            PARTNER_HP AS partnerHp,
+            PARTNER_FAX AS partnerFax,
+            PARTNER_EMAIL AS partnerEmail
+        FROM T_COM_PARTNERINFO
+        <include refid="certPartnerWhere"/>
+        ORDER BY PARTNER_ID ASC
+    </select>
+
+    <!-- 공인인증등록(협력사) - 리스트 CNT -->
+    <select id="selectCertPartnerDtlCnt" resultType="int">
+        /* CertMapper.selectCertPartnerDtlCnt */
+        SELECT COUNT(*) AS totalCnt
+        FROM T_PARTNER_SIGN
+        <include refid="certPartnerDtlWhere"/>
+    </select>
+
+    <!-- 공인인증등록(협력사) - 리스트 조회 -->
+    <select id="selectCertPartnerDtl" resultType="CertPartnerDto">
+        /* CertMapper.selectCertPartnerDtl */
+        SELECT
+            CONT_PARTNER_ID AS partnerId,
+            CASE
+                WHEN LEFT(CONT_PARTNER_ID, 4) = '0000' THEN SUBSTRING(CONT_PARTNER_ID, 5, LEN(CONT_PARTNER_ID))
+                ELSE CONT_PARTNER_ID
+            END AS formatPartnerId,
+            CONT_BIZ AS partnerClass,
+            PSNR AS psnr,
+            SIGNKEY_KD AS signkeyKd,
+            FORMAT(CREATEDATE, 'yyyy-MM-dd') AS createDate,
+            USE_YN AS useYn,
+            DEL_YN AS delYn
+        FROM T_PARTNER_SIGN
+        <include refid="certPartnerDtlWhere"/>
+    </select>
+
+    <sql id="certPartnerDtlWhere">
+        <where>
+            CONT_PARTNER_ID = #{partnerId}
+            AND DEL_YN != 'Y'
+            <if test="partnerClass != null and partnerClass != ''">
+                AND CONT_BIZ = #{partnerClass}
+            </if>
+            <if test="fromDate != null and fromDate != '' and toDate != null and toDate != ''">
+                AND CREATEDATE BETWEEN #{fromDate} AND #{toDate}
+            </if>
+        </where>
+    </sql>
+
+    <!-- 공인인증등록(협력사) - 중복체크 -->
+    <select id="countPartnerCertSignKey" resultType="int">
+        /* CertMapper.countPartnerCertSignKey */
+        SELECT COUNT(*)
+        FROM T_PARTNER_SIGN
+        WHERE SIGNKEY_KD = #{signkeyKd}
+            AND CONT_PARTNER_ID = #{partnerId}
+            AND CONT_BIZ = #{partnerClass}
+            AND DEL_YN != 'Y'
+    </select>
+
+    <!-- 공인인증등록(협력사) - 공인인증서 저장 -->
+    <insert id="insertCertSignkeyPartner">
+        /* CertMapper.insertCertSignkeyPartner */
+        INSERT INTO T_PARTNER_SIGN (
+            CONT_PARTNER_ID,
+            CONT_BIZ,
+            PSNR,
+            SIGNKEY_KD,
+            CREATE_ID,
+            CREATEDATE,
+            USE_YN,
+            DEL_YN
+        )
+            SELECT
+                #{partnerId},
+                #{partnerClass},
+                dbo.ufn_lpad(CONVERT(VARCHAR, CONVERT(NUMERIC, ISNULL(MAX(PSNR), 0)) + 1), 10, '0'),
+                #{signkeyKd},
+                #{partnerId},
+                GETDATE(),
+                'N',
+                'N'
+        FROM T_PARTNER_SIGN
+        WHERE CONT_PARTNER_ID = #{partnerId}
+            AND CONT_BIZ = #{partnerClass}
+    </insert>
+
+    <update id="updateCertPartnerDtl">
+        /* CertMapper.updateCertPartnerDtl */
+        UPDATE T_PARTNER_SIGN
+        SET
+            USE_YN = #{useYn},
+            DEL_YN = #{delYn}
+        WHERE
+            CONT_PARTNER_ID = #{partnerId}
+            AND CONT_BIZ = #{partnerClass}
+            AND PSNR = #{psnr}
+    </update>
+</mapper>

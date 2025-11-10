@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="dma_setting">
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.btn_cancel_onclick = function () {
+	com.win.closePopup();
+};
+
+scwin.btn_trigger1_onclick = function(e) {
+	com.win.closePopup();
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents">
+    	<xf:group class="popup-head" id="" style="">
+    		<xf:group class="title" id="" style="">
+    			<xf:group class="tit" id="">
+    				<w2:textbox id="" label="공지사항 등록" style="" tagname="strong"></w2:textbox>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="" id="" style="">
+    			<xf:trigger class="btn-popup-close" id="btn_trigger1" style="" type="button" ev:onclick="scwin.btn_trigger1_onclick">
+    				<xf:label><![CDATA[닫기]]></xf:label>
+    			</xf:trigger>
+    		</xf:group>
+    	</xf:group><xf:group style="" id="" class="table-write">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:180px;"></xf:group>
+    				<xf:group style="width:280px;" tagname="col"></xf:group>
+    				<xf:group style="width:180px;" tagname="col"></xf:group>
+    				<xf:group style="" tagname="col"></xf:group>
+
+
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox id="" label="공지사항 유형선택" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 appearance="full" cols="" disabled="" id="" ref="" renderType="radiogroup" rows="1" selectedIndex="0"
+    						style="" tabIndex="">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[전체]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[영업]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[서비스]]></xf:label>
+    								<xf:value><![CDATA[N]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="공지사항 상태" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+    						ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:140px" submenuSize="auto">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[긴급]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[일반]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[필독]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="제목" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input id="" style="width:100%;" class="medium"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="작성자" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="medium" id="" style="width:100%;"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="작성자" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group class="writer-info" style="" tagname="div">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    							<w2:rowspan>1</w2:rowspan>
+    						</w2:attributes>
+    						<xf:group class="info" style="" tagname="div">
+    							<w2:attributes>
+    								<w2:colspan>3</w2:colspan>
+    								<w2:rowspan>1</w2:rowspan>
+    							</w2:attributes>
+    							<w2:textbox id="" label="영업관리팀" style="" class="tit"></w2:textbox>
+    							<xf:group class="etc" style="" tagname="div">
+    								<w2:attributes>
+    									<w2:colspan>3</w2:colspan>
+    									<w2:rowspan>1</w2:rowspan>
+    								</w2:attributes>
+    								<xf:group id="">
+    									<w2:textbox tagname="span" style="" id="" label="등록일" class=""></w2:textbox>
+    									<w2:textbox tagname="span" style="" id="" label="2024-11-22 15:33" class=""></w2:textbox>
+    								</xf:group>
+    								<xf:group id="" style="">
+    									<w2:textbox class="" id="" label="조회수" style="" tagname="span"></w2:textbox>
+    									<w2:textbox class="" id="" label="12,322" style="" tagname="span"></w2:textbox>
+    								</xf:group>
+    							</xf:group>
+    						</xf:group>
+    						<xf:group class="receiving" style="" tagname="div">
+    							<w2:attributes>
+    								<w2:colspan>3</w2:colspan>
+    								<w2:rowspan>1</w2:rowspan>
+    							</w2:attributes>
+    							<xf:trigger type="button" id="" style="width:85px;" class="btn-rc">
+    								<xf:label><![CDATA[수신내역]]></xf:label>
+    							</xf:trigger>
+    							<xf:trigger class="btn-print" id="" style="" type="button">
+    								<xf:label><![CDATA[]]></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+
+    					</xf:group>
+
+    				</xf:group>
+
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+
+    	<xf:group id="" style="" class="write-area">
+    		<xf:group id="" class="edit-area" style="margin-bottom:20px;">
+    			<w2:editor style="width:100%;height:400px;" id=""></w2:editor>
+    		</xf:group>
+    		<xf:group id="" class="file-list-head">
+    			<xf:group style="" id="" class="title">
+    				<w2:textbox id="" label="첨부파일" style="" class="tit"></w2:textbox>
+    				<w2:textbox id="" label="Total 3 / 5.3MB" style="" class="total"></w2:textbox>
+    			</xf:group>
+    			<xf:group class="right" id="" style="">
+    				<xf:trigger type="button" id="" style="" class="btn_cm btn-gray">
+    					<xf:label><![CDATA[파일첨부]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="file-list" id="" style="">
+    			<xf:group class="name ppt" id="" style="">
+    				<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+    				<w2:textbox id="" label="1.3MB" style="" tagname="span" class="data"></w2:textbox>
+    				<xf:trigger class="btn-del" id="" style="" type="button">
+    					<xf:label><![CDATA[]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+
+    			<xf:group class="name etc" id="" style="">
+    				<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+    				<w2:textbox class="data" id="" label="1.3MB" style="" tagname="span"></w2:textbox>
+    				<xf:trigger class="btn-del" id="" style="" type="button">
+    					<xf:label></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    			<xf:group class="name excel" id="" style="">
+    				<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+    				<w2:textbox class="data" id="" label="1.3MB" style="" tagname="span"></w2:textbox>
+    				<xf:trigger class="btn-del" id="" style="" type="button">
+    					<xf:label></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    			<xf:group class="name ppt" id="" style="">
+    				<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+    				<w2:textbox class="data" id="" label="1.3MB" style="" tagname="span"></w2:textbox>
+    				<xf:trigger class="btn-del" id="" style="" type="button">
+    					<xf:label></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+
+    	</xf:group>
+    	<xf:group class="btn-area" id="" style="">
+    		<xf:trigger class="btn_cm btn-blue h46" id="btn_cancel" style="width:120px;" type="button"
+    			ev:onclick="scwin.btn_cancel_onclick">
+    			<xf:label><![CDATA[저장]]></xf:label>
+    		</xf:trigger>
+    	</xf:group>
+    	
+    </xf:group>
+	</body>
+</html>

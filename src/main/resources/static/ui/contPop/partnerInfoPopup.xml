@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM003P01" meta_programName="메뉴별 사용자 조회 팝업" meta_programDesc="메뉴별 사용자 조회 팝업" meta_author="Inswave Systems" meta_date="2021.02.25">
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="dlt_partner" baseNode="list" saveRemovedData="true" repeatNode="map" ev:oncelldatachange="">
+				    <w2:columnInfo>
+				        <w2:column id="partnerId" name="파트너 ID" dataType="text"></w2:column>
+				        <w2:column id="formatPartnerId" name="파트너 ID" dataType="text"></w2:column>
+				        <w2:column id="partnerClass" name="파트너 등급" dataType="text"></w2:column>
+				        <w2:column id="partnerClassNm" name="파트너 등급명" dataType="text"></w2:column>
+				        <w2:column id="partnerNm" name="파트너명" dataType="text"></w2:column>
+				        <w2:column id="partnerNm2" name="파트너명2" dataType="text"></w2:column>
+				        <w2:column id="partnerAddr" name="파트너 주소" dataType="text"></w2:column>
+				        <w2:column id="partnerZip" name="우편번호" dataType="text"></w2:column>
+				        <w2:column id="partnerRep" name="대표자명" dataType="text"></w2:column>
+				        <w2:column id="partnerBizNo" name="사업자 등록번호" dataType="text"></w2:column>
+				        <w2:column id="partnerBizNm" name="업태" dataType="text"></w2:column>
+				        <w2:column id="partnerTel" name="파트너 전화번호" dataType="text"></w2:column>
+				        <w2:column id="partnerHp" name="파트너 휴대전화번호" dataType="text"></w2:column>
+				        <w2:column id="partnerFax" name="파트너 팩스번호" dataType="text"></w2:column>
+				        <w2:column id="partnerEmail" name="파트너 이메일" dataType="text"></w2:column>
+				        <w2:column id="useYn" name="사용 여부" dataType="text"></w2:column>
+				        <w2:column id="modEmpNo" name="수정자 ID" dataType="text"></w2:column>
+				        <w2:column id="partnerKdGrp" name="파트너 KD 그룹" dataType="text"></w2:column>
+				        <w2:column id="partnerVkGrp" name="파트너 VK 그룹" dataType="text"></w2:column>
+				        <w2:column id="delYn" name="삭제" dataType="text"></w2:column>
+				    </w2:columnInfo>
+				</w2:dataList>
+
+				<w2:dataMap baseNode="map" id="dma_search">
+					<w2:keyInfo>
+						<w2:key id="partnerId" name="파트너" dataType="text"></w2:key>
+						<w2:key id="partnerNm" name="파트너명" dataType="text"></w2:key>
+						<w2:key id="partnerClass" name="계약업무" dataType="text"></w2:key>
+						
+						<w2:key id="currentPage" name="현재페이지" dataType="text"></w2:key>					
+						<w2:key id="pageSize" name="페이지출력개수" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				
+				<w2:dataMap baseNode="map" id="dma_totalCnt">
+					<w2:keyInfo>
+						<w2:key id="totalCnt" name="총개수" dataType="number"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getPartnerList" ref="data:json,dma_search" target='data:json,["dlt_partner", "dma_totalCnt"]' action="/api/common/getPartnerList"
+				method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+				processMsg="조회중..." ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getPartnerList_submitdone" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.search = true;
+scwin.param = com.data.getParameter();
+
+/**
+  * 초기 스크립트 수행 함수 정의
+  */
+scwin.onpageload = function () {
+  dma_search.set("currentPage", 1);
+  dma_search.set("pageSize", 10);	
+  
+  if (scwin.param.data != null) {
+    dma_search.setJSON(scwin.param.data);
+    scwin.btn_search_onclick();
+  }
+
+  com.win.setEnterKeyEvent(tbl_search, scwin.btn_search_onclick);
+};
+
+/**
+ * 화면 초기화 데이터가 모두 로딩되면 발생하는 이벤트
+ */
+scwin.ondataload = function () {    
+};
+
+scwin.btn_search_onclick = function() {
+	scwin.search = true;
+	com.sbm.execute(sbm_getPartnerList);
+};
+
+scwin.sbm_getPartnerList_submitdone = function(e) {
+    if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		 if (scwin.search) {
+            scwin.setPageList();
+            scwin.search = false;
+        }
+    }
+};
+
+scwin.setPageList = function () {
+	let pageSize = dma_search.get("pageSize");
+	let totalCnt = dma_totalCnt.get("totalCnt");
+	let finalPageNo = parseInt(totalCnt / pageSize);
+	if (totalCnt % pageSize > 0) {
+		finalPageNo++;
+	}
+	page_list.setCount(finalPageNo);
+}
+
+scwin.sbx_pageSize_onviewchange = function(info) {
+    scwin.search = true;
+    dma_search.set("currentPage", 1);
+    dma_search.set("pageSize", info.newValue);
+    com.sbm.execute(sbm_getPartnerList);
+};
+
+scwin.page_list_onchange = function(current,before) {
+    dma_search.set("currentPage", current);
+    com.sbm.execute(sbm_getPartnerList);
+};
+
+scwin.grd_partner_oncelldblclick = function(row,col,colId) {
+  com.win.closePopup(this.getRowJSON(row));
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group id="" class="pop_contents title-on">
+			<xf:group id="tbl_search" style="" tagname="div" class="search-box1">
+
+    		<xf:group id="" class="box">
+    			<w2:textbox id="" label="협력사명" style=""></w2:textbox>
+    			<xf:group tagname="div" style="flex:1;" class="">
+    				<w2:attributes>
+    					<w2:colspan>3</w2:colspan>
+    				</w2:attributes>
+    				<xf:input style="width:100%;" id="empNm" ref="data:dma_search.partnerNm"></xf:input>
+    			</xf:group>
+    			<xf:group tagname="div" style="" class="">
+    				<xf:trigger disabled="" style="" id="btn_search" type="button" class="btn_cm sch" ev:onclick="scwin.btn_search_onclick">
+    					<xf:label><![CDATA[검색]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+    		
+    	</xf:group>
+			<w2:gridView adaptive="" adaptiveThreshold="" autoFit="allColumn" autoFitMinWidth="800" captionTitle="" checkReadOnlyOnCut=""
+				class="wq_gvw" dataList="data:dlt_partner" id="grd_partner"
+				keepDefaultColumnWidth="true" rowStatusHeaderValue="상태" rowStatusVisible="false" rowStatusWidth="" scrollByColumn="false"
+				scrollByColumnAdaptive="false" style="height: 250px;" tooltipDisplay="true" ev:oncelldblclick="scwin.grd_partner_oncelldblclick">
+				<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header style="" id="header1">
+					<w2:row style="" id="row1">
+						<w2:column width="90" blockSelect="false" displayMode="label" id="partnerId" inputType="text" value="협력사코드" dataType="text"></w2:column>
+						<w2:column width="90" blockSelect="false" displayMode="label" id="partnerClass" inputType="text" value="협력사구분" dataType="text"></w2:column>
+						<w2:column width="200" blockSelect="false" displayMode="label" id="partnerNm" inputType="text" value="협력사명1" dataType="text" textAlign="left"></w2:column>
+						<w2:column width="250" blockSelect="false" displayMode="label" id="partnerNm2" inputType="text" value="협력사명2" dataType="text" textAlign="left"></w2:column>
+						<w2:column width="100" blockSelect="false" displayMode="label" id="partnerBizNo" inputType="text" value="사업자번호" dataType="text" textAlign="left"></w2:column>							
+						<w2:column width="350" blockSelect="false" displayMode="label" id="partnerAddr" inputType="text" value="주소" dataType="text"></w2:column>						
+						<w2:column width="60" blockSelect="false" displayMode="label" id="partnerRep" inputType="text" value="대표자" dataType="text"></w2:column>
+						<w2:column width="180" blockSelect="false" displayMode="label" id="partnerEmail" inputType="text" value="E-Mail" dataType="text"></w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody style="" id="gBody1">
+					<w2:row style="" id="row2">
+						<w2:column blockSelect="false" id="formatPartnerId" inputType="text" width="171" style="" ignoreStatus="true" readOnly="true"></w2:column>
+						<w2:column blockSelect="false" id="partnerClassNm" inputType="text" width="171" style="" readOnly="true"></w2:column>
+						<w2:column blockSelect="false" id="partnerNm" inputType="text" width="171" style="" textAlign="left" readOnly="true"></w2:column>
+						<w2:column blockSelect="false" id="partnerNm2" inputType="text" width="171" style="" textAlign="left" readOnly="true"></w2:column>
+						<w2:column blockSelect="false" id="partnerBizNo" inputType="text" width="171" style="" textAlign="left" readOnly="true"></w2:column>
+						<w2:column blockSelect="false" id="partnerAddr" inputType="text" width="171" style="" textAlign="left" readOnly="true"></w2:column>
+						<w2:column blockSelect="false" id="partnerRep" inputType="text" width="171" style="" readOnly="true"></w2:column>
+						<w2:column blockSelect="false" id="partnerEmail" inputType="text" width="171" style="" readOnly="true"></w2:column>		
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+			<xf:group class="paging" id="" style="">
+				<w2:pageList class="wq_pglist" displayButtonType="display" displayFormat="#" ev:onchange="scwin.page_list_onchange"
+					id="page_list" pageSize="10" renderType="" style="">
+				</w2:pageList>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

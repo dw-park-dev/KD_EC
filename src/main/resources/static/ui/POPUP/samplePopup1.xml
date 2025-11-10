@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="dma_setting">
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+scwin.mainSetPop = "";
+
+scwin.btn_cancel_onclick = function () {
+	com.win.closePopup();
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents">
+    	<xf:group id="" class="popup-head">
+    		<xf:group style="" id="" class="title"><xf:group id="" class="tit"><w2:textbox tagname="strong" style="" id="" label="주문등록"></w2:textbox></xf:group><xf:trigger style="" id="" type="button" class="btn-reload">
+    				<xf:label><![CDATA[]]></xf:label>
+    			</xf:trigger>
+    			
+    		</xf:group>
+    		<xf:group class="" id="" style="">
+    			<xf:trigger class="btn-popup-close" id="" style=""
+    				type="button">
+    				<xf:label><![CDATA[닫기]]></xf:label>
+    			</xf:trigger>
+    		</xf:group>
+    	</xf:group>
+    	<xf:group style="margin-bottom:40px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:180px;"></xf:group>
+    				<xf:group style="width:280px;" tagname="col"></xf:group>
+    				<xf:group style="width:180px;" tagname="col"></xf:group>
+    				<xf:group style="" tagname="col"></xf:group>
+
+
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox id="" label="배송유형 선택" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+    						ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:200px;" submenuSize="auto">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[배송요청]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[자가수송]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[설치만 요청]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[소량배송요청]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[지역자가수송]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="배송주소" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="" style="" class="search-inp">
+    						<xf:input id="" style="width:100%;" class="medium"></xf:input>
+    						<xf:trigger type="button" id="" style="" class="btn-srch">
+    							<xf:label><![CDATA[]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="대상자제 등록" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="" class="flex gap10">
+    						<xf:group style="width:70%;" id="" class="search-inp">
+    							<xf:input style="width:100%;" id="" class="medium"></xf:input>
+    							<xf:trigger style="" id="" type="button" class="btn-srch">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    						<xf:trigger class="btn_cm btn-gray ico-download-white h38" id="" style="" type="button">
+    							<xf:label><![CDATA[자제리스트]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="제품계층구조 1" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+
+    					<xf:select selectedindex="-1" id="" appearance="full" style="" cols="" rows="" ref="" renderType="checkboxgroup">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[NA_온수기]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[NA_기타품목]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select>
+    				</xf:group>
+
+    			</xf:group>
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="제품계층구조 2" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select appearance="full" cols="" id="" ref="" renderType="checkboxgroup" rows="" selectedindex="-1" style="">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[환기청정]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[히트펌프]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[온수매트]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[통합 유닛배관]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[전기오븐]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="제품계층구조 3" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select appearance="full" cols="" id="" ref="" renderType="checkboxgroup" rows="" selectedindex="-1" style="">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[CNB]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[RGA]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[GRB]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[GRF]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[GRB]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[GRF]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[GRB]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[GRF]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[RGC]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[RGB]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[RAC]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group style="" tagname="tr">
+    				<xf:group class="" style="" tagname="th">
+    					<w2:textbox id="" label="옵션" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select appearance="full" cols="" id="" ref="" renderType="checkboxgroup" rows="" selectedindex="-1" style="">
+    						<xf:choices>
+    							<xf:item>
+    								<xf:label><![CDATA[LN]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[LP]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[FP]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    							<xf:item>
+    								<xf:label><![CDATA[FE]]></xf:label>
+    								<xf:value><![CDATA[]]></xf:value>
+    							</xf:item>
+    						</xf:choices>
+    					</xf:select>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    	<xf:group class="wrap-type1" id="" style="">
+    		<xf:group id="">
+    			<xf:group id="" class="title">
+    				<xf:group id="" class="tit">
+    					<w2:textbox id="" label="상세조회" style="" class="title1"></w2:textbox>
+    				</xf:group>
+    				<xf:group id="" style="" class="right">
+    					<xf:trigger class="btn_cm btn-white ico-refresh" id="" style="" type="button">
+    						<xf:label><![CDATA[제품계층구조 초기화]]></xf:label>
+    					</xf:trigger>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group id="" class="list-type1" style="height:251px;">
+    				<xf:group id="" tagname="ul">
+    					<xf:group id="" tagname="li">
+    						<xf:group style="" id="" class="info">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group id="" class="right">
+    							<xf:select selectedindex="-1" id="" appearance="full" style="" renderType="checkboxgroup" cols="" rows=""
+    								ref="" class="only-type">
+    								<xf:choices>
+    									<xf:item>
+    										<xf:label><![CDATA[chk]]></xf:label>
+    										<xf:value><![CDATA[chk]]></xf:value>
+    									</xf:item>
+    								</xf:choices>
+    							</xf:select>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:select appearance="full" class="only-type" cols="" id="" ref="" renderType="checkboxgroup" rows=""
+    								selectedindex="-1" style="">
+    								<xf:choices>
+    									<xf:item>
+    										<xf:label><![CDATA[chk]]></xf:label>
+    										<xf:value><![CDATA[chk]]></xf:value>
+    									</xf:item>
+    								</xf:choices>
+    							</xf:select>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:select appearance="full" class="only-type" cols="" id="" ref="" renderType="checkboxgroup" rows=""
+    								selectedindex="-1" style="">
+    								<xf:choices>
+    									<xf:item>
+    										<xf:label><![CDATA[chk]]></xf:label>
+    										<xf:value><![CDATA[chk]]></xf:value>
+    									</xf:item>
+    								</xf:choices>
+    							</xf:select>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:select appearance="full" class="only-type" cols="" id="" ref="" renderType="checkboxgroup" rows=""
+    								selectedindex="-1" style="">
+    								<xf:choices>
+    									<xf:item>
+    										<xf:label><![CDATA[chk]]></xf:label>
+    										<xf:value><![CDATA[chk]]></xf:value>
+    									</xf:item>
+    								</xf:choices>
+    							</xf:select>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:select appearance="full" class="only-type" cols="" id="" ref="" renderType="checkboxgroup" rows=""
+    								selectedindex="-1" style="">
+    								<xf:choices>
+    									<xf:item>
+    										<xf:label><![CDATA[chk]]></xf:label>
+    										<xf:value><![CDATA[chk]]></xf:value>
+    									</xf:item>
+    								</xf:choices>
+    							</xf:select>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:select appearance="full" class="only-type" cols="" id="" ref="" renderType="checkboxgroup" rows=""
+    								selectedindex="-1" style="">
+    								<xf:choices>
+    									<xf:item>
+    										<xf:label><![CDATA[chk]]></xf:label>
+    										<xf:value><![CDATA[chk]]></xf:value>
+    									</xf:item>
+    								</xf:choices>
+    							</xf:select>
+    						</xf:group>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group id="" style="">
+    			<xf:group class="title" id="">
+    				<xf:group class="tit" id="">
+    					<w2:textbox class="title1" id="" label="주문리스트" style=""></w2:textbox>
+    				</xf:group>
+    				<xf:group class="right" id="" style=""></xf:group>
+    			</xf:group>
+    			<xf:group class="list-type1" id="" style="height:251px;">
+    				<xf:group id="" tagname="ul">
+    					<xf:group id="" tagname="li">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:trigger type="button" id="" style="" class="btn-favorite active">
+    								<xf:label><![CDATA[]]></xf:label>
+    							</xf:trigger>
+    							<xf:trigger class="btn-trash" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:trigger class="btn-favorite" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    							<xf:trigger class="btn-trash" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:trigger class="btn-favorite" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    							<xf:trigger class="btn-trash" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:trigger class="btn-favorite" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    							<xf:trigger class="btn-trash" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:trigger class="btn-favorite" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    							<xf:trigger class="btn-trash" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    					<xf:group id="" tagname="li" style="">
+    						<xf:group class="info" id="" style="">
+    							<w2:textbox id="" label="403gGPD" style="" tagname="strong"></w2:textbox>
+    							<w2:textbox id="" label="PGPD0465FD001 4035GPD,400,000kcal,F,D,LN" style="" tagname="p"></w2:textbox>
+    						</xf:group>
+    						<xf:group class="right" id="">
+    							<xf:trigger class="btn-favorite" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    							<xf:trigger class="btn-trash" id="" style="" type="button">
+    								<xf:label></xf:label>
+    							</xf:trigger>
+    						</xf:group>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    	<xf:group class="btn-area" id="" style="">
+    		<xf:trigger class="btn_cm btn-blue h46" ev:onclick="scwin.btn_cancel_onclick" id="btn_trigger1" style="width:120px;"
+    			type="button">
+    			<xf:label><![CDATA[선택완료]]></xf:label>
+    		</xf:trigger>
+    	</xf:group>
+    	
+    </xf:group>
+	</body>
+</html>

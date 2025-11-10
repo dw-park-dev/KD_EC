@@ -1,0 +1,22 @@
+w5xml:
+  login: /cm/main/login.xml
+  defIndex: /cm/main/index_tabControl.xml
+  main:
+    tab: /cm/main/index_tabControl.xml
+    win: /cm/main/index_windowContainer.xml
+    wfm: =/cm/main/index_wframe.xml
+  auth:
+    check: /cm/main/auth_check.xml
+  setting:
+    default:
+      layout: T
+      isUseShortCut: Y
+    code:
+      DB: D
+      LS: L
+system:
+  admin:
+    id: 100001
+resouce:
+  image:
+    img_empty_profile: /cm/images/ico_menu_on01.png

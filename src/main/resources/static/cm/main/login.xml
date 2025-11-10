@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="dma_loginCheck">
+					<w2:keyInfo>
+						<w2:key id="username" name="아이디" dataType="text"></w2:key>
+						<w2:key id="password" name="비밀번호" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data use="false">
+						<password><![CDATA[1234]]></password>
+						<username><![CDATA[NA100001A01]]></username>
+					</w2:data>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" repeatNode="map" id="dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="idSaveChecked" name="아이지저장" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_loginCheck" ref="data:json,dma_loginCheck" target='' action="/login" method="post"
+				mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" mode="asynchronous" processMsg=""
+				ev:submit="" ev:submitdone="scwin.sbm_Login_submitdone" ev:submiterror="" abortTrigger="" customHandler="">
+			</xf:submission>
+		</xf:model>
+		
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+		
+		<script type="text/javascript" lazy="false"><![CDATA[
+scwin.onpageload = function () {
+	// 로컬스토리지에서 저장된 사용자 이름 가져오기
+    var savedUsername = $p.local.getItem("kdppSavedUsername");
+
+    // 저장된 사용자 이름이 있으면 초기화
+    if (savedUsername) {
+        dma_loginCheck.set("username", savedUsername); // 데이터맵에 값 설정
+        chk_idSave.setValue("Y"); // 아이디 저장 체크박스 체크
+    } else {
+        chk_idSave.setValue(""); // 체크박스 해제
+    }
+
+	//input clear버튼	
+	$('.login_form .form_group .form_item input').on('input active', function () {
+		var $this = $(this);
+		var visible = Boolean($this.val());
+		$this.siblings('.btn_login_close').toggleClass('hidden', !visible)
+	}).trigger('active');
+
+	$('.btn_login_close').click(function () {
+		$(this).siblings('input').val('').trigger('active').focus();
+	});
+
+	 $('.btn-show').on('click', function() {
+		const $input = $('.cont_pwd');
+		const type = $input.attr('type') === 'password' ? 'text' : 'password';
+		$input.attr('type', type);
+		
+		$(this).toggleClass('active');
+	});
+
+	
+
+	var initUrl = location.href;
+
+	if (initUrl.indexOf("#") > -1) {
+		com.win.goHome();
+	}
+	ibx_empCd.focus();
+
+
+
+};
+
+scwin.btnUserSelect_onclick = function () {
+	$(".user_box .items").toggleClass("on");
+};
+
+/**
+ * 아이디 입력 후 Keyup 이벤트 발생 시 실행
+ */
+scwin.ibx_empCd_onkeyup = function (e) {
+	if (e.keyCode == 13) {
+		sct_password.focus();
+	}
+};
+
+/**
+ * 패스워드 입력 후 Keyup 이벤트 발생 시 실행 - 로그인 트랜잭션 발생
+ */
+scwin.sct_password_onkeyup = function (e) {
+	if (e.keyCode == 13) {
+		scwin.btn_login_onclick();
+	}
+};
+
+/**
+ * 로그인 버튼 클릭시 실행 - 로그인 처리 트랜잭션 발생
+ */
+scwin.btn_login_onclick = function () {
+	if (com.data.validateGroup(grp_loginInfo)) {
+		// 아이디 저장 체크박스가 체크되어 있으면 쿠키에 저장
+        if (chk_idSave.getValue() == "Y") {
+            // 로컬스토리지에 저장
+            $p.local.setItem("kdppSavedUsername", dma_loginCheck.get("username"), 365);
+        } else {
+            // 체크 해제시 쿠키 삭제
+            $p.local.removeItem("kdppSavedUsername");
+        }
+
+		com.sbm.execute(sbm_loginCheck, dma_loginCheck.getJSON());
+	}
+};
+
+/**
+ * 로그인 submitdone 스크립트 - 로그인 성공여부 판단, 성공시 메인페이지 이동, 실패시 메세지 처리
+ */
+scwin.sbm_Login_submitdone = function (e) {
+	var resultData = e.responseJSON;
+
+	var result = resultData.rsMsg;
+
+	try {
+		if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+			// 메인화면으로 이동
+			com.win.goHome();
+		} else {
+			if (com.util.isEmpty(resultData.errorItem) === false) {
+				com.win.alert(result.message, function () {
+					if (resultData.errorItem == "ID") {
+						ibx_empCd.focus();
+					} else if (resultData.errorItem == "PASSWORD") {
+						dma_loginCheck.set("PASSWORD", "");
+						sct_password.focus();
+					}
+				});
+			}
+		}
+	} catch (ex) {
+		com.win.alert("서버 통신 도중 오류가 발생하였습니다. 잠시후 다시 시도해주시기 바랍니다.");
+	}
+};
+
+scwin.btn_logo_onclick = function () {
+	com.win.goHome();
+};
+
+/**
+ * 패스워드 찾기(변경)
+ */
+scwin.btn_passwordChange_onclick = function (row, col) {
+	if (!dma_loginCheck.get("username")) {
+            com.win.alert("아이디를 입력해주세요.");
+            return;
+        }
+
+	var data = { data: dma_loginCheck.getJSON(), 
+				 callbackFn: "scwin.callbackPasswordChange" };
+	var options = {
+		id: "PasswordFindChangePopup",
+		popupName: "패스워드 찾기(변경)",
+		width: 450, height: 550
+	};
+	com.win.openPopup("/cm/xml/passwordFindChange.xml", options, data);
+};
+
+scwin.callbackPasswordChange = function (obj) {
+	com.win.alert("비밀번호가 성공적으로 변경되었습니다.");
+}	
+]]></script>
+		
+		
+	</head>
+	<body ev:onpageload="scwin.onpageload"><xf:group class="login_wrap type2">
+			<xf:group class="login_container" id="">
+
+				<xf:group id="" style="" class="img-box"></xf:group>
+				<xf:group class="login_contents" id="grp_loginInfo" style="">
+					<xf:group id="" tagname="h1">						
+						<xf:image alt="" id="" src="../../cm/images/common/logo_cont_blue.png" style="height:45px"></xf:image>
+					</xf:group>
+					<xf:group id="" tagname="ul">
+						<xf:group id="" tagname="li">
+							<xf:input useVerticalAlign="" displayFormatter="" customModelUnformatter="" autocomplete="off"  dataType="text"
+								useMonthYearFormat=""  type="" disabled="" style="" id="ibx_empCd"
+								customModelFormatter="" class="cont_user" ref="data:dma_loginCheck.username" ev:onkeyup="scwin.ibx_empCd_onkeyup"
+								displayFormat="" nextTabID="sct_password"  ignoreChar="" validator="" mandatory="true" placeholder="아이디를 입력해 주세요" enterBlur="false">
+							</xf:input>
+						</xf:group>
+						<xf:group id="" tagname="li">
+							<xf:secret ref="data:dma_loginCheck.password" nextTabID="btn_login" style="" id="sct_password" class="cont_pwd"
+								refSync="true" ev:onkeyup="scwin.sct_password_onkeyup" mandatory="true" placeholder="비밀번호를 입력해 주세요">
+							</xf:secret>
+							<w2:button style="" id="" label="숨기기" class="btn-show"></w2:button>
+						</xf:group>
+						<xf:group id="" style="" tagname="li">
+							<xf:trigger class="btn_login" id="btn_login" style="" type="button" ev:onclick="scwin.btn_login_onclick">
+								<xf:label><![CDATA[로그인]]></xf:label>
+							</xf:trigger>
+						</xf:group>
+						<xf:group class="last" id="" style="" tagname="li">
+							<xf:group id="">
+								<xf:select appearance="full" cols="" id="chk_idSave" ref="" renderType="checkboxgroup" rows="" selectedindex="-1"
+									style="">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[아이디 저장]]></xf:label>
+											<xf:value><![CDATA[Y]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select>
+							</xf:group>
+							<xf:group id="" style="">
+								<!-- <w2:anchor id="" outerDiv="false" style="">
+									<xf:label><![CDATA[아이디찾기]]></xf:label>
+								</w2:anchor> -->
+								<w2:anchor id="btn_passwordChange" outerDiv="false" style="" ev:onclick="scwin.btn_passwordChange_onclick">
+									<xf:label><![CDATA[비밀번호찾기(변경)]]></xf:label>
+								</w2:anchor>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+
+				</xf:group>
+				</xf:group><xf:group id="" class="login-tip">
+					<w2:textbox id="" label="접속 오류 발생 시 해당 지사 담당자에게 문의하시기 바랍니다." style="" class="tip1"></w2:textbox>
+				</xf:group>
+</xf:group>
+		
+
+	</body>
+</html>

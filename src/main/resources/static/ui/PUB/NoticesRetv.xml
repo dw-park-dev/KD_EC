@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>			
+			<w2:workflowCollection></w2:workflowCollection>			
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+	pgl_exam1.setCount(14);
+	pgl_exam1.setSelectedIndex(1);
+
+};
+
+
+scwin.grp_group3_onclick = function(e) {
+	this.toggleClass('active');
+};
+
+scwin.tr_click_onclick = function(e) {
+	this.toggleClass('active');
+};
+
+scwin.grp_group4_onclick = function(e) {
+	this.toggleClass('active');
+};
+
+scwin.btn_trigger1_onclick = function(e) {
+	com.win.confirm('**  정보를 삭제 하시겠습니까?');
+};
+
+scwin.button1_onclick = function(e) {
+	More.toggleClass('active');
+};
+
+scwin.btnNoticeRegPopup = function(e) {
+	var options = {
+			"id" : "Notice",
+			'popupName' : "공지사항등록",
+			'width' : 800,	// 우측 팝업이라 width 값과 popupName 은 의미 없음
+		};
+	var popupUrl = "/ui/PUB/noticeRegPopup.xml";
+
+	com.win.openPopup(popupUrl, options);
+};
+]]></script>
+		<style type="text/css"><![CDATA[
+		
+		.right-type div{ background:#f2f2f2 !important; }
+		 ]]></style>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style="">
+			
+			<xf:group adaptiveThreshold="" class="gvwbox wq_flx" id="" style=""><w2:textbox id="" label="영업공지" style="" class="h2"></w2:textbox>
+				<xf:group adaptiveThreshold="" class="form-box" id="" style="">
+					<xf:group class="box" id="">
+						<w2:textbox class="tit" id="" label="기간선택" style=""></w2:textbox>
+						<xf:group id="" class="date-box">
+							<w2:inputCalendar footerDiv="true" rightAlign="false" focusOnDateSelect="false" style="" id=""
+								renderType="component" renderDiv="true" class="" calendarValueType="yearMonthDate" useButton="false" setCurrentDate="true">
+							</w2:inputCalendar>
+							<w2:span style="width:23px;" id="" label="~" class=""></w2:span>
+							<w2:inputCalendar footerDiv="true" rightAlign="false" focusOnDateSelect="false" style="" id="" renderType=""
+								renderDiv="true" class="" calendarValueType="yearMonthDate" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group class="box" id="" style="">
+						<w2:textbox class="tit" id="" label="선택" style=""></w2:textbox>
+						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:140px"
+							submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[제목]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[내용]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[작성자]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+						<xf:input id="" style="width: 240px;"></xf:input>
+						<xf:trigger class="btn-search" disabled="" ev:onclick="scwin.btn_search_onclick" id="" style="width:90px;"
+							type="button">
+							<xf:label><![CDATA[검색]]></xf:label>
+						</xf:trigger>
+					</xf:group>
+				</xf:group>
+				<xf:group style="" id="" class="table-head">
+					<xf:group style="" id="" class="left">
+
+						<xf:group id="" class="total">
+							<w2:textbox tagname="span" style="" id="" label="총" class=""></w2:textbox>
+							<w2:textbox tagname="strong" style="" id="" label="12" class="total"></w2:textbox>
+							<w2:textbox tagname="span" style="" id="" label="개" class=""></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group class="right" id="" style="">
+						<xf:trigger class="btn_cm ico-refresh" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+							<xf:label><![CDATA[취소]]></xf:label>
+						</xf:trigger>
+						<xf:trigger class="btn_cm ico-excel" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+							<xf:label><![CDATA[엑셀 다운로드]]></xf:label>
+						</xf:trigger>
+						<xf:trigger class="btn_cm btn-blue" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="width:80px;"
+							type="button">
+							<xf:label><![CDATA[등록]]></xf:label>
+						</xf:trigger>
+						<xf:trigger class="btn_cm btn-blue" ev:onclick="scwin.btnNoticeRegPopup" id="btn_trigger9" style="" type="button">
+							<xf:label><![CDATA[공지사항등록팝업]]></xf:label>
+						</xf:trigger>
+					</xf:group>
+				</xf:group>
+				<xf:group id="" class="table-list" style="margin-bottom:40px;">
+					<xf:group tagname="table" style="width:100%;" id="" class="">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:100px;"></xf:group>
+							<xf:group tagname="col" style=""></xf:group>
+							<xf:group tagname="col" style="width:120px;"></xf:group>
+							<xf:group tagname="col" style="width:250px;"></xf:group>
+						</xf:group>
+
+						<xf:group id="" tagname="tbody">
+							<xf:group tagname="tr" id="tr_click" ev:onclick="scwin.tr_click_onclick">
+								<xf:group tagname="td" style="">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox style="" id="" label="긴급" class="label1"></w2:textbox>
+								</xf:group>
+								<xf:group tagname="td" style="" class="text-left">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+
+									<w2:textbox tagname="span" style="" id="" label="게시판 타이틀 입니다. 게시판 타이틀 입니다."></w2:textbox>
+									<xf:image src="/cm/images/common/ico_file.svg" style="" id=""></xf:image>
+									<xf:image src="/cm/images/common/ico_new.svg" style="" id=""></xf:image>
+
+
+									<xf:group class="td-btns" id="" style="" tagname="div">
+										<w2:attributes>
+											<w2:scope>col</w2:scope>
+										</w2:attributes>
+										<xf:group id="">
+											<xf:trigger class="btn-td" id="" style="" type="button">
+												<xf:label><![CDATA[수정]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+										<xf:group id="">
+											<xf:trigger class="btn-td" ev:onclick="scwin.btn_trigger1_onclick" id="btn_trigger11" style=""
+												type="button">
+												<xf:label><![CDATA[삭제]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="td" style="" class="">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox style="" id="" label="영업관리팀" class="label3"></w2:textbox>
+								</xf:group>
+								<xf:group tagname="td" style="" class="txt-gray">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<xf:image src="/cm/images/common/ico_time.svg" style="" id=""></xf:image>
+									<w2:textbox tagname="span" style="" id="" label="2024-01-22 15:00"></w2:textbox>
+									<w2:textbox tagname="span" style="" id="" label="" class="td-line"></w2:textbox>
+									<w2:textbox tagname="span" style="" id="" label="12,520" class=""></w2:textbox>
+
+								</xf:group>
+							</xf:group>
+							<xf:group style="" tagname="tr" class="hide">
+								<xf:group class="view-area" style="" tagname="td">
+									<w2:attributes>
+										<w2:colspan>4</w2:colspan>
+									</w2:attributes>
+									<w2:textbox id="" label="클릭이벤트는 CRM 참고하여 수정&amp;작성하시면 됩니다!" style=""></w2:textbox>
+								</xf:group>
+							</xf:group>
+							<xf:group tagname="tr" style="" id="grp_group3" ev:onclick="scwin.grp_group3_onclick" class="">
+								<xf:group tagname="td" style="">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox style="" id="" label="필독" class="label2"></w2:textbox>
+								</xf:group>
+								<xf:group tagname="td" style="" class="text-left">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox tagname="span" style="" id="" label="마우스 오버하면 td-btn 을 show 아웃하면 hide(css로 일단 처리)"></w2:textbox>
+									<xf:group tagname="div" style="" class="td-btns" id="">
+										<w2:attributes>
+											<w2:scope>col</w2:scope>
+										</w2:attributes>
+										<xf:group id="">
+											<xf:trigger style="" id="" type="button" class="btn-td">
+												<xf:label><![CDATA[수정]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+										<xf:group id="">
+											<xf:trigger style="" id="btn_trigger1" type="button" class="btn-td"
+												ev:onclick="scwin.btn_trigger1_onclick">
+												<xf:label><![CDATA[삭제]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="td" style="" class="">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox style="" id="" label="영업관리팀" class="label3"></w2:textbox>
+								</xf:group>
+								<xf:group tagname="td" style="" class="txt-gray">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<xf:image src="/cm/images/common/ico_time.svg" style="" id=""></xf:image>
+									<w2:textbox tagname="span" style="" id="" label="2024-01-22 15:00"></w2:textbox>
+									<w2:textbox tagname="span" style="" id="" label="" class="td-line"></w2:textbox>
+									<w2:textbox tagname="span" style="" id="" label="12,520" class=""></w2:textbox>
+								</xf:group>
+							</xf:group>
+							<xf:group tagname="tr" style="" class="hide">
+								<xf:group tagname="td" style="" class="view-area">
+									<w2:attributes>
+										<w2:colspan>4</w2:colspan>
+									</w2:attributes>
+									<w2:textbox id=""
+										label="안녕하십니까. 영업관리팀 입니다.&lt;br/&gt; 품목별 설치적합성 검사 신청 현황(중대형보일러,  캐스케이드, NCB900,  지열히트펌프)  안내드립니다.&lt;br/&gt; 설치적합성 검사는 설치 품질 향상을 위해 도입된 제도로, 대리점에서 설치정보등록APP으로 현장을 등록하셔야만 센터에서 현장 확인이 가능합니다. 검사 신청률을 판매 권한 평가 요소로 활용하고 있으며, 각 품목별 검사 신청률 30% 미만시 판매 권한이 회수될 수 있기 때문에 대리점 대표님들의 적극적인 협조를 요청드립니다. (매년 7/1부터 1년간 누계 평가) 품목별 설치적합성 검사 신청률 및 진행 프로세스에 대해 아래 내용을 통해 확인 부탁드립니다. &lt;br/&gt; 프로세스에 대한 상세 내용은 별도 첨부파일을 통해 확인 바라며, 각 대리점별 현황은 지사 담당자에게 문의해주시기 바랍니다."
+										style="">
+									</w2:textbox>
+									<xf:group class="file-list" id="" style="">
+										<xf:group class="name ppt" id="" style="">
+											<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+										</xf:group>
+										<xf:group class="name etc" id="" style="">
+											<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+										</xf:group>
+										<xf:group class="name excel" id="" style="">
+											<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+										</xf:group>
+										<xf:group class="name ppt" id="" style="">
+											<w2:textbox id="" label="2024-00-00 제출서류(수정).ppt" style="" tagname="span"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="replay-area" style="">
+										<w2:attributes>
+											<w2:colspan>4</w2:colspan>
+										</w2:attributes>
+										<xf:group id="" class="title">
+											<w2:textbox style="" id="" label="댓글 수"></w2:textbox>
+											<w2:textbox id="" label="2" style="" tagname="strong"></w2:textbox>
+										</xf:group>
+										<xf:group class="" id="" style="" tagname="ul">
+											<xf:group id="grp_group1" tagname="li">
+												<xf:group id="" class="date">
+													<w2:textbox style="" id="" label="대구북구대리점" tagname="strong"></w2:textbox>
+													<w2:textbox id="" label="2024-02-11 13:00" style="" tagname="span"></w2:textbox>
+												</xf:group>
+												<xf:group id="" style="" class="text">
+													<w2:textbox id="" label="해결되었습니다. 감사합니다. 우측 버튼은 임시 스크립트" style=""></w2:textbox>
+												</xf:group>
+												<xf:group id="" style="" class="btns">
+
+													<w2:button style="" id="button1" class="btn-more" ev:onclick="scwin.button1_onclick"></w2:button>
+													<xf:group id="More" class="more" style="">
+														<w2:button class="" id="" label="수정" style=""></w2:button>
+														<w2:button class="" id="" style="" label="삭제"></w2:button>
+													</xf:group>
+												</xf:group>
+											</xf:group>
+										</xf:group>
+										<xf:group id="" class="write-box">
+											<xf:textarea id="" style="width:100%;height:40px;" placeholder="댓글을 작성해주세요"></xf:textarea>
+											<w2:button style="width: 80px;" id="" class="btn_cm" label="등록"></w2:button>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+
+
+							</xf:group>
+							<xf:group tagname="tr" style="" id="grp_group4" ev:onclick="scwin.grp_group4_onclick">
+								<xf:group tagname="td" style="">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox style="" id="" label="130" class=""></w2:textbox>
+								</xf:group>
+								<xf:group tagname="td" style="" class="text-left">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox tagname="span" style="" id="" label="게시판 타이틀 입니다. 게시판 타이틀 입니다."></w2:textbox>
+									<xf:group class="td-btns" id="" style="" tagname="div">
+										<w2:attributes>
+											<w2:scope>col</w2:scope>
+										</w2:attributes>
+										<xf:group id="">
+											<xf:trigger class="btn-td" id="" style="" type="button">
+												<xf:label><![CDATA[수정]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+										<xf:group id="">
+											<xf:trigger class="btn-td" ev:onclick="scwin.btn_trigger1_onclick" id="btn_trigger12" style=""
+												type="button">
+												<xf:label><![CDATA[삭제]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="td" style="" class="">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<w2:textbox style="" id="" label="영업관리팀" class="label3"></w2:textbox>
+								</xf:group>
+								<xf:group tagname="td" style="" class="txt-gray">
+									<w2:attributes>
+										<w2:scope>col</w2:scope>
+									</w2:attributes>
+									<xf:image src="/cm/images/common/ico_time.svg" style="" id=""></xf:image>
+									<w2:textbox tagname="span" style="" id="" label="2024-01-22 15:00"></w2:textbox>
+									<w2:textbox tagname="span" style="" id="" label="" class="td-line"></w2:textbox>
+									<w2:textbox tagname="span" style="" id="" label="12,520" class=""></w2:textbox>
+								</xf:group>
+
+							</xf:group>
+
+							<xf:group class="hide" style="" tagname="tr">
+								<xf:group class="view-area" style="" tagname="td">
+									<w2:attributes>
+										<w2:colspan>4</w2:colspan>
+									</w2:attributes>
+									<w2:textbox id="" label="클릭이벤트는 CRM 참고하여 수정&amp;작성하시면 됩니다!" style=""></w2:textbox>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+
+
+
+
+				<xf:group id="" class="paging">
+					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+						disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:90px;"
+						submenuSize="auto">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[10]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[20]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[30]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[40]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+					<w2:pageList ev:onchange="" ev:onclick="scwin.pgl_list_onclick" displayButtonType="display" displayFormat="#"
+						pageSize="10" pagingType="2" style="" id="pgl_exam1" renderType="" class="wq_pglist">
+					</w2:pageList>
+
+				</xf:group>
+
+				
+			</xf:group>
+
+		</xf:group></body>
+</html>

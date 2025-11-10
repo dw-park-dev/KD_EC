@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.batch.bidding.status.mapper.BidStatusMapper">
+
+
+    <!-- 입찰 마감 처리 대상 조회 -->
+    <select id="selectBidTargetList" resultType="BidMaster">
+        SELECT
+            BID_MSGNO as bidMsgNo,
+            BID_TO_DAY as bidToDay,
+            BID_TIME as bidTime,
+            BID_STS as bidSts
+        FROM T_BID_MST
+        WHERE BID_STS = 'B'
+    </select>
+
+    <!-- 입찰 상태를 마감으로 변경 -->
+    <update id="updateBidStatusToClose" parameterType="string">
+        UPDATE T_BID_MST
+        SET BID_STS = 'C'
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+</mapper>

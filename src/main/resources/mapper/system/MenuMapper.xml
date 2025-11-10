@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.system.mapper.MenuMapper">
+
+    <select id="selectMenu" resultType="MenuDto">
+        SELECT
+            M.MENU_CD AS menuCd,
+            M.MENU_NM AS menuNm,
+            M.MENU_LEVEL AS menuLevel,
+            M.SORT_ORDER AS sortOrder,
+            M.PROGRAM_CD AS programCd,
+            P.PROGRAM_GROUP_CD AS programGroupCd,
+            C.CDNAME AS programGroupNm,
+            P.PROGRAM_CD AS programCd,
+            P.PROGRAM_NM AS programNm,
+            M.USE_YN AS useYn,
+            M.NOTE AS note,
+            M.PARENT_MENU_CD AS parentMenuCd,
+            P.SRC_PATH AS srcPath,
+            COALESCE((SELECT S.MENU_NM from EC_MENU S WHERE S.MENU_CD = M.PARENT_MENU_CD), 'Parent Category') AS parentMenuNm
+        FROM EC_MENU M
+                LEFT OUTER JOIN EC_PROGRAM P
+                    ON M.PROGRAM_CD = P.PROGRAM_CD
+                LEFT OUTER JOIN T_COM_COMCODE C
+                    ON C.CD = P.PROGRAM_GROUP_CD AND C.CD_IND = 'PROG'
+        <where>
+            <if test="type == 'MENU_CD' and content != null and content != '' and content != 'all'">
+                AND M.MENU_CD LIKE CONCAT('%', #{content}, '%')
+            </if>
+            <if test="type == 'MENU_NM' and content != null and content != '' and content != 'all'">
+                AND M.MENU_NM LIKE CONCAT('%', #{content}, '%')
+            </if>
+            <if test="type == 'PARENT_MENU_CD' and content != null and content != '' and content != 'all'">
+                AND M.PARENT_MENU_CD LIKE CONCAT('%', #{content}, '%')
+            </if>
+            <if test="type == 'MENU_LEVEL'">
+                <if test="content == ''">
+                    AND M.MENU_LEVEL IS NOT NULL
+                </if>
+                <if test="content != ''">
+                    AND M.MENU_LEVEL = #{content}
+                </if>
+            </if>
+        </where>
+        ORDER BY M.MENU_CD, M.SORT_ORDER
+    </select>
+
+    <insert id="insertMenu">
+        INSERT INTO EC_MENU(MENU_CD, MENU_NM, PARENT_MENU_CD, MENU_LEVEL, SORT_ORDER, PROGRAM_CD, USE_YN, NOTE)
+        VALUES (#{menuCd}, #{menuNm}, #{parentMenuCd}, #{menuLevel}, #{sortOrder}, #{programCd}, #{useYn}, #{note})
+    </insert>
+
+    <update id="updateMenu">
+        UPDATE EC_MENU
+        SET MENU_NM = #{menuNm}, PARENT_MENU_CD = #{parentMenuCd}, MENU_LEVEL = #{menuLevel}
+          , SORT_ORDER = #{sortOrder}, PROGRAM_CD = #{programCd}, USE_YN = #{useYn}, NOTE = #{note}
+        WHERE MENU_CD = #{menuCd}
+    </update>
+
+    <select id="selectSubMenuList" resultType="SubMenuDto">
+        SELECT DISTINCT ME.MENU_NM as subMenuNm,
+               ME.MENU_CD as subMenuCd,
+               PR.SRC_PATH as subMenuUrl,
+               ME.SORT_ORDER
+        FROM EC_MENU ME LEFT OUTER JOIN EC_PROGRAM PR ON ME.PROGRAM_CD = PR.PROGRAM_CD
+                        LEFT OUTER JOIN EC_PROGRAM_AUTHORITY AP ON PR.PROGRAM_CD = AP.PROGRAM_CD
+                        LEFT OUTER JOIN EC_MEMBER_AUTHORITY MA ON AP.AUTHORITY_CD = MA.AUTHORITY_CD
+        WHERE MA.MEMBER_ID = #{memberId}
+          AND ME.USE_YN = 'Y'
+          AND PR.USE_YN = 'Y'
+          AND ME.PARENT_MENU_CD = #{menuCd}
+        ORDER BY ME.SORT_ORDER
+    </select>
+
+    <!-- 사용자별 메뉴 리스트 -->
+    <select id="selectMenuList" resultType="Map">
+        WITH MenuHierarchy AS (
+            -- 기존 권한이 있는 메뉴 조회
+            SELECT DISTINCT ME.MENU_CD, ME.MENU_NM, ME.PARENT_MENU_CD, ME.MENU_LEVEL, ME.PROGRAM_CD, PR.SRC_PATH,
+                            ME.SORT_ORDER
+            FROM EC_MEMBER_AUTHORITY MA
+                     JOIN EC_PROGRAM_AUTHORITY AP ON AP.AUTHORITY_CD = MA.AUTHORITY_CD
+                     JOIN EC_PROGRAM PR ON PR.PROGRAM_CD = AP.PROGRAM_CD
+                     JOIN EC_MENU ME ON ME.PROGRAM_CD = PR.PROGRAM_CD
+            WHERE MA.MEMBER_ID = #{username}
+              AND ME.USE_YN = 'Y'
+              AND PR.USE_YN = 'Y'
+            UNION ALL
+            -- 상위 메뉴 재귀적 조회
+            SELECT P.MENU_CD, P.MENU_NM, P.PARENT_MENU_CD, P.MENU_LEVEL, P.PROGRAM_CD,
+                   (SELECT PR2.SRC_PATH
+                    FROM EC_PROGRAM PR2
+                    WHERE PR2.PROGRAM_CD = P.PROGRAM_CD
+                      AND PR2.USE_YN = 'Y') AS SRC_PATH,
+                   P.SORT_ORDER
+            FROM EC_MENU P
+                     INNER JOIN MenuHierarchy C ON P.MENU_CD = C.PARENT_MENU_CD
+            WHERE P.USE_YN = 'Y'
+        )
+        SELECT DISTINCT H.*
+        FROM MenuHierarchy H
+                 LEFT JOIN EC_PROGRAM PR ON H.PROGRAM_CD = PR.PROGRAM_CD
+        WHERE H.MENU_LEVEL <![CDATA[ < ]]> 3  -- 게시판 그룹화를 위해
+        ORDER BY H.MENU_CD, H.SORT_ORDER
+    </select>
+
+</mapper>

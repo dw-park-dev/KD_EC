@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>			
+			<w2:workflowCollection></w2:workflowCollection>			
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+
+};
+
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style="">
+			
+			<xf:group adaptiveThreshold="" class="gvwbox wq_flx" id="" style="">
+				<w2:tabControl id="" alwaysDraw="false" style="" class="tab-control">
+					<w2:tabs disabled="false" style="" id="tabs1" label="전체 공지사항"></w2:tabs>
+					<w2:content alwaysDraw="false" style="" id="content1" src="/ui/PUB/totalNoticesRetv.xml"></w2:content>
+					<w2:tabs disabled="false" style="" id="tabs2" label="영업 공지사항"></w2:tabs>
+					<w2:content alwaysDraw="false" style="" id="content2" src="/ui/PUB/NoticesRetv.xml"></w2:content>
+				</w2:tabControl>
+
+
+				
+			</xf:group>
+
+		</xf:group></body>
+</html>

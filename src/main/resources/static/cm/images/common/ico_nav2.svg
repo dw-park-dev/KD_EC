@@ -1,0 +1,16 @@
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_837_2346" fill="white">
+<rect x="0.25" y="0.0996094" width="13.5" height="13.8" rx="1"/>
+</mask>
+<rect x="0.25" y="0.0996094" width="13.5" height="13.8" rx="1" stroke="#555555" stroke-width="2.4" mask="url(#path-1-inside-1_837_2346)"/>
+<rect x="3.25" y="3.09961" width="1.4" height="1.4" fill="#555555"/>
+<rect x="3.25" y="6.09961" width="1.4" height="1.4" fill="#555555"/>
+<rect x="6.25" y="3.09961" width="1.4" height="1.4" fill="#555555"/>
+<rect x="6.25" y="6.09961" width="1.4" height="1.4" fill="#555555"/>
+<rect x="9.25" y="3.09961" width="1.4" height="1.4" fill="#555555"/>
+<rect x="9.25" y="6.09961" width="1.4" height="1.4" fill="#555555"/>
+<mask id="path-8-inside-2_837_2346" fill="white">
+<rect x="4.0498" y="9.39844" width="6" height="4.5" rx="1"/>
+</mask>
+<rect x="4.0498" y="9.39844" width="6" height="4.5" rx="1" stroke="#555555" stroke-width="2.4" mask="url(#path-8-inside-2_837_2346)"/>
+</svg>

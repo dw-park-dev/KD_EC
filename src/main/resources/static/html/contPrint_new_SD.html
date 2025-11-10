@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>계약서 출력</title>
+    <style>
+        body {
+            font-family: "맑은 고딕", sans-serif;
+            font-size: 14px;
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 30px;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .section {
+            margin-top: 20px;
+        }
+        @media print {
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body onload="init();">
+    <h1>대 리 점 계 약 서</h1>
+
+    <div class="section">1. 계약명: <span id="contSubject"></span></div>
+    <div class="section">2. 계약기간: <span id="contPeriod"></span></div>
+    <div class="section">3. 계약금액: 개별계약(발주서)에서 정하는 바에 따름</div>
+    <div class="section">4. 납품일자 및 납품장소: 개별계약(발주서)에서 정하는 바에 따름</div>
+
+    <div class="section">
+        공급자와 구매자는 신의에 따라 성실히 계약상의 권리를 행사하고, 의무를 이행할 것을 확약하며, 그 증거로서 이 계약서를 작성하여<br/>
+        당사자가 기명날인(단, 기명날인은 공인인증을 활용한 전자서명으로 갈음할 수 있다)한 후 각각 1부씩 보관한다.
+    </div>
+
+    <div class="section" style="text-align: right;"><span id="contDay"></span></div>
+    <div class="section">첨부: <span id="contFiles"></span></div>
+
+    <table>
+        <tr>
+            <td style="vertical-align: top;">
+                <strong>"대리점"</strong><br/>
+                <span id="contPartnerNm"></span><br/>
+                <span id="contPartnerAddr"></span><br/>
+                대표이사 <span id="contPartnerRep"></span> (직인생략)
+            </td>
+            <td style="vertical-align: top;">
+                <strong>"경동"</strong><br/>
+                <span id="contIdNm"></span><br/>
+                <span id="contAddress"></span><br/>
+                대표이사 <span id="contRep"></span> (직인생략)
+            </td>
+        </tr>
+    </table>
+
+    <div class="section">구매자 관리번호: <span id="contMsgNo"></span></div>
+
+    <div class="section" style="text-align: center;">
+        <strong>본 계약서는 공인인증기관이 발행한 인증서를 사용하여 전자서명된 문서입니다.</strong>
+    </div>
+
+    <script>
+        function init() {
+            const params = new URLSearchParams(location.search);
+            const fields = [
+                'contSubject', 'contPeriod', 'contDay', 'contFiles',
+                'contPartnerNm', 'contPartnerAddr', 'contPartnerRep',
+                'contIdNm', 'contAddress', 'contRep', 'contMsgNo'
+            ];
+            fields.forEach(field => {
+                const el = document.getElementById(field);
+                if (el) {
+                    el.innerText = params.get(field) || '';	
+                }
+            });
+            
+            setTimeout(() => {
+                window.print();
+            }, 500); 
+        }
+    </script>
+</body>
+</html>

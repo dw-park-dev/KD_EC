@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dept" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="deptCd" name="부서코드" dataType="text"></w2:column>
+						<w2:column id="deptNm" name="부서명" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="map" id="dma_search" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="empNm" name="사원명"></w2:key>
+						<w2:key id="deptCd" name="부서코드" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="dlt_empInfoList" repeatNode="map" style="">
+					<w2:columnInfo>
+						<w2:column id="chk" name="선택" dataType="text"></w2:column>
+						<w2:column dataType="text" id="id" name="사원번호"></w2:column>
+						<w2:column dataType="text" id="name" name="사원명"></w2:column>
+						<w2:column dataType="text" id="deptCd" name="부서코드"></w2:column>
+						<w2:column dataType="text" id="deptNm" name="부서명"></w2:column>
+
+					</w2:columnInfo>
+				</w2:dataList>
+
+
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getDeptList" ref="data:json,dma_search" target="data:json,dlt_dept" action="/api/common/getDeptList" method="post"
+				mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg=""
+				ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getEmpInfoList" ref="data:json,dma_search" target="data:json,dlt_empInfoList"
+				action="/api/common/getEmpInfoList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+			
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.param = com.data.getParameter();
+
+/**
+  * 초기 스크립트 수행 함수 정의
+  */
+scwin.onpageload = function () {
+  if (scwin.param.data != null) {
+    dma_search.setJSON(scwin.param.data);    
+  }
+  
+  com.sbm.execute(sbm_getDeptList);
+};
+
+scwin.ondataload = function () {
+  com.sbm.execute(sbm_getEmpInfoList);
+};
+
+
+scwin.btn_search_onclick = function(e) {
+  dlt_empInfoList.clearFilter();
+  // empNm 필터
+  dlt_empInfoList.setColumnFilter(
+    {type:'row', colIndex:'name', key:dma_search.get('empNm'), condition:'and'}
+  );
+  // deptCd 필터
+  dlt_empInfoList.setColumnFilter(
+    {type:'row', colIndex:'deptCd', key:dma_search.get('deptCd'), condition:'and'}
+  );  
+  
+};
+
+scwin.btn_select_onclick = function(e) {
+  let checkedList = grd_empInfo.getCheckedJSON('chk');
+  if (checkedList.length == 0) {
+    com.win.alert("선택된 데이터가 없습니다");
+    return;
+  }
+  com.win.closePopup(grd_empInfo.getCheckedJSON('chk'));
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents title-on">
+    	<xf:group style="" tagname="div" class="search-box1">
+
+    		<xf:group id="" class="box">
+    			<w2:textbox id="" label="직원명" style=""></w2:textbox>
+    			<xf:group tagname="div" style="flex:1;" class="">
+    				<w2:attributes>
+    					<w2:colspan>3</w2:colspan>
+    				</w2:attributes>
+    				<xf:input style="width:100%;" id="ipt_empNm" ref="data:dma_search.empNm"></xf:input>
+    			</xf:group>
+    			<w2:textbox id="" label="부서" style=""></w2:textbox>
+    			<xf:group class="" style="flex:1;" tagname="div">
+    				<w2:attributes>
+    					<w2:colspan>3</w2:colspan>
+    				</w2:attributes>
+    				<xf:select1 allOption="" appearance="minimal" chooseOption="true" chooseOptionLabel="" class="" direction="auto"
+    					disabled="false" disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="sbx_dept" ref="data:dma_search.deptCd"
+    					style="width:100%;" submenuSize="auto">
+    					<xf:choices>
+    						<xf:itemset nodeset="data:dlt_dept">
+    							<xf:label ref="deptNm"></xf:label>
+    							<xf:value ref="deptCd"></xf:value>
+    						</xf:itemset>
+    					</xf:choices>
+    				</xf:select1>
+    			</xf:group>
+    			<xf:group tagname="div" style="" class="">
+    				<xf:trigger disabled="" style="" id="btn_search" type="button" class="btn_cm sch"
+    					ev:onclick="scwin.btn_search_onclick">
+    					<xf:label><![CDATA[검색]]></xf:label>
+    				</xf:trigger>
+    				<xf:trigger class="btn_cm btn-blue sch" disabled="" id="btn_select" style="" type="button" ev:onclick="scwin.btn_select_onclick">
+    					<xf:label><![CDATA[선택]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+
+    	</xf:group>
+    	<xf:group class="" id="" style="">
+    			<w2:gridView autoFit="allColumn" class="wq_gvw" dataList="data:dlt_empInfoList" defaultCellHeight="46"
+    				id="grd_empInfo" oddEvenColorDisplay="false" rowMouseOver="false" style="min-height:100px;" visibleRowNum="10" focusMode="none" ev:oncelldblclick="scwin.grd_empInfoList_oncelldblclick" readOnly="true">
+    				<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    				<w2:header style="" id="header1">
+    					<w2:row style="" id="row1">
+    						<w2:column width="70" inputType="checkbox" style="" id="column5" value="" displayMode="label" allOption="true" checkboxLabel="선택"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column4" value="사원번호" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column3" value="사원명" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column2" value="부서코드" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column1" value="부서명" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:header>
+    				<w2:gBody style="" id="gBody1">
+    					<w2:row style="" id="row2">
+    						<w2:column width="70" inputType="checkbox" style="" id="chk" value="" displayMode="label" allOption="true" checkboxLabel="선택"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="id" value="" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="name" value="" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="deptCd" value="" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="deptNm" value="" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:gBody>
+    			</w2:gridView>
+    	</xf:group>
+
+    	
+    </xf:group>
+	</body>
+</html>

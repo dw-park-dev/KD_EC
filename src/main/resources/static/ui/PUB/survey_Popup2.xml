@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_date="2021.02.25">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="dlt_chartData_1" repeatNode="data" style="" valueAttribute="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="type" name="type"></w2:column>
+						<w2:column dataType="text" id="value" name="value"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true" xmlns="">
+						<w2:row>
+							<type><![CDATA[마동석]]></type>
+							<value><![CDATA[12]]></value>
+						</w2:row>
+						<w2:row>
+							<type><![CDATA[유지태]]></type>
+							<value><![CDATA[110]]></value>
+						</w2:row>
+						<w2:row>
+							<type><![CDATA[티모시 살라메]]></type>
+							<value><![CDATA[46]]></value>
+						</w2:row>
+						<w2:row>
+							<type><![CDATA[홍길동]]></type>
+							<value><![CDATA[20]]></value>
+						</w2:row>
+						<w2:row>
+							<type><![CDATA[김태희]]></type>
+							<value><![CDATA[70]]></value>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				
+				<w2:dataList id="dataList2" baseNode="list" saveRemovedData="true" repeatNode="map" valueAttribute="">
+            		<w2:columnInfo>
+            			<w2:column id="label" name="label" dataType="text"></w2:column>
+            			<w2:column id="x" name="x" dataType="text"></w2:column>
+            			<w2:column id="y" name="y" dataType="text"></w2:column>
+            			<w2:column id="z" name="z" dataType="text"></w2:column>
+            		</w2:columnInfo>
+            		<w2:data use="true">
+            			<w2:row>
+            				<label><![CDATA[마동석]]></label>
+            				<x><![CDATA[15]]></x>
+            				<y><![CDATA[15]]></y>
+            				
+            			</w2:row>
+            			<w2:row>
+            				<label><![CDATA[유지태]]></label>
+            				<x><![CDATA[23]]></x>
+            				<y><![CDATA[25]]></y>
+            				
+            			</w2:row>
+            			<w2:row>
+            				<label><![CDATA[티모시 살라메]]></label>
+            				<x><![CDATA[30]]></x>
+            				<y><![CDATA[35]]></y>
+            				<z><![CDATA[50]]></z>
+            				
+            			</w2:row>
+            			<w2:row>
+            				<label><![CDATA[양동근]]></label>
+            				<x><![CDATA[40]]></x>
+            				<y><![CDATA[45]]></y>
+            				<z><![CDATA[70]]></z>
+            				
+            			</w2:row>
+            			<w2:row>
+            				<label><![CDATA[김희선]]></label>
+            				<x><![CDATA[80]]></x>
+            				<y><![CDATA[55]]></y>
+            				<z><![CDATA[100]]></z>
+            				
+            			</w2:row>
+            		</w2:data>
+            	</w2:dataList>
+            	
+            	
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_boardDtl" ref='data:json,dma_search' target='data:json,["dma_boardDetail","dlt_boardFileList","dlt_boardRelpyList","dma_boardPrevNext","dlt_boardReceptionList"]' action="/board/getBoardDetail" method="post"
+				mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="조회중입니다."
+				ev:submit="" ev:submitdone="scwin.sbm_boardDtl_submitdone" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+	cht_exam2.setChartAttribute({
+         "showValues" : "1", // 막대 옆의 value 표시
+      "ValueFontSize" : "30", // 막대 옆의 value 폰트 사이즈        
+      //"baseFontSize" : "20" // x, y축 폰트 사이즈 (전체 폰트 사이즈)
+      "labelFontSize" : "50", // y축 폰트 사이즈 
+      "maxBarHeight" : "10" // bar 굵기
+
+      });   
+      
+      /* 요청후 전달받은 내용 */
+      const options = {
+            "paletteColors": "#00A2C8",
+            showBorder:"0",
+        "showValues" : "1", // 막대 옆의 value 표시
+		"ValueFontSize" : "12", // 막대 옆의 value 폰트 사이즈
+        "numberSuffix": "명",
+        "valueBgColor": "#f7f7f7",     // 회색 배경
+      "valueBorderColor": "#eaedf0", // 테두리 색
+      "valueBorderPadding": "4",     // 값과 테두리 간 간격
+      "valueFontColor": "#000000",   // 폰트 색상
+      "valuePadding": "10",
+      valueBorderRadius: "4",
+        "baseFontSize" : "15", // x, y축 폰트 사이즈 (전체 폰트 사이즈)
+        
+        plotGradientColor:"#27AE61",
+        usePlotGradientColor:"1",
+
+        //"labelFontSize" : "15", // y축 폰트 사이즈
+        "maxBarHeight" : "15" // bar 굵기
+
+    };
+
+    chart1.setChartAttribute(options);
+    chart1.setChartColumnRef('data:dataList2', 'label', "[['x','y'],[{'id':'z','linethickness':'1'}]]");
+    chart1.draw();
+};
+
+
+/**
+ * 닫기
+ */
+scwin.btn_close_onclick = function(e) {
+	com.win.closePopup();
+};
+
+]]></script>
+		<style type="text/css"><![CDATA[
+		
+		.right-type div{ background:#f2f2f2 !important; }
+		 ]]></style>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group adaptiveThreshold="" class="pop_contents" id="" style="">
+			<xf:group id="" class="popup-head">
+				<xf:group style="" id="" class="title">
+					<xf:group id="" class="tit">
+						<w2:textbox tagname="strong" style="" id="" label="설문결과" ref=""></w2:textbox>
+					</xf:group>
+
+				</xf:group>
+				<xf:group class="" id="" style="">
+					<xf:trigger class="btn-popup-close" id="btn_close" style="" type="button" ev:onclick="scwin.btn_close_onclick">
+						<xf:label><![CDATA[닫기]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+			<xf:group style="" id="" class="board-head">
+				<w2:textbox tagname="p" style="" id="" label="영업관리팀" class="label3" ref=""></w2:textbox>
+				<w2:textbox tagname="h2" style="" id="" label="경동 CF에 어울리는 모델 설문조사" class="subj" ref=""></w2:textbox>
+				<xf:group id="" class="etc">
+					<xf:group id="" class="left">
+						<xf:group id="" class="" tagname="div">
+							<xf:image src="/cm/images/common/ico_time.svg" style="margin-right:4px;" id=""></xf:image>
+							<w2:textbox id="" label="2025-03-24 ~ 종료 시간 없음" style="" tagname="span" ref=""></w2:textbox>
+
+						</xf:group>
+						<xf:group class="" id="" tagname="div" style="">
+							<xf:image id="" src="/cm/images/common/ico_ppl.svg" style="margin-right:4px;"></xf:image>
+							<w2:textbox id="" label="총 참여" ref="" style="" tagname="span"></w2:textbox>
+							<w2:textbox id="" label="339" ref="" style="margin-left:8px;" tagname="span"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group style="" id="" class="right">
+						<xf:trigger style="" id="" type="button" class="btn-excel">
+							<xf:label><![CDATA[엑셀 다운로드]]></xf:label>
+						</xf:trigger>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+
+			<xf:group tagname="div" style="" class="board-view">
+				<w2:attributes>
+					<w2:colspan>4</w2:colspan>
+				</w2:attributes>
+
+				<xf:group class="survey-wrap" id="" style="">
+					<xf:group class="shead" id="" style="">
+
+
+						<w2:textbox id="" label="Survey" ref="" style="" tagname="h3"></w2:textbox>
+					</xf:group>
+					<xf:group class="sbody" id="" style="">
+						<xf:group class="title" id="" style="">
+							<w2:textbox id="" label="1. 다음중, 경동 나비엔 광고 모델로 적합한 인물은?" ref="" style="" tagname="h4"></w2:textbox>
+							<xf:group id="" class="re">
+								<xf:group id="">
+									<w2:textbox ref="" tagname="span" style="" id="" label="답변"></w2:textbox>
+									<w2:textbox id="" label="328" ref="" style="" tagname="strong"></w2:textbox>
+								</xf:group>
+								<xf:group id="" style="">
+									<w2:textbox id="" label="미답변" ref="" style="" tagname="span"></w2:textbox>
+									<w2:textbox id="" label="8" ref="" style="" tagname="strong"></w2:textbox>
+								</xf:group>
+							</xf:group></xf:group>
+						<xf:group class="chart-box" id="" style="">
+							<w2:fusionchart runflashAt="IE6,IE7,IE8" labelNode=""  seriesColumns="" valueNode="" seriesNode="" chartType="Bar2D" drawType="javascript" style="height: 300px;min-width:200px;" id="chart1" ></w2:fusionchart>
+							
+							<w2:fusionchart labelNode="type" ref="data:dlt_chartData_1" seriesColumns="[['value']]" chartType="Bar2D"
+								drawType="javascript" style="height: 300px;min-width:200px;" id="cht_exam1" plotColor="#27AE61">
+							</w2:fusionchart>
+							<w2:textbox id="" label="퍼블:D-DRM 차트 가져옴.. 우측 숫자는? 인스웨이브 요청중..(fill 에 그라데이션X)" ref="" style="" tagname="h4"></w2:textbox><w2:fusionchart drawType="javascript" ref="data:dlt_chartData_1" id="cht_exam2" seriesType="advanced"
+								style="height:400px;" chartType="msBar2d" labelNode="type" seriesColumns="[['value']]" plotColor="#27AE61" displayData="true">
+							</w2:fusionchart>
+
+							<xf:group id="" style="" class="capt">
+								<w2:textbox id="" label="경동  CF 적합한 모델" ref="" style="" tagname="span"></w2:textbox>
+							</xf:group>
+							
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				
+			</xf:group>
+
+			<xf:group class="btn-area right" id="" style="margin-bottom:40px;">
+				<xf:trigger class="btn_cm btn-blue " id="" style="" type="button">
+					<xf:label><![CDATA[제출]]></xf:label>
+				</xf:trigger>
+			</xf:group>
+		</xf:group>
+
+	</body>
+</html>

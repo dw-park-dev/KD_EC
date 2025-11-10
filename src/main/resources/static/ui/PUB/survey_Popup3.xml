@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="387">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="드래그" dataType="text"></w2:column>
+						<w2:column id="col2" name="항목" dataType="text"></w2:column>
+						<w2:column id="col3" name="이미지" dataType="text"></w2:column>
+						<w2:column id="col4" name="닫기" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[]]></col1>
+							<col2><![CDATA[항목 1]]></col2>
+							<col3><![CDATA[]]></col3>
+							<col4><![CDATA[]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[]]></col1>
+							<col2><![CDATA[항목 2]]></col2>
+							<col3><![CDATA[]]></col3>
+							<col4><![CDATA[]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[]]></col1>
+							<col2><![CDATA[항목 3]]></col2>
+							<col3><![CDATA[]]></col3>
+							<col4><![CDATA[]]></col4>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dataList2" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="name1" dataType="text"></w2:column>
+						<w2:column id="col2" name="name2" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[]]></col1>
+							<col2><![CDATA[1. 다음 중, 경동 나비엔 광...]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[]]></col1>
+							<col2><![CDATA[2. (질문 없음)]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[]]></col1>
+							<col2><![CDATA[3. (질문 없음)]]></col2>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_boardDtl" ref='data:json,dma_search'
+				target='data:json,["dma_boardDetail","dlt_boardFileList","dlt_boardRelpyList","dma_boardPrevNext","dlt_boardReceptionList"]'
+				action="/board/getBoardDetail" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중입니다." ev:submit="" ev:submitdone="scwin.sbm_boardDtl_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+	
+	$('.tabs .w2trigger').click(function(){
+		$(this).addClass('active').siblings().removeClass('active');
+		$('.tab-box > div').eq($(this).index()).show().siblings().hide();
+	})
+};
+
+
+/**
+ * 닫기
+ */
+scwin.btn_close_onclick = function(e) {
+	com.win.closePopup();
+};
+
+
+scwin.gridView_imageClickFunc = function(e){
+	alert('이미지 아이콘 클릭')
+}
+scwin.gridView_imageClickFunc2 = function(e){
+	alert('닫기 아이콘 클릭')
+}
+
+]]></script>
+		<style type="text/css"><![CDATA[
+		
+		.right-type div{ background:#f2f2f2 !important; }
+		 ]]></style>
+		<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group adaptiveThreshold="" class="pop_contents" id="" style="">
+			<xf:group id="" class="popup-head">
+				<xf:group style="" id="" class="title">
+					<xf:group id="" class="tit">
+						<w2:textbox tagname="strong" style="" id="" label="설문 편집" ref=""></w2:textbox>
+					</xf:group>
+
+				</xf:group>
+				<xf:group class="" id="" style="">
+					<xf:trigger class="btn-popup-close" id="btn_close" style="" type="button" ev:onclick="scwin.btn_close_onclick">
+						<xf:label><![CDATA[닫기]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+
+			<xf:group tagname="div" style="border-top:2px solid #111;" class="board-view">
+				<w2:attributes>
+					<w2:colspan>4</w2:colspan>
+				</w2:attributes>
+
+				<xf:group class="survey-wrap" id="" style="">
+					<xf:group class="shead" id="" style="">
+
+
+						<w2:textbox id="" label="Survey" ref="" style="" tagname="h3"></w2:textbox>
+					</xf:group>
+					<xf:group class="sbox" id="" style="">
+						<xf:group class="left" id="" style="">
+							<xf:group id="" class="addform">
+								<xf:group id="" tagname="dl">
+									<xf:group id="" tagname="dt">
+										<w2:textbox ref="" tagname="span" style="" id="" label="설문 제목"></w2:textbox>
+									</xf:group>
+									<xf:group id="" style="" tagname="dd">
+										<xf:group id="" class="img-inp">
+											<xf:input style="width:100%;" id=""></xf:input>
+											<xf:trigger type="button" style="" id="" class="btn-img">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+
+								<xf:group id="" tagname="dl" style="">
+									<xf:group id="" tagname="dt">
+										<w2:textbox id="" label="설명 입력" ref="" style="" tagname="span"></w2:textbox>
+									</xf:group>
+									<xf:group id="" style="" tagname="dd">
+										<xf:group class="img-inp" id="">
+											<xf:input id="" style="width:100%;"></xf:input>
+										</xf:group>
+									</xf:group>
+								</xf:group><xf:group id="" tagname="dl" style="">
+									<xf:group id="" tagname="dt">
+										<w2:textbox id="" label="설문 기간" ref="" style="" tagname="span"></w2:textbox>
+									</xf:group>
+									<xf:group id="" style="" tagname="dd">
+										<w2:udc_fromToCalendar refStDt="" style="" id="" refEdDt="" refDataMap=""></w2:udc_fromToCalendar>
+									</xf:group>
+								</xf:group>
+								<xf:group class="btn-box" id="" style="">
+									<xf:trigger type="button" style="" id="" class="btn_cm btn-white btn-round ico-plus">
+										<xf:label><![CDATA[객관식 질문추가]]></xf:label>
+									</xf:trigger>
+									<xf:trigger class="btn_cm btn-blue btn-round ico-plus-white" id="" style="" type="button">
+										<xf:label><![CDATA[주관식 질문추가]]></xf:label>
+									</xf:trigger>
+								</xf:group>
+								
+							</xf:group>
+							<xf:group id="" class="add-list">
+								<xf:group id="" class="section">
+									<xf:group style="" id="" class="choice">
+										<w2:textbox id="" label="객관식" style="" class="ans"></w2:textbox>
+									</xf:group>
+									<xf:group id="" class="list-box">
+										<w2:textbox id="" label="1." style="width: 150px;height: 23px;" class="number"></w2:textbox>
+										<xf:group style="" id="" class="list">
+											<xf:input id="" style="width:100%;" placeholder="질문 입력"></xf:input>
+											<w2:gridView checkAllType="false" defaultCellHeight="20" id="" style="min-height:30px;"
+												dataList="data:dataList1" class="survey-grid" oddEvenColorDisplay="false" hideHeader="true" autoFit="allColumn" focusMode="none"
+												visibleRowNum="20" dataDragDropSelf="true">
+												<w2:caption style="" id="caption2" value="this is a grid caption."></w2:caption>
+												<w2:header style="" id="header2">
+													<w2:row style="" id="row3">
+														<w2:column width="40" inputType="text" style="" id="column6" value="드래그"
+															displayMode="label" fixColumnWidth="true" minWidth="40">
+														</w2:column>
+														<w2:column width="70" inputType="text" style="" id="column5" value="항목"
+															displayMode="label">
+														</w2:column>
+														<w2:column width="30" inputType="text" style="" id="column4" value="이미지"
+															displayMode="label" minWidth="30" fixColumnWidth="true">
+														</w2:column>
+														<w2:column width="40" inputType="text" style="" id="column3" value="닫기"
+															displayMode="label" fixColumnWidth="true" minWidth="40">
+														</w2:column>
+													</w2:row>
+												</w2:header>
+												<w2:gBody style="" id="gBody2">
+													<w2:row style="" id="row4">
+														<w2:column width="70" inputType="text" style="" id="col1" value=""
+															displayMode="label" imageSrc="/cm/images/common/ic_drag.svg" readOnly="true" class="ico-drag">
+														</w2:column>
+														<w2:column width="70" inputType="text" style="" id="col2" value=""
+															displayMode="label" textAlign="left">
+														</w2:column>
+														<w2:column width="70" inputType="image" style="" id="col3" value=""
+															displayMode="label" imageSrc="/cm/images/common/btn_img.svg" readOnly="true"
+															imageClickFunction="scwin.gridView_imageClickFunc">
+														</w2:column>
+														<w2:column width="70" inputType="image" style="" id="col4" value=""
+															displayMode="label" imageSrc="/cm/images/common/ic_input_delete.svg" fixColumnWidth="true" viewTypeIconImage="true"
+															viewType="icon" readOnly="true" imageClickFunction="scwin.gridView_imageClickFunc2">
+														</w2:column>
+													</w2:row>
+												</w2:gBody>
+											</w2:gridView>
+										</xf:group>
+
+									</xf:group>
+									<xf:group id="" class="etc-box">
+										<xf:group id="" class="opts">
+											<xf:trigger type="button" style="" id="" class="btn_cm btn-gray">
+												<xf:label><![CDATA[항목 추가]]></xf:label>
+											</xf:trigger>
+											<w2:textbox id="" label="복수 선택" ref="" style="" tagname="span" class="switch-txt"></w2:textbox>
+											<xf:select selectedindex="-1" id="" appearance="full" style="" class="switch" cols="" rows=""
+												ref="" renderType="checkboxgroup">
+												<xf:choices>
+													<xf:item>
+														<xf:label><![CDATA[]]></xf:label>
+														<xf:value><![CDATA[선택]]></xf:value>
+													</xf:item>
+												</xf:choices>
+											</xf:select>
+
+										</xf:group>
+										<xf:group id="" style="" class="btns">
+											<xf:trigger class="btn-up" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger><xf:trigger class="btn-down" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger><xf:trigger class="btn-updown" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+											<xf:trigger class="btn-copy" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+											<xf:trigger class="btn-trash" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+
+											
+											
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group class="section active" id="" style="">
+									<xf:group class="choice" id="" style="">
+										<w2:textbox class="ans" id="" label="주관식" style=""></w2:textbox>
+									</xf:group><xf:group class="choice" id="" style="">
+										<xf:select1 allOption="" appearance="minimal" direction="auto" disabled="false"
+											disabledClass="w2selectbox_disabled" id="" ref="" style="width:180px;" submenuSize="auto" chooseOption="">
+											<xf:choices>
+												<xf:item>
+													<xf:label><![CDATA[주관식 서술형]]></xf:label>
+													<xf:value><![CDATA[]]></xf:value>
+												</xf:item>
+												<xf:item>
+													<xf:label><![CDATA[객관식]]></xf:label>
+													<xf:value><![CDATA[]]></xf:value>
+												</xf:item>
+											</xf:choices>
+										</xf:select1>
+									</xf:group>
+									<xf:group class="list-box" id="">
+										<w2:textbox class="number" id="" label="1." style="width: 150px;height: 23px;"></w2:textbox>
+										<xf:group class="list" id="" style="">
+											<xf:input id="" placeholder="질문 입력" style="width:100%;margin-bottom:12px;"></xf:input>
+											<xf:group id="" class="img-textarea">
+												<xf:textarea style="width:100%; height:80px;" id="" placeholder="설명 입력"></xf:textarea>
+												<xf:trigger class="btn-img" id="" style="" type="button">
+													<xf:label><![CDATA[]]></xf:label>
+												</xf:trigger>
+											</xf:group>
+										</xf:group>
+									</xf:group>
+									<xf:group class="etc-box" id="">
+										<xf:group class="opts" id="">
+											<w2:textbox class="switch-txt" id="" label="답변 필수" ref="" style="" tagname="span"></w2:textbox>
+											<xf:select appearance="full" class="switch" cols="" id="" ref="" renderType="checkboxgroup"
+												rows="" selectedindex="-1" style="">
+												<xf:choices>
+													<xf:item>
+														<xf:label><![CDATA[]]></xf:label>
+														<xf:value><![CDATA[선택]]></xf:value>
+													</xf:item>
+												</xf:choices>
+											</xf:select>
+										</xf:group>
+										<xf:group class="btns" id="" style="">
+											<xf:trigger class="btn-up" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+											<xf:trigger class="btn-down" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+											<xf:trigger class="btn-updown" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+											<xf:trigger class="btn-trash" id="" style="" type="button">
+												<xf:label><![CDATA[]]></xf:label>
+											</xf:trigger>
+										</xf:group>
+									</xf:group>
+									
+								</xf:group>
+								<xf:group id="" class="addmsg">
+									<xf:group tagname="dl" style="" id="">
+
+										<xf:group tagname="dt" id="">
+											<w2:textbox ref="" tagname="span" style="" id="" label="추가 메시지"></w2:textbox>
+										</xf:group>
+										<xf:group tagname="dd" style="" id="">
+											<xf:input style="width:100%;" id="" initValue="설문에 참여해 주셔서 감사합니다."></xf:input>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								
+							</xf:group></xf:group>
+						<xf:group class="right" id="" style="">
+							<xf:group id="" class="tabs">
+								<xf:trigger type="button" style="" id="" class="active">
+									<xf:label><![CDATA[목차]]></xf:label>
+								</xf:trigger>
+								<xf:trigger class="" id="" style="" type="button">
+									<xf:label><![CDATA[설문 설정]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+							<xf:group id="" class="tab-box">
+								
+								<xf:group id="" style="">
+									<xf:input id="" initValue="경동 CF에 맞는, 모델 조사" style="width:100%;"></xf:input>
+									<w2:gridView autoFit="allColumn" checkAllType="false" class="survey-grid" dataDragDropSelf="true"
+										dataList="data:dataList2" defaultCellHeight="20" focusMode="none" hideHeader="true" id="" oddEvenColorDisplay="false"
+										style="min-height:30px;" visibleRowNum="20">
+										<w2:caption id="caption2" style="" value="this is a grid caption."></w2:caption>
+										<w2:header id="header2" style="">
+											<w2:row id="row3" style="">
+												<w2:column displayMode="label" fixColumnWidth="true" id="column6" inputType="text"
+													minWidth="40" style="" value="드래그" width="40">
+												</w2:column>
+												<w2:column displayMode="label" id="column5" inputType="text" style="" value="항목"
+													width="70">
+												</w2:column>
+											</w2:row>
+										</w2:header>
+										<w2:gBody id="gBody2" style="">
+											<w2:row id="row4" style="">
+												<w2:column class="ico-drag" displayMode="label" id="col1"
+													imageSrc="/cm/images/common/ic_drag.svg" inputType="text" readOnly="true" style="" value="" width="70">
+												</w2:column>
+												<w2:column displayMode="label" id="col2" inputType="text" style="" textAlign="left" value=""
+													width="70">
+												</w2:column>
+											</w2:row>
+										</w2:gBody>
+									</w2:gridView>
+									<xf:input id="" initValue="설문에 참여해 주셔서 감사합니다." style="width:100%;margin-top:10px;"></xf:input>
+								</xf:group><xf:group id="" style="display:none;;">
+									<xf:group id="" class="srv-setting">
+										<xf:group id="" class="flex">
+											<w2:textbox class="" id="" label="답변 수정 허용" ref="" style="" tagname="strong"></w2:textbox>
+											<xf:group id="">
+												<xf:select ref="" appearance="full" style="" id="" renderType="checkboxgroup" rows="" selectedindex="-1" class="switch" cols="">
+													<xf:choices>
+														<xf:item>
+															<xf:label><![CDATA[]]></xf:label>
+															<xf:value><![CDATA[선택]]></xf:value>
+														</xf:item>
+													</xf:choices>
+												</xf:select>
+											</xf:group>
+
+										</xf:group>
+										<w2:textbox class="" id="" label="설문 참여 후, 본인이 작성한 답변을 수정할 수 있습니다." ref="" style="" tagname="p"></w2:textbox>
+									</xf:group>
+									<xf:group class="srv-setting" id="" style="">
+										<xf:group class="flex" id="">
+											<w2:textbox class="" id="" label="설문 결과 공개" ref="" style="" tagname="strong"></w2:textbox>
+											<xf:group id="">
+												<xf:select appearance="full" class="switch" cols="" id="" ref="" renderType="checkboxgroup" rows="" selectedindex="0" style="">
+													<xf:choices>
+														<xf:item>
+															<xf:label><![CDATA[]]></xf:label>
+															<xf:value><![CDATA[선택]]></xf:value>
+														</xf:item>
+													</xf:choices>
+												</xf:select>
+											</xf:group>
+										</xf:group>
+										<w2:textbox class="" id="" label="참여자에게 설문 결과를 공개합니다." ref="" style="" tagname="p"></w2:textbox>
+									</xf:group>
+									<xf:group class="srv-setting" id="" style="">
+										<xf:group class="flex" id="">
+											<w2:textbox class="" id="" label="최대 참여 수 설정" ref="" style="" tagname="strong"></w2:textbox>
+											<xf:group id="">
+												<xf:select appearance="full" class="switch" cols="" id="" ref="" renderType="checkboxgroup"
+													rows="" selectedindex="-1" style="">
+													<xf:choices>
+														<xf:item>
+															<xf:label><![CDATA[]]></xf:label>
+															<xf:value><![CDATA[선택]]></xf:value>
+														</xf:item>
+													</xf:choices>
+												</xf:select>
+											</xf:group>
+										</xf:group>
+										<w2:textbox class="" id="" label="설정한 참여 수에 도달하면 설문이 자동 종료됩니다." ref="" style="" tagname="p"></w2:textbox>
+										<xf:group id="" class="desc">
+											<w2:textbox ref="" tagname="em" style="" id="" label="※ 최대 " class=""></w2:textbox>
+											<w2:textbox class="" id="" label="6" ref="" style="" tagname="strong"></w2:textbox>
+											<w2:textbox class="" id="" label="개 답변 허용" ref="" style="" tagname="em"></w2:textbox>
+										</xf:group>
+										<xf:group class="count" id="" style="">
+											
+											<w2:textbox class="" id="" label="명" ref="" style="" tagname="em"></w2:textbox><xf:input id="" style=""></xf:input>
+										</xf:group>
+									</xf:group>
+</xf:group>
+							</xf:group></xf:group>
+						
+					</xf:group>
+				</xf:group>
+				
+			</xf:group>
+
+			<xf:group class="btn-area right" id="" style="margin-bottom:40px;">
+				<xf:trigger class="btn_cm btn-gray2" id="" style="" type="button">
+					<xf:label><![CDATA[미리보기]]></xf:label>
+				</xf:trigger>
+				<xf:trigger class="btn_cm btn-blue " id="" style="" type="button">
+					<xf:label><![CDATA[저장]]></xf:label>
+				</xf:trigger>
+			</xf:group>
+		</xf:group>
+
+	</body>
+</html>

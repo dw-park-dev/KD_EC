@@ -1,0 +1,923 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="677 244">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="dma_search" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="bidMsgNo" name="입찰관리번호"></w2:key>
+						<w2:key dataType="text" id="bidFromDay" name="입찰기간(From)"></w2:key>
+						<w2:key dataType="text" id="bidToDay" name="입찰기간(To)"></w2:key>
+						<w2:key dataType="text" id="bidSts" name="입찰상태"></w2:key>
+						<w2:key dataType="text" id="bidKind" name="입찰방식"></w2:key>
+						<w2:key dataType="text" id="partnerId" name="거래처코드"></w2:key>
+						<w2:key dataType="text" id="partnerClass" name="거래처분류"></w2:key>
+						<w2:key dataType="text" id="currentPage" name="현재페이지"></w2:key>
+						<w2:key dataType="text" id="pageSize" name="페이지사이즈"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap baseNode="map" id="dma_dtlSearch" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="bidMsgNo" name="입찰관리번호"></w2:key>
+						<w2:key id="partnerId" name="거래처코드" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap baseNode="map" id="dma_totalCnt" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="totalCnt" name="총개수"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="dlt_ptnrBidMstList" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" encYN="false" id="bidMsgNo" name="입찰관리번호"></w2:column>
+						<w2:column dataType="text" id="bidSubject" name="입찰명"></w2:column>
+						<w2:column dataType="text" id="rmk" name="비고"></w2:column>
+						<w2:column dataType="text" id="bidSts" name="상태코드"></w2:column>
+						<w2:column dataType="text" id="bidStsNm" name="상태(경동)"></w2:column>
+						<w2:column dataType="text" id="bidKindNm" name="유형"></w2:column>
+						<w2:column dataType="text" id="bidKind" name="유형코드"></w2:column>
+						<w2:column dataType="text" id="bidWayNm" name="방식"></w2:column>
+						<w2:column dataType="text" id="bidAuctInfoNm" name="낙찰통보"></w2:column>
+						<w2:column dataType="text" id="dlvConNm" name="납품조건"></w2:column>
+						<w2:column dataType="text" id="dlvTermsNm" name="인도조건"></w2:column>
+						<w2:column dataType="text" id="bidDocNm" name="제출서류"></w2:column>
+						<w2:column dataType="text" id="bidDay" name="공고일"></w2:column>
+						<w2:column dataType="text" id="bidOpenDay" name="개찰예정일"></w2:column>
+						<w2:column dataType="text" id="bidFromDay" name="입찰기간(From)"></w2:column>
+						<w2:column dataType="text" id="bidToDay" name="입찰기간(To)"></w2:column>
+						<w2:column dataType="text" id="bidTime" name="마감시간"></w2:column>
+						<w2:column dataType="text" id="bidPersonNm" name="입찰담당"></w2:column>
+						<w2:column dataType="text" id="bidCurntPerson" name="현재담당사번"></w2:column>
+						<w2:column dataType="text" id="bidCurntPersonNm" name="현재담당"></w2:column>
+						<w2:column dataType="text" id="bidIdNm" name="경동"></w2:column>
+						<w2:column dataType="text" id="remark" name="비고(경동)"></w2:column>
+					</w2:columnInfo>
+					<w2:data xmlns="">
+						<w2:row>
+							<bidMsgNo><![CDATA[K20241200001]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[고가매각입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[매각입찰]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[매각납품]]></dlvConNm>
+							<dlvTermsNm><![CDATA[매각운송]]></dlvTermsNm>
+							<bidDocNm><![CDATA[없음]]></bidDocNm>
+							<bidSubject><![CDATA[2025년 경동나비엔 상하철 매각 업체 선정의 건]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[황현제]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[황현제]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20241210]]></bidDay>
+							<bidFromDay><![CDATA[20241210]]></bidFromDay>
+							<bidToDay><![CDATA[20241211]]></bidToDay>
+							<remark><![CDATA[부산물 처리 업체 선정 입찰 안내
+1. 입찰 참여 업체 기준
+  -. 제강사 1군 거래업체
+  -. 스틸데일리 철스크랩 국내 제강사 구매가(경인지역 기준) 단가(플러스 ,마이너스) 기재  예) -5, +5
+  -. 경인지역 12/6 기준 생철A 단가 : 390원  /  경량A단가 : 285원
+  -. 서탄공장 /평택공장/3공장/가산공장 상하철 처리임(가산공장은 연3~4회만 발생)
+  -. 상하철 수거 요청일자 기준 당일 혹은 익일 방문하여 수거 가능 업체(수거시 하이카로만 진입 가능)
+
+2. 정산 기준가 및 정산방법
+  -. 정산시 매주 스틸데일리 업로드 되는 국내 제강사 구매가 기준으로 월 1회 정산(30일)
+  -. ex) 12월 1주차 정산 = 12/6일자 기준가
+          11월 4주차 정산 = 11/29일자 기준가
+  -. 2024년 기준 상철: 월 15~17회 매각 / 하철 : 월 5~6회 매각  
+
+3. 입찰가격 제시 방법
+  -. 스틸데일리 제강사 구매가 기준가 연동 부가금액 ±하여 제출
+  -. 제강사 1군거래 업체 증명을 위한 도착도 단가 1부 제출
+  -. 지난 3개월간 상하철 구매가 하락추세이나, 2025년 상승 및 하락 감안하여 작성 요망
+  -. 지난 1년 단가 비교하여 낙찰가가 당사 기준가와 맞지 않을 시 유찰할 수 있음
+  -. 상철,하철별 최고가 입찰한 업체 선정(상철 최고가 업체와 하철 최고가 업체가 다를 시 각각 계약 예정)
+
+4. 23년도 기준 매각량
+  -. 생철A : 2,389톤 (11개월분)
+  -. 경량A : 423톤 (11개월분)
+ 
+5. 성상별 기준
+  -. 생철A : CR,EGI 스크랩 1M이상 철판 포함.
+  -. 경량A : 철혼합품,도장품,페인트/깡통 등(잡철) 포함.
+
+6. 계약 기간
+  -. 계약기간 : 2025.01.01~12.31(1년 계약)
+
+7. 보증증권
+  -. 보증증권 가입 금액 1억원(현재 당사 월정산 금액은 1억원 이하)]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20240200009]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[금형입찰(설비기술)]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2024년 경동 검교정 용역업체 선정 전자입찰]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[정재민]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[정재민]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20240221]]></bidDay>
+							<bidFromDay><![CDATA[20240222]]></bidFromDay>
+							<bidToDay><![CDATA[20240223]]></bidToDay>
+							<remark><![CDATA[1. 업체는 전품목에 대해 각각 입찰하며, 낙찰은 각 업체가 등록한 항목에 한하여
+   합계금액이 낮은 단일 업체로 선정한다. 전자입찰 시에는 합계 금액만 입력.
+   (단, 합계금액은 부가세를 제외한 계측기별 교정료 및 기타 부대비용을 합산한 금액으로 한다.)
+2. 업체는 첨부된 파일을 다운받아 입찰가격과 동일한 가격을 기입하여 첨부한다.
+3. 해당업체가 취급가능하지 아니한 품목에 대해 외주를 주는 것을 인정하며 이때는 외주비용을 입력한다.
+4. 검교정 비용산정은 입찰가를 기본으로 하고, 검사포인트가 변경되는 등 기타사항이 발생할때
+   현업 담당자와 협의할 수 있다.
+5. 세부사항은 현업에서 작성하는 기술용역 계획서에 명시된 내용으로 한다.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20220600003]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[업체선정용입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[일반용역]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[경동나비엔 3PL 업체 선정(2022-23_1+1계약)]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[박준석]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[박준석]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20220616]]></bidDay>
+							<bidFromDay><![CDATA[20220616]]></bidFromDay>
+							<bidToDay><![CDATA[20220621]]></bidToDay>
+							<remark><![CDATA[1. 입찰참가격 : 당사로부터 승인된 공급업체
+2. 입찰보증금 : 없음
+3. 입찰자 결정방법 : 입찰방식에 따름.
+   - 입찰 기간 종료 시, 공고된 방식조건대로 낙찰됨.
+   - 업체선정 입찰방식 : 입찰방식 중 [업체선정] 시 입찰/낙찰 단가가 확정단가가 아닌
+      예상단가로서 업체 선정 용도로 참고하기 위함.
+4. 입찰 무효 : 업체의 정보나 입찰 정보가 사실과 다를 시 입찰 무효처리 가능함.
+5. 낙찰과는 별개로 계약성립은 별도 계약서 체결 절차가 필요함.
+6. 재입찰 및 재공고입찰 : 입찰공고 참고
+7. 입찰 취소 : 낙찰자 선정 前 사업계획 변경 등 불가피한 사유가 있을 경우 입찰 취소할 수 있음.
+8. 입찰 안내 : 안내 미숙지로 인해 발생하는 모든 책임은 입찰자에게 있음.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20220100006]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[금형입찰(설비기술)]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2022년 경동 검교정 용역업체 선정 전자입찰]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[이백형]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[이백형]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20220111]]></bidDay>
+							<bidFromDay><![CDATA[20220111]]></bidFromDay>
+							<bidToDay><![CDATA[20220114]]></bidToDay>
+							<remark><![CDATA[1. 업체는 전품목에 대해 각각 입찰하며, 낙찰은 각 업체가 등록한 항목에 한하여
+   합계금액이 낮은 단일 업체로 선정한다. 전자입찰 시에는 합계 금액만 입력.
+   (단, 합계금액은 부가세를 제외한 계측기별 교정료 및 기타 부대비용을 합산한 금액으로 한다.)
+2. 업체는 첨부된 파일을 다운받아 입찰가격과 동일한 가격을 기입하여 첨부한다.
+3. 해당업체가 취급가능하지 아니한 품목에 대해 외주를 주는 것을 인정하며 이때는 외주비용을 입력한다.
+4. 검교정 비용산정은 입찰가를 기본으로 하고, 검사포인트가 변경되는 등 기타사항이 발생할때
+   현업 담당자와 협의할 수 있다.
+5. 세부사항은 현업에서 작성하는 기술용역 계획서에 명시된 내용으로 한다.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20210400016]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[업체선정용입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[21년 경동나비엔 내수물류 3PL 비딩]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[하복수]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[하복수]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20210422]]></bidDay>
+							<bidFromDay><![CDATA[20210422]]></bidFromDay>
+							<bidToDay><![CDATA[20210423]]></bidToDay>
+							<remark><![CDATA[1. 입찰참가격 : 당사로부터 승인된 공급업체
+2. 입찰보증금 : 없음
+3. 입찰자 결정방법 : 입찰방식에 따름.
+   - 입찰 기간 종료 시, 공고된 방식조건대로 낙찰됨.
+   - 업체선정 입찰방식 : 입찰방식 중 [업체선정] 시 입찰/낙찰 단가가 확정단가가 아닌
+      예상단가로서 업체 선정 용도로 참고하기 위함.
+4. 입찰 무효 : 업체의 정보나 입찰 정보가 사실과 다를 시 입찰 무효처리 가능함.
+5. 낙찰과는 별개로 계약성립은 별도 계약서 체결 절차가 필요함.
+6. 재입찰 및 재공고입찰 : 입찰공고 참고
+7. 입찰 취소 : 낙찰자 선정 前 사업계획 변경 등 불가피한 사유가 있을 경우 입찰 취소할 수 있음.
+8. 입찰 안내 : 안내 미숙지로 인해 발생하는 모든 책임은 입찰자에게 있음.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20210300005]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[금형입찰(설비기술)]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2021년 경동 검교정 용역업체 선정 전자입찰]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[권재구]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[권재구]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20210302]]></bidDay>
+							<bidFromDay><![CDATA[20210303]]></bidFromDay>
+							<bidToDay><![CDATA[20210305]]></bidToDay>
+							<remark><![CDATA[1. 업체는 전품목에 대해 각각 입찰하며, 낙찰은 각 업체가 공통으로 등록한 항목에 한하여
+   합계금액이 낮은 단일 업체로 선정한다 : 전자입찰 시에는 합계 금액만 입력
+   (단, 합계금액은 부가세를 제외한 계측기별 교정료 및 기타 부대비용을 합산한 금액으로 한다.)
+2. 업체는 첨부된 파일을 다운받아 입찰가격과 동일한 가격을 기입하여 첨부한다.
+3. 해당업체가 취급가능하지 아니한품목에 대해 외주를 주는 것을 인정하며, 이때는 외주비용을 입력한다.
+4. 검교정 비용산정은 입찰가를 기본으로 하고, 검사포인트가 변경되는 등 기타사항이 발생할 때
+    현업 담당자와 협의할 수 있다.
+5. 세부사항은 현업에서 작성하는 기술용역 계획서에 명시된 내용으로 한다.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20201200007]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2021 경동 물류업체 선정]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[이기환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[이기환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20201224]]></bidDay>
+							<bidFromDay><![CDATA[20201224]]></bidFromDay>
+							<bidToDay><![CDATA[20201228]]></bidToDay>
+							<remark><![CDATA[2021경동 물류업체 통합 비딩을 위한 견적 요청의 件
+ - 경동 나비엔/세라텍 수출입
+ - 컨테이너 내륙운송
+ - 경주/아산 제품운송
+ - 항공운송
+ - CFS 및 LCL 운송]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20191000007]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[메일통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[없음]]></bidDocNm>
+							<bidSubject><![CDATA[test]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[김동환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[김동환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20191017]]></bidDay>
+							<bidFromDay><![CDATA[20191017]]></bidFromDay>
+							<bidToDay><![CDATA[20191017]]></bidToDay>
+							<remark><![CDATA[test]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20190800011]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[원자재입찰]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[검사후납품]]></dlvConNm>
+							<dlvTermsNm><![CDATA[현장인도가격]]></dlvTermsNm>
+							<bidDocNm><![CDATA[없음]]></bidDocNm>
+							<bidSubject><![CDATA[test]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[김동환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[김동환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20191001]]></bidDay>
+							<bidFromDay><![CDATA[20191001]]></bidFromDay>
+							<bidToDay><![CDATA[20191008]]></bidToDay>
+							<remark><![CDATA[test]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20190600007]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[메일통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2019 경동나비엔 제상품 내수운송업체(출하 아웃소싱 포함) 선정]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[이기환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[이기환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20190613]]></bidDay>
+							<bidFromDay><![CDATA[20190613]]></bidFromDay>
+							<bidToDay><![CDATA[20190614]]></bidToDay>
+							<remark><![CDATA["견적 금액에 대한 저가자로 낙찰함"
+※하기 견적서 양식 첨부
+  - 제상품 운송 견적
+  - 출하 아웃소싱 견적]]></remark>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_ptnrAuctionChartList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="partnerNm" name="거래처명" dataType="text"></w2:column>
+						<w2:column id="bidPrice" name="입찰금액" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+
+				<w2:dataList id="dlt_excelPtnrBidMst" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" encYN="false" id="bidMsgNo" name="입찰관리번호"></w2:column>
+						<w2:column dataType="text" id="bidSubject" name="입찰명"></w2:column>
+						<w2:column dataType="text" id="rmk" name="비고"></w2:column>
+						<w2:column dataType="text" id="bidStsNm" name="상태(경동)"></w2:column>
+						<w2:column dataType="text" id="bidKindNm" name="유형"></w2:column>
+						<w2:column dataType="text" id="bidWayNm" name="방식"></w2:column>
+						<w2:column dataType="text" id="bidAuctInfoNm" name="낙찰통보"></w2:column>
+						<w2:column dataType="text" id="dlvConNm" name="납품조건"></w2:column>
+						<w2:column dataType="text" id="dlvTermsNm" name="인도조건"></w2:column>
+						<w2:column dataType="text" id="bidDocNm" name="제출서류"></w2:column>
+						<w2:column dataType="text" id="bidDay" name="공고일"></w2:column>
+						<w2:column dataType="text" id="bidOpenDay" name="개찰예정일"></w2:column>
+						<w2:column dataType="text" id="bidFromDay" name="입찰기간(From)"></w2:column>
+						<w2:column dataType="text" id="bidToDay" name="입찰기간(To)"></w2:column>
+						<w2:column dataType="text" id="bidTime" name="마감시간"></w2:column>
+						<w2:column dataType="text" id="bidPersonNm" name="입찰담당"></w2:column>
+						<w2:column dataType="text" id="bidCurntPerson" name="현재담당사번"></w2:column>
+						<w2:column dataType="text" id="bidCurntPersonNm" name="현재담당"></w2:column>
+						<w2:column dataType="text" id="bidIdNm" name="경동"></w2:column>
+						<w2:column dataType="text" id="remark" name="비고(경동)"></w2:column>
+					</w2:columnInfo>
+					<w2:data xmlns="">
+						<w2:row>
+							<bidMsgNo><![CDATA[K20241200001]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[고가매각입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[매각입찰]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[매각납품]]></dlvConNm>
+							<dlvTermsNm><![CDATA[매각운송]]></dlvTermsNm>
+							<bidDocNm><![CDATA[없음]]></bidDocNm>
+							<bidSubject><![CDATA[2025년 경동나비엔 상하철 매각 업체 선정의 건]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[황현제]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[황현제]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20241210]]></bidDay>
+							<bidFromDay><![CDATA[20241210]]></bidFromDay>
+							<bidToDay><![CDATA[20241211]]></bidToDay>
+							<remark><![CDATA[부산물 처리 업체 선정 입찰 안내
+1. 입찰 참여 업체 기준
+  -. 제강사 1군 거래업체
+  -. 스틸데일리 철스크랩 국내 제강사 구매가(경인지역 기준) 단가(플러스 ,마이너스) 기재  예) -5, +5
+  -. 경인지역 12/6 기준 생철A 단가 : 390원  /  경량A단가 : 285원
+  -. 서탄공장 /평택공장/3공장/가산공장 상하철 처리임(가산공장은 연3~4회만 발생)
+  -. 상하철 수거 요청일자 기준 당일 혹은 익일 방문하여 수거 가능 업체(수거시 하이카로만 진입 가능)
+
+2. 정산 기준가 및 정산방법
+  -. 정산시 매주 스틸데일리 업로드 되는 국내 제강사 구매가 기준으로 월 1회 정산(30일)
+  -. ex) 12월 1주차 정산 = 12/6일자 기준가
+          11월 4주차 정산 = 11/29일자 기준가
+  -. 2024년 기준 상철: 월 15~17회 매각 / 하철 : 월 5~6회 매각  
+
+3. 입찰가격 제시 방법
+  -. 스틸데일리 제강사 구매가 기준가 연동 부가금액 ±하여 제출
+  -. 제강사 1군거래 업체 증명을 위한 도착도 단가 1부 제출
+  -. 지난 3개월간 상하철 구매가 하락추세이나, 2025년 상승 및 하락 감안하여 작성 요망
+  -. 지난 1년 단가 비교하여 낙찰가가 당사 기준가와 맞지 않을 시 유찰할 수 있음
+  -. 상철,하철별 최고가 입찰한 업체 선정(상철 최고가 업체와 하철 최고가 업체가 다를 시 각각 계약 예정)
+
+4. 23년도 기준 매각량
+  -. 생철A : 2,389톤 (11개월분)
+  -. 경량A : 423톤 (11개월분)
+ 
+5. 성상별 기준
+  -. 생철A : CR,EGI 스크랩 1M이상 철판 포함.
+  -. 경량A : 철혼합품,도장품,페인트/깡통 등(잡철) 포함.
+
+6. 계약 기간
+  -. 계약기간 : 2025.01.01~12.31(1년 계약)
+
+7. 보증증권
+  -. 보증증권 가입 금액 1억원(현재 당사 월정산 금액은 1억원 이하)]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20240200009]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[금형입찰(설비기술)]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2024년 경동 검교정 용역업체 선정 전자입찰]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[정재민]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[정재민]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20240221]]></bidDay>
+							<bidFromDay><![CDATA[20240222]]></bidFromDay>
+							<bidToDay><![CDATA[20240223]]></bidToDay>
+							<remark><![CDATA[1. 업체는 전품목에 대해 각각 입찰하며, 낙찰은 각 업체가 등록한 항목에 한하여
+   합계금액이 낮은 단일 업체로 선정한다. 전자입찰 시에는 합계 금액만 입력.
+   (단, 합계금액은 부가세를 제외한 계측기별 교정료 및 기타 부대비용을 합산한 금액으로 한다.)
+2. 업체는 첨부된 파일을 다운받아 입찰가격과 동일한 가격을 기입하여 첨부한다.
+3. 해당업체가 취급가능하지 아니한 품목에 대해 외주를 주는 것을 인정하며 이때는 외주비용을 입력한다.
+4. 검교정 비용산정은 입찰가를 기본으로 하고, 검사포인트가 변경되는 등 기타사항이 발생할때
+   현업 담당자와 협의할 수 있다.
+5. 세부사항은 현업에서 작성하는 기술용역 계획서에 명시된 내용으로 한다.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20220600003]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[업체선정용입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[일반용역]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[경동나비엔 3PL 업체 선정(2022-23_1+1계약)]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[박준석]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[박준석]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20220616]]></bidDay>
+							<bidFromDay><![CDATA[20220616]]></bidFromDay>
+							<bidToDay><![CDATA[20220621]]></bidToDay>
+							<remark><![CDATA[1. 입찰참가격 : 당사로부터 승인된 공급업체
+2. 입찰보증금 : 없음
+3. 입찰자 결정방법 : 입찰방식에 따름.
+   - 입찰 기간 종료 시, 공고된 방식조건대로 낙찰됨.
+   - 업체선정 입찰방식 : 입찰방식 중 [업체선정] 시 입찰/낙찰 단가가 확정단가가 아닌
+      예상단가로서 업체 선정 용도로 참고하기 위함.
+4. 입찰 무효 : 업체의 정보나 입찰 정보가 사실과 다를 시 입찰 무효처리 가능함.
+5. 낙찰과는 별개로 계약성립은 별도 계약서 체결 절차가 필요함.
+6. 재입찰 및 재공고입찰 : 입찰공고 참고
+7. 입찰 취소 : 낙찰자 선정 前 사업계획 변경 등 불가피한 사유가 있을 경우 입찰 취소할 수 있음.
+8. 입찰 안내 : 안내 미숙지로 인해 발생하는 모든 책임은 입찰자에게 있음.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20220100006]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[금형입찰(설비기술)]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2022년 경동 검교정 용역업체 선정 전자입찰]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[이백형]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[이백형]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20220111]]></bidDay>
+							<bidFromDay><![CDATA[20220111]]></bidFromDay>
+							<bidToDay><![CDATA[20220114]]></bidToDay>
+							<remark><![CDATA[1. 업체는 전품목에 대해 각각 입찰하며, 낙찰은 각 업체가 등록한 항목에 한하여
+   합계금액이 낮은 단일 업체로 선정한다. 전자입찰 시에는 합계 금액만 입력.
+   (단, 합계금액은 부가세를 제외한 계측기별 교정료 및 기타 부대비용을 합산한 금액으로 한다.)
+2. 업체는 첨부된 파일을 다운받아 입찰가격과 동일한 가격을 기입하여 첨부한다.
+3. 해당업체가 취급가능하지 아니한 품목에 대해 외주를 주는 것을 인정하며 이때는 외주비용을 입력한다.
+4. 검교정 비용산정은 입찰가를 기본으로 하고, 검사포인트가 변경되는 등 기타사항이 발생할때
+   현업 담당자와 협의할 수 있다.
+5. 세부사항은 현업에서 작성하는 기술용역 계획서에 명시된 내용으로 한다.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20210400016]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[업체선정용입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[21년 경동나비엔 내수물류 3PL 비딩]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[하복수]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[하복수]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20210422]]></bidDay>
+							<bidFromDay><![CDATA[20210422]]></bidFromDay>
+							<bidToDay><![CDATA[20210423]]></bidToDay>
+							<remark><![CDATA[1. 입찰참가격 : 당사로부터 승인된 공급업체
+2. 입찰보증금 : 없음
+3. 입찰자 결정방법 : 입찰방식에 따름.
+   - 입찰 기간 종료 시, 공고된 방식조건대로 낙찰됨.
+   - 업체선정 입찰방식 : 입찰방식 중 [업체선정] 시 입찰/낙찰 단가가 확정단가가 아닌
+      예상단가로서 업체 선정 용도로 참고하기 위함.
+4. 입찰 무효 : 업체의 정보나 입찰 정보가 사실과 다를 시 입찰 무효처리 가능함.
+5. 낙찰과는 별개로 계약성립은 별도 계약서 체결 절차가 필요함.
+6. 재입찰 및 재공고입찰 : 입찰공고 참고
+7. 입찰 취소 : 낙찰자 선정 前 사업계획 변경 등 불가피한 사유가 있을 경우 입찰 취소할 수 있음.
+8. 입찰 안내 : 안내 미숙지로 인해 발생하는 모든 책임은 입찰자에게 있음.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20210300005]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[금형입찰(설비기술)]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2021년 경동 검교정 용역업체 선정 전자입찰]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[권재구]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[권재구]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20210302]]></bidDay>
+							<bidFromDay><![CDATA[20210303]]></bidFromDay>
+							<bidToDay><![CDATA[20210305]]></bidToDay>
+							<remark><![CDATA[1. 업체는 전품목에 대해 각각 입찰하며, 낙찰은 각 업체가 공통으로 등록한 항목에 한하여
+   합계금액이 낮은 단일 업체로 선정한다 : 전자입찰 시에는 합계 금액만 입력
+   (단, 합계금액은 부가세를 제외한 계측기별 교정료 및 기타 부대비용을 합산한 금액으로 한다.)
+2. 업체는 첨부된 파일을 다운받아 입찰가격과 동일한 가격을 기입하여 첨부한다.
+3. 해당업체가 취급가능하지 아니한품목에 대해 외주를 주는 것을 인정하며, 이때는 외주비용을 입력한다.
+4. 검교정 비용산정은 입찰가를 기본으로 하고, 검사포인트가 변경되는 등 기타사항이 발생할 때
+    현업 담당자와 협의할 수 있다.
+5. 세부사항은 현업에서 작성하는 기술용역 계획서에 명시된 내용으로 한다.]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20201200007]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2021 경동 물류업체 선정]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[이기환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[이기환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20201224]]></bidDay>
+							<bidFromDay><![CDATA[20201224]]></bidFromDay>
+							<bidToDay><![CDATA[20201228]]></bidToDay>
+							<remark><![CDATA[2021경동 물류업체 통합 비딩을 위한 견적 요청의 件
+ - 경동 나비엔/세라텍 수출입
+ - 컨테이너 내륙운송
+ - 경주/아산 제품운송
+ - 항공운송
+ - CFS 및 LCL 운송]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20191000007]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[메일통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[없음]]></bidDocNm>
+							<bidSubject><![CDATA[test]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[김동환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[김동환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20191017]]></bidDay>
+							<bidFromDay><![CDATA[20191017]]></bidFromDay>
+							<bidToDay><![CDATA[20191017]]></bidToDay>
+							<remark><![CDATA[test]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20190800011]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[원자재입찰]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[유선통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[검사후납품]]></dlvConNm>
+							<dlvTermsNm><![CDATA[현장인도가격]]></dlvTermsNm>
+							<bidDocNm><![CDATA[없음]]></bidDocNm>
+							<bidSubject><![CDATA[test]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[김동환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[김동환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20191001]]></bidDay>
+							<bidFromDay><![CDATA[20191001]]></bidFromDay>
+							<bidToDay><![CDATA[20191008]]></bidToDay>
+							<remark><![CDATA[test]]></remark>
+						</w2:row>
+						<w2:row>
+							<bidMsgNo><![CDATA[K20190600007]]></bidMsgNo>
+							<bidStsNm><![CDATA[입찰마감]]></bidStsNm>
+							<bidWayNm><![CDATA[저가입찰]]></bidWayNm>
+							<bidKindNm><![CDATA[물류업체]]></bidKindNm>
+							<bidAuctInfoNm><![CDATA[메일통보]]></bidAuctInfoNm>
+							<dlvConNm><![CDATA[기타]]></dlvConNm>
+							<dlvTermsNm><![CDATA[기타]]></dlvTermsNm>
+							<bidDocNm><![CDATA[견적서류]]></bidDocNm>
+							<bidSubject><![CDATA[2019 경동나비엔 제상품 내수운송업체(출하 아웃소싱 포함) 선정]]></bidSubject>
+							<bidIdNm><![CDATA[주식회사 경동나비엔]]></bidIdNm>
+							<bidPersonNm><![CDATA[이기환]]></bidPersonNm>
+							<bidCurntPersonNm><![CDATA[이기환]]></bidCurntPersonNm>
+							<bidDay><![CDATA[20190613]]></bidDay>
+							<bidFromDay><![CDATA[20190613]]></bidFromDay>
+							<bidToDay><![CDATA[20190614]]></bidToDay>
+							<remark><![CDATA["견적 금액에 대한 저가자로 낙찰함"
+※하기 견적서 양식 첨부
+  - 제상품 운송 견적
+  - 출하 아웃소싱 견적]]></remark>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getPtnrBidMstList" ref="data:json,dma_search" target='data:json,["dlt_ptnrBidMstList","dma_totalCnt"]'
+				action="/api/bidding/getPtnrBidMstList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submitdone="scwin.sbm_getPtnrBidMstList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getPtnrAuctionChartList" ref="data:json,dma_dtlSearch" target="data:json,dlt_ptnrAuctionChartList"
+				action="/api/bidding/getPtnrAuctionChartList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getPtnrBidMstListForExcel" ref="data:json,dma_search" target='data:json,dlt_excelPtnrBidMst'
+				action="/api/bidding/getPtnrBidMstListForExcel" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submitdone="scwin.sbm_getPtnrBidMstListForExcel_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>				
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[
+scwin.search = true;  // 검색 여부
+
+scwin.onpageload = function () {
+	dma_search.set("bidSts", "B"); // 입찰진행중('B')인 데이터만 조회
+	dma_search.set("bidKind", "M02") // 옥션입찰('M02')인 데이터만 조회
+	dma_search.set("bidFromDay", $p.getCurrentServerDate('yyyyMMdd'));
+	dma_search.set("bidToDay", $p.getCurrentServerDate('yyyyMMdd'));
+	dma_search.set("currentPage", 1);
+	dma_search.set("pageSize", 10);
+};
+
+scwin.ondataload = function () {
+	scwin.btn_search_onclick();
+};
+
+scwin.btn_search_onclick = function () {
+	scwin.search = true;
+	com.sbm.execute(sbm_getPtnrBidMstList);
+};
+
+/**
+ * 페이지 리스트 setting
+ */
+scwin.setPageList = function () {
+	let pageSize = dma_search.get("pageSize");
+	let totalCnt = dma_totalCnt.get("totalCnt");
+	let finalPageNo = parseInt(totalCnt / pageSize);
+	if (totalCnt % pageSize > 0) {
+		finalPageNo++;
+	}
+	pgl_bidMst.setCount(finalPageNo);
+}
+
+/**
+ * 페이지 리스트 onchange
+ */
+scwin.pgl_bidMst_onchange = function (current, before) {
+	dma_search.set("currentPage", current);
+	com.sbm.execute(sbm_getPtnrBidMstList);
+};
+
+/**
+ * 페이지 사이즈 onchange
+ */
+scwin.sbx_pageSize_onviewchange = function(info) {
+	scwin.btn_search_onclick();
+};
+
+scwin.sbm_getPtnrBidMstList_submitdone = function(e) {
+	if (scwin.search) {
+		scwin.setPageList();
+		scwin.search = false;
+		cht_ptnrAuction.setJSONData({ data: [] });
+	}
+};
+
+scwin.grd_ptnrBidMst_oncelldblclick = function(row,col,colId) {
+	let rowObj = this.getRowJSON(row);
+	// TODO: partnerId, partnerClass 로그인 정보로 수정
+	let param = {
+		bidInfo: {
+			bidMsgNo: rowObj.bidMsgNo,
+			partnerId: gcm.user.partnerCd,
+			partnerClass: gcm.user.loginType
+		}
+	};
+	com.win.openMenu("전자입찰등록(협력사)", "/ui/bidding/ptnrBidReg.xml", "102008000", param);
+};
+
+scwin.grd_ptnrBidMst_onrowindexchange = function(row,oldRow) {
+	let rowObj = this.getRowJSON(row);
+	dma_dtlSearch.set("bidMsgNo", rowObj.bidMsgNo);
+	dma_dtlSearch.set("partnerId", dma_search.get("partnerId"));
+	com.sbm.execute(sbm_getPtnrAuctionChartList);
+};
+
+scwin.btn_excel_onclick = function(e) {
+	// let options = {
+	// 	fileName: "입찰현황"
+	// }
+	// com.data.downloadGridViewExcel(grd_ptnrBidMst, options);
+
+	com.sbm.execute(sbm_getPtnrBidMstListForExcel);
+};
+
+scwin.sbm_getPtnrBidMstListForExcel_submitdone = function(e) {
+	var options = {
+		common: {
+			fileName : "입찰현황.xlsx",
+			showProcess : true,
+			autoSizeColumn: true
+		},
+		excelInfo: [
+			{
+				dataListId : "dlt_excelPtnrBidMst",
+				sheetName: "입찰현황",
+				headerColor : "#DBEEF3"
+			}
+		]
+	};
+
+	com.data.downloadMultipleDataList(options);
+};
+
+//달력 열기 이외의 영역을 클릭한 경우 달력 닫기
+scwin.div_body_onclick = function(e) {
+	var obj = e.composedPath()[0];
+	udc_cal.hideCalendar($(obj).prop("id"));
+};
+]]></script>
+		<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="div_body" style="" ev:onclick="scwin.div_body_onclick">
+			<w2:textbox class="title2" id="" label="옥션진행현황" style="" tagname="div"></w2:textbox><xf:group class="shbox" id="" style="">
+				<xf:group class="" id="tbl_search" style="">
+					<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="colgroup">
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="" tagname="col">
+
+
+							</xf:group>
+
+
+
+
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="입찰관리번호" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="sbx_grpCd" ref="" renderType="native" style="width:150px;display: none;"
+									submenuSize="auto">
+									<xf:choices>
+										<xf:itemset nodeset="data:dlt_commonSearchItem">
+											<xf:label ref="grpCd"></xf:label>
+											<xf:value ref="grpCd"></xf:value>
+										</xf:itemset>
+									</xf:choices>
+								</xf:select1>
+								<xf:input class="" id="ipt_bidMsgNo" placeholder="" ref="data:dma_search.bidMsgNo" style="width:100%;"></xf:input>
+							</xf:group>
+							
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="입찰기간" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<w2:udc_fromToCalendar refStDt="bidFromDay" style="" id="udc_cal" refEdDt="bidToDay" refDataMap="dma_search"></w2:udc_fromToCalendar>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:trigger class="btn_cm sch" disabled="" ev:onclick="scwin.btn_search_onclick" id="trigger1" style=""
+									type="button">
+									<xf:label><![CDATA[조회]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+						</xf:group>
+						
+					</xf:group>
+				</xf:group>
+
+				
+			</xf:group>
+			<xf:group class="table-head" id="" style="">
+				<xf:group class="left" id="" style="">
+					<xf:group class="total" id="">
+						<w2:textbox class="" id="" label="총" style="" tagname="span"></w2:textbox>
+						<w2:textbox class="total" id="" label="0" style="" tagname="strong" ref="data:dma_totalCnt.totalCnt"></w2:textbox>
+						<w2:textbox class="" id="" label="개" style="" tagname="span"></w2:textbox>
+					</xf:group>
+				</xf:group>					
+				<xf:group class="right" id="" style="">
+					<xf:trigger class="btn_cm ico-excel" id="btn_excel" style="" type="button" ev:onclick="scwin.btn_excel_onclick">
+						<xf:label><![CDATA[엑셀 다운로드]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+			<xf:group id="" class="type-small" style="margin-bottom:30px;">
+				<w2:gridView rowStatusWidth="" rowNumVisible="false" checkReadOnlyOnCut="" keepDefaultColumnWidth="true" adaptive=""
+					focusMode="row" filterFocusMode="" id="grd_ptnrBidMst" class="wq_gvw" captionTitle="" scrollByColumnAdaptive="false"
+					useCtrlOnMultisort="true" rowStatusHeaderValue="상태" fixedRow="0" rowStatusVisible="false" tooltipDisplay="true"
+					dataList="data:dlt_ptnrBidMstList" style="min-height:200px;padding-bottom:20px;" visibleRowNum="5" useCtrlKey="false"
+					fixedRightColumn="0" autoFitMinWidth="800" oddEvenColorDisplay="false" scrollXNative="true" autoFit="none"
+					ev:oncelldblclick="scwin.grd_ptnrBidMst_oncelldblclick" readOnly="true" copyType="native" ev:onrowindexchange="scwin.grd_ptnrBidMst_onrowindexchange">
+					<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header style="" id="header1">
+						<w2:row style="" id="row1">
+							<w2:column width="120" inputType="text" id="column22" value="입찰관리번호" displayMode="label"></w2:column>
+							<w2:column width="140" inputType="text" id="column21" value="입찰명" displayMode="label"></w2:column>
+							<w2:column width="140" inputType="text" id="column20" value="비고" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column19" value="상태코드" displayMode="label" hidden="true"></w2:column>
+							<w2:column width="80" inputType="text" id="column18" value="상태(경동)" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column17" value="유형" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column16" value="유형코드" displayMode="label" hidden="true"></w2:column>
+							<w2:column width="80" inputType="text" id="column15" value="방식" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column14" value="낙찰통보" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column13" value="납품조건" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column12" value="인도조건" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column11" value="제출서류" displayMode="label"></w2:column>
+							<w2:column width="100" inputType="text" id="column10" value="공고일" displayMode="label"></w2:column>
+							<w2:column width="100" inputType="text" id="column9" value="개찰예정일" displayMode="label"></w2:column>
+							<w2:column width="100" inputType="text" id="column8" value="입찰기간(From)" displayMode="label"></w2:column>
+							<w2:column width="100" inputType="text" id="column7" value="입찰기간(To)" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column6" value="마감시간" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column5" value="입찰담당" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column4" value="현재담당사번" displayMode="label" hidden="true"></w2:column>
+							<w2:column width="80" inputType="text" id="column3" value="현재담당" displayMode="label"></w2:column>
+							<w2:column width="80" inputType="text" id="column2" value="경동" displayMode="label"></w2:column>
+							<w2:column width="140" inputType="text" id="column1" value="비고(경동)" displayMode="label"></w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody style="" id="gBody1">
+						<w2:row style="" id="row2">
+							<w2:column width="120" inputType="text" id="bidMsgNo" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="140" inputType="text" id="bidSubject" displayMode="label" textAlign="left" style=";cursor:pointer;"></w2:column>
+							<w2:column width="140" inputType="text" id="rmk" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidSts" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidStsNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidKindNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidKind" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidWayNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidAuctInfoNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="dlvConNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="dlvTermsNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidDocNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="100" inputType="calendar" id="bidDay" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="100" inputType="calendar" id="bidOpenDay" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="100" inputType="calendar" id="bidFromDay" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="100" inputType="calendar" id="bidToDay" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidTime" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidPersonNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidCurntPerson" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidCurntPersonNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="80" inputType="text" id="bidIdNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="140" inputType="text" id="remark" displayMode="label" textAlign="left" style=";cursor:pointer;"></w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+				<xf:group class="paging" id="" style="">
+					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+						disabledClass="w2selectbox_disabled" id="sbx_pageSize" ref="data:dma_search.pageSize" style="width:90px;" submenuSize="auto"
+						ev:onviewchange="scwin.sbx_pageSize_onviewchange">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[10]]></xf:label>
+								<xf:value><![CDATA[10]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[20]]></xf:label>
+								<xf:value><![CDATA[20]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[30]]></xf:label>
+								<xf:value><![CDATA[30]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[40]]></xf:label>
+								<xf:value><![CDATA[40]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+					<w2:pageList class="wq_pglist" displayButtonType="display" displayFormat="#" ev:onchange="scwin.pgl_bidMst_onchange" id="pgl_bidMst" pageSize="10" pagingType="2" renderType="" style="">
+					</w2:pageList>
+				</xf:group>
+				
+				
+			</xf:group><w2:textbox class="title1" id="" label="옥션입찰현황" style="" tagname="div"></w2:textbox><xf:group class="graph-box" id="" style="">
+					<w2:fusionchart accessibility="true" chartType="Column3D" drawType="javascript" id="cht_ptnrAuction" labelNode="partnerNm" ref="data:dlt_ptnrAuctionChartList" runflashAt="IE6,IE7,IE8" seriesNode="" seriesType="simple" style="width:100%;;height:300px;" title="입찰현황" valueNode="bidPrice">
+					</w2:fusionchart>
+				</xf:group>
+		</xf:group>
+	</body>
+</html>

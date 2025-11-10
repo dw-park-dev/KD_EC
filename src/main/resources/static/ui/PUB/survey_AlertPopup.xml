@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="사원번호" dataType="text"></w2:column>
+						<w2:column id="col2" name="부서명" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[CE마케팅부문]]></col2>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.btn_cancel_onclick = function () {
+	com.win.closePopup();
+};
+
+scwin.btn_trigger1_onclick = function(e) {
+	com.win.closePopup();
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents title-on">
+    	<xf:group class="msg-check" id="" style=""><xf:group id="" style="margin-bottom:20px"><xf:image src="/cm/images/common/img_check.png" style="" id=""></xf:image></xf:group><w2:textbox id="" label="설문에 참여해 주셔셔 감사합니다" style="" class="msg1"></w2:textbox>
+    		
+    	</xf:group>
+    	<xf:group class="btnbox" id="" style="">
+    		<xf:trigger type="button" style="" id="" class="btn_cm btn-blue pt">
+    			<xf:label><![CDATA[추가 설문 참여]]></xf:label>
+    		</xf:trigger>
+    	</xf:group>
+    </xf:group>
+	</body>
+</html>

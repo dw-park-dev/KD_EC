@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="677 244">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_contHist" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="conStatus" name="상태" dataType="text" />
+						<w2:column id="reqComp" name="의뢰법인" dataType="text" />
+						<w2:column id="reqDept" name="의뢰부서" dataType="text" />
+						<w2:column id="reqName" name="의뢰자" dataType="text" />
+						<w2:column id="reqDate" name="의뢰일자" dataType="text" />
+						<w2:column id="reqDocName" name="계약서 검토 의뢰서 제목" dataType="text" />
+						<w2:column id="reqDocNo" name="계약서 검토 의뢰서 문서번호" dataType="text" />
+						<w2:column id="reqDocUrl" name="의뢰 문서 URL" dataType="text" />
+						<w2:column id="conName" name="계약명" dataType="text" />
+						<w2:column id="licenseName" name="거래처명" dataType="text" />
+						<w2:column id="licenseType" name="사업자구분" dataType="text" />
+						<w2:column id="mngName" name="법무담당자" dataType="text" />
+						<w2:column id="mngDate" name="접수일자" dataType="date" />
+						<w2:column id="replyDate" name="회신일자" dataType="date" />
+						<w2:column id="replyDocNo" name="계약서검토회신서" dataType="text" />
+						<w2:column id="replyDocUrl" name="회신문서 URL" dataType="text" />
+						<w2:column id="remark" name="비고" dataType="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+
+				<w2:dataMap baseNode="map" id="dma_totalCnt">
+					<w2:keyInfo>
+						<w2:key id="totalCnt" name="총개수" dataType="number"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_legalEmp" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="id" name="id" dataType="text" />
+						<w2:column id="name" name="이름" dataType="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+
+				<w2:dataMap baseNode="map" id="dma_search">
+					<w2:keyInfo>
+						<w2:key id="contStatus" name="contStatus" dataType="text" />
+						<w2:key id="reqDept" name="reqDept" dataType="text" />
+						<w2:key id="reqName" name="의뢰자" dataType="text" />
+						<w2:key id="mngName" name="법무담당자" dataType="text" />
+						<w2:key id="licenseName" name="거래처명" dataType="text" />
+
+						<w2:key id="reqFromDate" name="의뢰시작일" dataType="text" />
+						<w2:key id="reqToDate" name="의뢰종료일" dataType="text" />
+						<w2:key id="mngFromDate" name="접수시작일" dataType="text" />
+						<w2:key id="mngToDate" name="접수종료일" dataType="text" />
+						<w2:key id="replyFromDate" name="접수시작일" dataType="text" />
+						<w2:key id="replyToDate" name="접수종료일" dataType="text" />
+
+						<w2:key id="currentPage" name="현재페이지" dataType="text" defaultValue="1" />
+						<w2:key id="pageSize" name="페이지출력개수" dataType="text" defaultValue="10" />
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="dlt_excelContHist" repeatNode="map" saveRemovedData="true" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="conStatus" name="상태"></w2:column>
+						<w2:column dataType="text" id="reqComp" name="의뢰법인"></w2:column>
+						<w2:column dataType="text" id="reqDept" name="의뢰부서"></w2:column>
+						<w2:column dataType="text" id="reqName" name="의뢰자"></w2:column>
+						<w2:column dataType="text" id="reqDate" name="의뢰일자"></w2:column>
+						<w2:column dataType="text" id="reqDocName" name="계약서 검토 의뢰서 제목"></w2:column>
+						<w2:column dataType="text" id="reqDocNo" name="계약서 검토 의뢰서 문서번호"></w2:column>
+						<w2:column dataType="text" id="reqDocUrl" name="의뢰 문서 URL"></w2:column>
+						<w2:column dataType="text" id="conName" name="계약명"></w2:column>
+						<w2:column dataType="text" id="licenseName" name="거래처명"></w2:column>
+						<w2:column dataType="text" id="licenseType" name="사업자구분"></w2:column>
+						<w2:column dataType="text" id="mngName" name="법무담당자"></w2:column>
+						<w2:column dataType="date" id="mngDate" name="접수일자"></w2:column>
+						<w2:column dataType="date" id="replyDate" name="회신일자"></w2:column>
+						<w2:column dataType="text" id="replyDocNo" name="계약서검토회신서"></w2:column>
+						<w2:column dataType="text" id="replyDocUrl" name="회신문서 URL"></w2:column>
+						<w2:column dataType="text" id="remark" name="비고"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getLegalEmpList" ref="" target='data:json,["dlt_legalEmp"]'
+				action="/api/contract/getLegalEmpList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중.." ev:submit="" ev:submitdone="scwin.sbm_getLegalEmpList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getContRevHistList" ref="data:json,dma_search" target='data:json,["dlt_contHist", "dma_totalCnt"]'
+				action="/api/contract/getContRevHistList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중.." ev:submit="" ev:submitdone="scwin.sbm_getContRevHistList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getContRevHistListForExcel" ref="data:json,dma_search" target='data:json,dlt_excelContHist'
+				action="/api/contract/getContRevHistListForExcel" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중.." ev:submit="" ev:submitdone="scwin.sbm_getContRevHistListForExcel_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>			
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.search = true;
+scwin.param = com.data.getParameter();
+
+scwin.onpageload = function () {
+
+    dma_search.set("reqFromDate", WebSquare.date.dateAdd(WebSquare.date.getCurrentServerDate("yyyyMMdd"), -365));
+    dma_search.set("reqToDate", WebSquare.date.getCurrentServerDate("yyyyMMdd"));
+    // dma_search.set("replyFromDate", WebSquare.date.dateAdd(WebSquare.date.getCurrentServerDate("yyyyMMdd"), -365));
+    // dma_search.set("replyToDate", WebSquare.date.getCurrentServerDate("yyyyMMdd"));
+    // dma_search.set("mngFromDate", WebSquare.date.dateAdd(WebSquare.date.getCurrentServerDate("yyyyMMdd"), -365));
+    // dma_search.set("mngToDate", WebSquare.date.getCurrentServerDate("yyyyMMdd"));
+
+    var codeOptions = [{ "code": "AAGSTA", "compID": "sbx_contStatus" }];
+	com.data.setElecContCommonCode(codeOptions);
+
+    com.sbm.execute(sbm_getLegalEmpList);
+
+    com.win.setEnterKeyEvent(div_emp, scwin.btn_empPop_onclick);
+    com.win.setEnterKeyEvent(div_dept, scwin.btn_deptPop_onclick);
+};
+
+/**
+ * 화면 초기화 데이터가 모두 로딩되면 발생하는 이벤트
+ */
+scwin.ondataload = function () {    
+	scwin.btn_search_onclick();
+};
+
+
+scwin.btn_search_onclick = function(e) {
+    scwin.search = true;
+    com.sbm.execute(sbm_getContRevHistList);
+};
+
+scwin.sbm_getContRevHistList_submitdone = function(e) {
+    if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+        spn_totalCnt.setValue(dma_totalCnt.get("totalCnt"));
+        if (scwin.search) {
+            scwin.setPageList();
+            scwin.search = false;
+        }
+
+        if(com.num.isNumber(dma_search.get("pageSize"))) {
+			grd_contHist.setStartRowNumber(Number(dma_search.get("pageSize"))*(Number(dma_search.get("currentPage"))-1));
+		}
+    }
+};
+
+scwin.setPageList = function () {
+	let pageSize = dma_search.get("pageSize");
+	let totalCnt = dma_totalCnt.get("totalCnt");
+	let finalPageNo = parseInt(totalCnt / pageSize);
+	if (totalCnt % pageSize > 0) {
+		finalPageNo++;
+	}
+	page_list.setCount(finalPageNo);
+}
+
+scwin.sbx_pageSize_onviewchange = function(info) {
+    scwin.search = true;
+    dma_search.set("currentPage", 1);
+    dma_search.set("pageSize", info.newValue);
+    com.sbm.execute(sbm_getContRevHistList);
+};
+
+scwin.page_list_onchange = function(current,before) {
+    dma_search.set("currentPage", current);
+    com.sbm.execute(sbm_getContRevHistList);
+};
+
+scwin.btn_empPop_onclick = function(e) {
+    let url = "/ui/contPop/empInfoPopup.xml";
+
+	let inputJSON = {empNm : ipt_emp.getValue()};	
+	let data = { data: inputJSON, 
+				callbackFn: "scwin.searchEmpInfoCallBack" };
+
+	let options = {
+		id: "EmpInfoPopup",
+		popupName: "사원 정보",
+		width: 1400, height: 630
+	};
+	com.win.openPopup(url, options, data);
+};
+
+scwin.searchEmpInfoCallBack = function(retJSON){
+    dma_search.set("reqName", retJSON.id);
+    ipt_emp.setValue(retJSON.id + " " + retJSON.name);
+}
+
+scwin.btn_deptPop_onclick = function(e) {
+    let url = "/ui/contPop/deptInfoPopup.xml";
+
+	let inputJSON = {deptNm : ipt_dept.getValue()};	
+	let data = { data: inputJSON, 
+				callbackFn: "scwin.searchDeptInfoCallBack" };
+
+	let options = {
+		id: "DeptInfoPopup",
+		popupName: "부서 정보",
+		width: 600, height: 630
+	};
+	com.win.openPopup(url, options, data);
+};
+
+scwin.searchDeptInfoCallBack = function(retJSON){
+    dma_search.set("reqDept", retJSON.deptCd);
+    ipt_dept.setValue(retJSON.deptCd + " " + retJSON.deptNm);
+}
+
+scwin.grd_contHist_oncelldblclick = function(row, col, colId) {
+    let rowObject = this.getRowJSON(row);
+    let docUrl;
+    
+    if (colId == "reqDocNo") {
+        docUrl = rowObject.reqDocUrl;
+    } else if (colId == "replyDocNo") {
+        docUrl = rowObject.replyDocUrl;
+    } else {
+        return;
+    }
+    
+    // URL이 존재하는지 확인
+    if (docUrl && docUrl.trim() !== "") {
+        // 윈도우 팝업으로 URL 열기
+        // 팝업 창 옵션 설정
+        const popupOptions = "width=1000,height=800,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no";
+        
+        // 새 창으로 URL 열기
+        window.open(docUrl, "_blank", popupOptions);
+    } else {
+        // URL이 없을 경우 알림
+        com.win.alert("문서 URL이 존재하지 않습니다.");
+    }
+};
+
+//달력 열기 이외의 영역을 클릭한 경우 달력 닫기
+scwin.div_body_onclick = function(e) {
+	var obj = e.composedPath()[0];
+	udc_cal1.hideCalendar($(obj).prop("id"));
+	udc_cal2.hideCalendar($(obj).prop("id"));
+};
+
+scwin.btn_excel_onclick = function(e) {
+    com.sbm.execute(sbm_getContRevHistListForExcel);
+};
+scwin.sbm_getContRevHistListForExcel_submitdone = function(e) {
+	var options = {
+		common: {
+			fileName : "계약서검토이력.xlsx",
+			showProcess : true,
+			autoSizeColumn: true,
+		},
+		excelInfo: [
+			{
+				dataListId : "dlt_excelContHist",
+				headerColor : "#DBEEF3"
+			}
+		]
+	};
+
+	com.data.downloadMultipleDataList(options); 
+};
+]]></script>
+		<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="div_body" style="" ev:onclick="scwin.div_body_onclick">
+			<!-- <w2:textbox class="title2" id="" label="계약서 검토이력" style="" tagname="div"></w2:textbox> -->
+			<xf:group class="shbox" id="" style="">
+				<xf:group class="" id="tbl_search" style="">
+					<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="colgroup">
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="" tagname="col"></xf:group>
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="상태" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 id="sbx_contStatus" chooseOption="true" style="" submenuSize="auto" allOption="" disabled="false" direction="auto"
+									appearance="minimal" disabledClass="w2selectbox_disabled" ref="data:dma_search.contStatus" chooseOptionLabel="선택하세요.">
+									<xf:choices></xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_th" style="" tagname="th">
+								<w2:textbox class="" id="" label="의뢰부서" style=""></w2:textbox>
+							</xf:group>							
+							<xf:group class="w2tb_td" id="div_dept" style="" tagname="td">
+								<xf:group id="" class="search-inp">
+									<xf:input style="width:100%;" id="ipt_dept"></xf:input>
+									<xf:trigger class="btn-srch" disabled="" id="btn_deptPop" ref="data:dma_search.contCurntPersonNm" style="" type="button" ev:onclick="scwin.btn_deptPop_onclick">
+										<xf:label><![CDATA[]]></xf:label>
+									</xf:trigger>
+								</xf:group>
+							</xf:group>
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="의뢰일자" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<w2:udc_fromToCalendar id="udc_cal1" refDataMap="dma_search" refEdDt="reqToDate" refStDt="reqFromDate" style=""></w2:udc_fromToCalendar>
+							</xf:group>
+							
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="의뢰자" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" id="div_emp" style="" tagname="td">
+								<xf:group id="" class="search-inp">
+									<xf:input style="width:100%;" id="ipt_emp"></xf:input>
+									<xf:trigger class="btn-srch" disabled="" id="btn_empPop" ref="data:dma_search.contCurntPersonNm" style="" type="button" ev:onclick="scwin.btn_empPop_onclick">
+										<xf:label><![CDATA[]]></xf:label>
+									</xf:trigger>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th " tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox class="req" id="" label=" " style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<w2:attributes></w2:attributes>
+								<xf:input class="" ev:onclick="" id="" placeholder="" ref="" style="width:100%;" disabled="true">
+								</xf:input>
+							</xf:group>
+							<xf:group class="w2tb_th" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox class="" id="" label="거래처명" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" id="" tagname="td">
+								<w2:attributes></w2:attributes>
+								<xf:input class="" id="bidNo" placeholder="" ref="data:dma_search.licenseName" style="width:100%;"></xf:input>
+							</xf:group>
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox class="" id="" label="회신일자" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<w2:attributes></w2:attributes>
+								<w2:udc_fromToCalendar id="udc_cal2" refDataMap="dma_search" refEdDt="replyToDate" refStDt="replyFromDate" style=""></w2:udc_fromToCalendar>
+							</xf:group>
+							<xf:group class="w2tb_th " tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox class="" id="" label="법무담당자" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<w2:attributes></w2:attributes>
+								<xf:select1 allOption="" appearance="minimal" chooseOption="true" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="" style="" submenuSize="auto" ref="data:dma_search.mngName" chooseOptionLabel="선택하세요.">
+									<xf:choices>
+										<xf:itemset nodeset="data:dlt_legalEmp">
+											<xf:label ref="name"></xf:label>
+											<xf:value ref="id"></xf:value>
+										</xf:itemset>
+									</xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<w2:attributes></w2:attributes>
+								<xf:trigger class="btn_cm sch" disabled="" id="btn_search" style="" type="button" ev:onclick="scwin.btn_search_onclick">
+									<xf:label><![CDATA[조회]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="dfbox" id="" style="">
+    			<xf:group class="fr" id="" style="">
+    				<w2:textbox class="sum" id="spn_totalCnt" label="0" style="" dataType="number" displayFormat="#,###"></w2:textbox>
+					<w2:textbox class="" id="" label="건" style=""></w2:textbox>
+    				<xf:trigger class="btn_cm ico-excel" id="btn_excel" style="" type="button" disabled=""
+						ev:onclick="scwin.btn_excel_onclick">
+						<xf:label><![CDATA[엑셀다운로드]]></xf:label>
+					</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+			<xf:group id="" class="gvwbox wq_flx type-small " style="margin-bottom:0;">
+				<w2:gridView rowStatusWidth="" checkReadOnlyOnCut="" keepDefaultColumnWidth="true" adaptive="" focusMode="none"
+					filterFocusMode="" id="grd_contHist" class="wq_gvw" captionTitle="" useCtrlOnMultisort="true" fixedRow="0" rowStatusVisible="false" 
+					tooltipDisplay="true" dataList="data:dlt_contHist" copyType="native"
+					style="min-height:350px;cursor:pointer;" useCtrlKey="false" fixedRightColumn="0" autoFitMinWidth="800" oddEvenColorDisplay="false"
+					scrollXNative="true" scrollByColumn="true" scrollByColumnAdaptive="true" autoFit="none" rowNumVisible="true"
+					rowNumHeaderValue="번호" readOnly="true" ev:oncelldblclick="scwin.grd_contHist_oncelldblclick">
+					<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header style="" id="header1">
+						<w2:row style="" id="row1">
+							<w2:column width="80" inputType="text" style="" id="conStatus" value="상태" displayMode="label" fixColumnWidth="true" minWidth="120"></w2:column>
+							<w2:column width="80" inputType="text" style="" id="reqComp" value="의뢰법인" displayMode="label" fixColumnWidth="true" minWidth="120"></w2:column>
+							<w2:column width="120" inputType="text" style="" id="reqDept" value="의뢰부서" displayMode="label" fixColumnWidth="true" minWidth="180"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="reqName" value="의뢰자" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="90" inputType="text" style="" id="reqDate" value="의뢰일자" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="250" inputType="text" style="" id="reqDocName" value="계약서 검토 의뢰서 제목" displayMode="label"></w2:column>
+							<w2:column width="200" inputType="text" style="" id="reqDocNo" value="계약서 검토 의뢰서 문서번호" displayMode="label"></w2:column>
+							<w2:column width="200" inputType="text" style="" id="licenseName" value="거래처명" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="80" inputType="text" style="" id="licenseType" value="사업자구분" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="mngName" value="법무담당자" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="90" inputType="text" style="" id="mngDate" value="접수일자" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="90" inputType="text" style="" id="replyDate" value="검토회신일자" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="200" inputType="text" style="" id="replyDocNo" value="계약서검토회신서" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+							<w2:column width="100" inputType="text" style="" id="remark" value="비고" displayMode="label" fixColumnWidth="true" minWidth="100"></w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody style="" id="gBody1">
+						<w2:row style="" id="row2">
+							<w2:column width="70" inputType="text" style="" id="conStatus" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="reqComp" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="reqDept" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="reqName" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="reqDate" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="reqDocName" value="" displayMode="label" textAlign="left"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="reqDocNo" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="licenseName" value="" displayMode="label" textAlign="left"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="licenseType" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="mngName" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="mngDate" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="replyDate" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="replyDocNo" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="remark" value="" displayMode="label"></w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+
+			</xf:group>
+			<xf:group class="paging" id="" style="">
+				<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_pageSize_onviewchange" id="sbx_pageSize" ref="data:dma_search.pageSize" style="width:90px;"
+					submenuSize="auto">
+					<xf:choices>
+						<xf:item>
+							<xf:label><![CDATA[10]]></xf:label>
+							<xf:value><![CDATA[10]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[20]]></xf:label>
+							<xf:value><![CDATA[20]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[30]]></xf:label>
+							<xf:value><![CDATA[30]]></xf:value>
+						</xf:item>
+					</xf:choices>
+				</xf:select1>
+				<w2:pageList class="wq_pglist" displayButtonType="display" displayFormat="#" ev:onchange="scwin.page_list_onchange"
+					id="page_list" pageSize="10" renderType="" style="">
+				</w2:pageList>
+			</xf:group>
+			
+		</xf:group>
+	</body>
+</html>

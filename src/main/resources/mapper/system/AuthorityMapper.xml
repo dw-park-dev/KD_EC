@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.system.mapper.AuthorityMapper">
+
+    <select id="selectAuthorityList" resultType="AuthorityDto">
+        SELECT AUTHORITY_CD as authorityCd
+        , AUTHORITY_NM as authorityNm
+        , USE_YN as useYn
+        , NOTE as note
+        FROM EC_AUTHORITY
+        <where>
+            <if test="type  == 'AUTHORITY_CD' and content != null and content != '' and content != 'all'" >
+                AND AUTHORITY_CD LIKE CONCAT('%',#{content}, '%')
+            </if>
+            <if test="type  == 'AUTHORITY_NM' and content != null and content != '' and content != 'all'" >
+                AND AUTHORITY_NM LIKE CONCAT('%',#{content},'%')
+            </if>
+            <if test="useYn != null and useYn != '' and useYn != 'all'" >
+                AND USE_YN = #{useYn}
+            </if>
+        </where>
+        ORDER BY AUTHORITY_CD
+    </select>
+
+
+    <select id="selectAuthoritySearchItem" resultType="AuthorityDto">
+        SELECT AUTHORITY_NM as authorityNm
+        , AUTHORITY_CD as authorityCd
+        FROM EC_AUTHORITY
+        ORDER BY AUTHORITY_CD
+    </select>
+
+    <select id="selectAuthorityMemberList" resultType="AuthorityMemberDto">
+        SELECT MA.AUTHORITY_CD as authorityCd
+        , M.MEMBER_ID as memberId
+        , M.MEMBER_NM as memberNm
+        , M.PARTNER_CD as partnerCd
+        , M.PARTNER_NM as partnerNm
+        , M.DEPT_NM as deptNm
+        FROM EC_MEMBER M
+        , EC_MEMBER_AUTHORITY MA
+        WHERE 1 = 1
+        AND M.MEMBER_ID = MA.MEMBER_ID
+        AND MA.AUTHORITY_CD = #{authorityCd}
+        AND M.DEL_YN = 'N'
+        AND M.JOIN_STATUS_CD = '10'
+        ORDER BY M.MEMBER_ID
+    </select>
+
+    <select id="selectExcludeAuthorityMemberList" resultType="MemberDto">
+        SELECT M.MEMBER_ID as memberId
+        , M.MEMBER_NM as memberNm
+        , M.PARTNER_CD as partnerCd
+        , M.PARTNER_NM as partnerNm
+        FROM EC_MEMBER M
+        WHERE 1 = 1
+        AND M.DEL_YN = 'N'
+        AND M.JOIN_STATUS_CD = '10'
+        AND M.MEMBER_ID NOT IN ( SELECT B.MEMBER_ID
+        FROM EC_MEMBER B, EC_MEMBER_AUTHORITY C
+        WHERE B.MEMBER_ID = C.MEMBER_ID
+        AND C.AUTHORITY_CD = #{authorityCd})
+        <if test="type == 'MEMBER_ID' and content != null and content != '' and content != 'all'">
+            AND M.MEMBER_ID LIKE CONCAT('%',#{content},'%')
+        </if>
+        <if test="type == 'MEMBER_NM' and content != null and content != '' and content != 'all'">
+            AND M.MEMBER_NM LIKE CONCAT('%',#{content},'%')
+        </if>
+        ORDER BY M.MEMBER_ID
+    </select>
+
+    <insert id="insertAuthority">
+        INSERT INTO EC_AUTHORITY(AUTHORITY_CD, AUTHORITY_NM, USE_YN, NOTE )
+        VALUES (#{authorityCd}, #{authorityNm}, #{useYn}, #{note} )
+    </insert>
+
+    <update id="updateAuthority">
+        UPDATE EC_AUTHORITY
+        SET AUTHORITY_NM       = #{authorityNm},
+        USE_YN             = #{useYn},
+        NOTE               = #{note}
+        WHERE AUTHORITY_CD = #{authorityCd}
+    </update>
+
+    <delete id="deleteAuthority">
+        DELETE EC_AUTHORITY
+        WHERE AUTHORITY_CD = #{authorityCd}
+    </delete>
+
+    <insert id="insertAuthorityMember">
+        INSERT INTO EC_MEMBER_AUTHORITY(MEMBER_ID, AUTHORITY_CD)
+        VALUES (#{memberId}, #{authorityCd})
+    </insert>
+
+    <delete id="deleteAuthorityMember">
+        DELETE FROM EC_MEMBER_AUTHORITY
+        <where>
+            <if test="memberId != null and memberId != ''">
+                AND MEMBER_ID = #{memberId}
+            </if>
+            <if test="authorityCd != null and authorityCd != ''">
+                AND AUTHORITY_CD = #{authorityCd}
+            </if>
+        </where>
+    </delete>
+
+</mapper>

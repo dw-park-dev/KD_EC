@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_date="2021.02.25">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>			
+			<w2:workflowCollection></w2:workflowCollection>			
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+	pgl_exam1.setCount(14);
+	pgl_exam1.setSelectedIndex(1);
+
+};
+
+scwin.fn_displayNotice = function(rowIndex){
+	if(rowIndex == "0"){
+		return "<div class='label4'>미접수</div>"
+	}else{
+		return "<div class='label5'>접수</div>"
+	}
+}
+
+scwin.fn_displaySubj = function(){
+		return "<span>게시판 타이틀 입니다. 게시판 타이틀 입니다.</span> <img src='/cm/images/common/ico_file.svg'> <img src='/cm/images/common/ico_new.svg'>"
+}
+
+
+
+
+scwin.trigger2_onclick = function(e) {
+	var options = {
+			"id" : "Notice",
+			'popupName' : "공지사항등록",
+			'width' : 1000,	// 우측 팝업이라 width 값과 popupName 은 의미 없음
+		};
+	var popupUrl = "/ui/PUB/docPopup.xml";
+
+	com.win.openPopup(popupUrl, options);
+};
+]]></script>
+		<style type="text/css"><![CDATA[
+		
+		.right-type div{ background:#f2f2f2 !important; }
+		 ]]></style>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style="">
+			
+			<xf:group adaptiveThreshold="" class="gvwbox wq_flx" id="" style="">
+				<xf:group adaptiveThreshold="" class="form-box" id="" style="">
+					<xf:group class="box" id="">
+						<w2:textbox class="tit" id="" label="기간선택" style=""></w2:textbox>
+						<xf:group id="" class="date-box">
+							<w2:inputCalendar footerDiv="true" rightAlign="false" focusOnDateSelect="false" style="" id=""
+								renderType="component" renderDiv="true" class="" calendarValueType="yearMonthDate" useButton="false" setCurrentDate="true">
+							</w2:inputCalendar>
+							<w2:span style="width:23px;" id="" label="~" class=""></w2:span>
+							<w2:inputCalendar footerDiv="true" rightAlign="false" focusOnDateSelect="false" style="" id="" renderType=""
+								renderDiv="true" class="" calendarValueType="yearMonthDate" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group class="box" id="" style="">
+						<w2:textbox class="tit" id="" label="선택" style=""></w2:textbox>
+						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:140px"
+							submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[제목]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[내용]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[작성자]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+						<xf:input id="" style="width: 240px;"></xf:input>
+						<xf:trigger class="btn-search" disabled="" ev:onclick="scwin.btn_search_onclick" id="" style="width:90px;"
+							type="button">
+							<xf:label><![CDATA[검색]]></xf:label>
+						</xf:trigger>
+					</xf:group>
+
+				</xf:group><xf:group style="" id="" class="table-head">
+					<xf:group style="" id="" class="left">
+
+						<xf:group id="" class="total">
+							<w2:textbox tagname="span" style="" id="" label="총" class=""></w2:textbox>
+							<w2:textbox tagname="strong" style="" id="" label="12" class="total"></w2:textbox>
+							<w2:textbox tagname="span" style="" id="" label="개" class=""></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group class="right" id="" style="">
+						<xf:trigger class="btn_cm ico-refresh" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+							<xf:label><![CDATA[취소]]></xf:label>
+						</xf:trigger>
+						<xf:trigger class="btn_cm ico-excel" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+							<xf:label><![CDATA[엑셀 다운로드]]></xf:label>
+						</xf:trigger>
+						<xf:trigger class="btn_cm btn-blue" id="trigger2" style="width:80px;" type="button" ev:onclick="scwin.trigger2_onclick">
+							<xf:label><![CDATA[등록]]></xf:label>
+						</xf:trigger>
+					</xf:group>
+
+				</xf:group><xf:group class="type-medium" id="" style="margin-bottom:40px;">
+					<w2:gridView autoFit="allColumn" rowNumVisible="true" checkAllType="false" class="" dataList="data:dlt_dataList1" defaultCellHeight="46"
+						focusMode="none" hideHeader="true" id="gridView1" oddEvenColorDisplay="false" rowMouseOver="true" style="min-height:100px;"
+						visibleRowNum="all" rowNumRowMouseOverColor="false" rowMouseOverColor="#fef9f6" ev:oncellclick="scwin.gridView1_oncellclick" rowNumWidth="40" rowStatusWidth="40">
+						<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+						<w2:header id="header1" style="">
+							<w2:row id="row1" style="">
+								<w2:column width="90" inputType="text" minWidth="90" style="" id="column5" value="접수미접수" displayMode="label" fixColumnWidth="true"></w2:column>
+								<w2:column width="700" inputType="text" style="" id="column4" value="제목" displayMode="label"></w2:column>
+								<w2:column width="110" inputType="text" minWidth="50" style="" id="column1" value="대리점명" displayMode="label"	fixColumnWidth="true"></w2:column>
+								<w2:column width="130" inputType="text" style="" id="column9" value="날짜시간" displayMode="label" fixColumnWidth="true" minWidth="130"></w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody id="gBody1" style="">
+							<w2:row id="row2" style="">
+								<w2:column expression="scwin.fn_displayNotice(rowIndex())" width="90" inputType="expression" readOnly="true" style="" id="col1" value="" displayMode="label">
+								</w2:column>
+								<w2:column expression="scwin.fn_displaySubj()" textAlign="left" width="700" inputType="expression" readOnly="true" style="" id="col2" value="" displayMode="label">
+								</w2:column>
+								<w2:column expression="scwin.fn_displayTeam(rowIndex())" width="110" inputType="" readOnly="true" style="" id="col5" value="" displayMode="label" class="txt-gray" textAlign="right">								</w2:column>
+								<w2:column width="160" viewType="icon" inputType="textImage" readOnly="true" style=""
+									imageSrc="/cm/images/common/ico_time.svg" id="col6" viewTypeIconImage="true" value="" class="txt-gray date" displayMode="label">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+</xf:group>
+
+
+
+
+				<xf:group id="" class="paging">
+					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+						disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:90px;"
+						submenuSize="auto">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[10]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[20]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[30]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[40]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+					<w2:pageList ev:onchange="" ev:onclick="scwin.pgl_list_onclick" displayButtonType="display" displayFormat="#"
+						pageSize="10" pagingType="2" style="" id="pgl_exam1" renderType="" class="wq_pglist">
+					</w2:pageList>
+
+				</xf:group>
+
+
+
+				
+			</xf:group>
+
+		</xf:group></body>
+</html>

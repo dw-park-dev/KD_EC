@@ -1,0 +1,1256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.bidding.mapper.BidMapper">
+    <sql id="bidMstWhere">
+        <if test="bidMsgNo != null and bidMsgNo != ''">
+            AND BID_MSGNO LIKE '%' + #{bidMsgNo} + '%'
+        </if>
+        <if test="bidNo != null and bidNo != ''">
+            AND BID_NO LIKE '%' + #{bidNo} + '%'
+        </if>
+        <if test="bidSts != null and bidSts != ''">
+            AND BID_STS = #{bidSts}
+        </if>
+        <if test="bidWay != null and bidWay != ''">
+            AND BID_WAY = #{bidWay}
+        </if>
+        <if test="bidKind != null and bidKind != ''">
+            AND BID_KIND = #{bidKind}
+        </if>
+        <if test="dlvCon != null and dlvCon != ''">
+            AND DLV_CON = #{dlvCon}
+        </if>
+        <if test="bidCurntPerson != null and bidCurntPerson != ''">
+            AND BID_CURNT_PERSON LIKE '%' +  #{bidCurntPerson} + '%'
+        </if>
+        <if test="bidFromDay != null and bidFromDay != '' and bidToDay != null and bidToDay != ''">
+            AND (BID_FROM_DAY <![CDATA[ <= ]]> #{bidToDay} AND BID_TO_DAY <![CDATA[ >= ]]> #{bidFromDay})
+        </if>
+        <if test="empNo != null and empNo != ''">
+            AND (
+                BID_CURNT_PERSON = #{empNo}
+                OR dbo.ufn_getAuth('BB','AUTH','2', #{empNo}) = 'Y'
+                OR dbo.ufn_getBidRefEmp(BID_MSGNO, #{empNo}) = 'Y'
+            )
+        </if>
+    </sql>
+
+    <!-- 입찰등록관리: 삭제/취소 업데이트 -->
+    <update id="updateBidDeleteOrCancel" parameterType="BidMstDto">
+        UPDATE T_BID_MST
+        SET
+        <choose>
+            <when test="bidSts == 'A'.toString()">
+                DELETEYN = 'Y',
+                BID_STS = 'Z',
+            </when>
+            <when test="bidSts == 'B'.toString()">
+                BID_STS = 'A',
+            </when>
+            <otherwise>
+                BID_STS = BID_STS,
+            </otherwise>
+        </choose>
+                UPDATE_ID = #{empNo},
+                UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+
+    <select id="selectBidMst" resultType="BidMstDto">
+        SELECT
+            BID_MSGNO                            AS bidMsgNo,
+            BID_NO                               AS bidNo,
+            BID_STS                              AS bidSts,
+            BID_WAY                              AS bidWay,
+            BID_KIND                             AS bidKind,
+            BID_AUCT_INFO                        AS bidAuctInfo,
+            DLV_CON                              AS dlvCon,
+            DLV_TERMS                            AS dlvTerms,
+            BID_DOC                              AS bidDoc,
+            BID_SUBJECT                          AS bidSubject,
+            BID_ID                               AS bidId,
+            dbo.ufn_getCompanyNm(BID_ID)         AS bidIdNm,
+            BID_BIZNO                            AS bidBizNo,
+            BID_ADDRESS                          AS bidAddress,
+            BID_PERSON                           AS bidPerson,
+            dbo.ufn_getEmpNm(BID_PERSON)         AS bidPersonNm,
+            BID_CURNT_PERSON                     AS bidCurntPerson,
+            dbo.ufn_getEmpNm(BID_CURNT_PERSON)   AS bidCurntPersonNm,
+            BID_DEPT                             AS bidDept,
+            dbo.ufn_getDeptNm(BID_DEPT)          AS bidDeptNm,
+            BID_DEPT_TEL                         AS bidDeptTel,
+            BID_PERSON_HP                        AS bidPersonHp,
+            BID_DAY                              AS bidDay,
+            BID_OPEN_DAY                         AS bidOpenDay,
+            BID_FROM_DAY                         AS bidFromDay,
+            BID_TO_DAY                           AS bidToDay,
+            BID_TIME                             AS bidTime,
+            REMARK                               AS remark
+        FROM T_BID_MST
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </select>
+
+    <select id="selectSignKey" resultType="String">
+        SELECT
+            SIGNKEY_KD AS signkeyKd
+        FROM T_KD_SIGN
+        WHERE COMPANY_ID = #{bidId}
+            AND CREATE_ID = #{empNo}
+            AND USE_YN = 'Y'
+            AND DEL_YN != 'Y'
+    </select>
+
+    <update id="updateCertBidMst" parameterType="BidMstDto">
+        UPDATE T_BID_MST
+        SET
+            BID_STS = 'B',
+            SIGNKEY_KD = #{signkeyKd},
+            SIGN_KD_EMP = #{empNo},
+            SIGN_KD_DATE = GETDATE(),
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+
+    <!-- 입찰등록관리: 담당/마감 업데이트 -->
+    <update id="updateBidCurntPersonAndDates" parameterType="BidMstDto">
+        UPDATE T_BID_MST
+        SET
+            BID_DAY = #{bidDay},
+            BID_OPEN_DAY = #{bidOpenDay},
+            BID_FROM_DAY = #{bidFromDay},
+            BID_TO_DAY = #{bidToDay},
+            BID_TIME = #{bidTime},
+            BID_DEPT = #{bidDept},
+            BID_CURNT_PERSON = #{bidCurntPerson},
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+
+    <!-- 입찰등록관리: 재입찰 업데이트 -->
+    <update id="updateReBid" parameterType="BidMstDto">
+        UPDATE T_BID_MST
+        SET
+            BID_STS = 'E',
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+
+    <!-- 입찰등록관리: 입찰대상 거래처 조회 -->
+    <select id="selectBidRegPartnerList" resultType="BidDtlDto">
+        SELECT
+            A.BID_MSGNO AS bidMsgNo,
+            A.PARTNER_ID AS partnerId,
+            B.PARTNER_NM AS partnerNm
+        FROM T_BID_VEND A
+            JOIN T_COM_PARTNERINFO B
+                ON A.PARTNER_ID = B.PARTNER_ID
+                    AND A.PARTNER_CLASS = B.PARTNER_CLASS
+        WHERE 1=1
+            AND A.BID_MSGNO = #{bidMsgNo}
+            AND ISNULL(A.DEL_YN, 'N') != 'Y'
+        ORDER BY B.PARTNER_NM
+    </select>
+
+    <!-- 입찰등록관리: 입찰대상 거래처 추가 -->
+    <update id="updateBidPartnerList">
+        MERGE INTO T_BID_VEND AS A
+            USING (
+                SELECT
+                    #{bidMsgNo} AS BID_MSGNO,
+                    #{partnerId} AS PARTNER_ID
+            ) AS B
+            ON
+                A.BID_MSGNO = B.BID_MSGNO
+                AND A.PARTNER_ID = B.PARTNER_ID
+        WHEN MATCHED THEN
+            UPDATE SET
+                UPDATE_DATE = GETDATE(),
+                DEL_YN = 'N'
+        WHEN NOT MATCHED THEN
+            INSERT (BID_MSGNO, PARTNER_ID, PARTNER_CLASS, DEL_YN)
+            VALUES (B.BID_MSGNO, B.PARTNER_ID, 'MM', 'N')
+        ;
+    </update>
+
+    <!-- 입찰등록관리: 입찰대상 거래처 삭제  -->
+    <update id="deleteBidPartner">
+        UPDATE T_BID_VEND
+        SET
+            DEL_YN = 'Y',
+            UPDATE_DATE = GETDATE()
+        WHERE 1=1
+            AND BID_MSGNO = #{bidMsgNo}
+            AND PARTNER_ID = #{partnerId}
+            AND PARTNER_CLASS = 'MM'
+    </update>
+
+    <!-- 입찰등록관리: 참조사원 조회 -->
+    <select id="selectBidRefEmpList" resultType="EmployeeDto">
+        SELECT
+            A.ID AS id,
+            B.NAME AS name,
+            C.DEPTCD AS deptCd,
+            C.DEPTNM AS deptNm
+        FROM T_BID_REFEMP A
+            LEFT OUTER JOIN T_COM_EMP B
+                ON A.ID = B.ID
+            LEFT OUTER JOIN T_COM_DEPT C
+                ON B.DEPTCD = C.DEPTCD
+        WHERE 1=1
+            AND A.BID_MSGNO = #{bidMsgNo}
+            AND ISNULL(A.DEL_YN, 'N') != 'Y'
+    </select>
+
+    <!-- 입찰등록관리: 참조사원 추가 -->
+    <update id="updateBidRefEmpList">
+        MERGE INTO T_BID_REFEMP AS A
+            USING (
+                SELECT
+                    #{bidMsgNo} AS BID_MSGNO,
+                    #{id} AS ID
+            ) AS B
+            ON
+                A.BID_MSGNO = B.BID_MSGNO
+                AND A.ID = B.ID
+        WHEN MATCHED THEN
+            UPDATE SET
+                DEL_YN = 'N'
+        WHEN NOT MATCHED THEN
+			INSERT (BID_MSGNO, ID)
+			VALUES (B.BID_MSGNO, B.ID)
+        ;
+    </update>
+
+    <!-- 입찰등록관리: 참조사원 삭제 -->
+    <update id="deleteBidRefEmp">
+        UPDATE T_BID_REFEMP
+        SET
+            DEL_YN = 'Y'
+        WHERE 1=1
+            AND BID_MSGNO = #{bidMsgNo}
+            AND ID = #{id}
+    </update>
+
+    <!-- 입찰등록관리: 첨부파일 조회 -->
+    <select id="selectBidRegFileList" resultType="FileDto">
+        SELECT
+            CLSFCT1 AS clsfct1,
+            CLSFCT2 AS clsfct2,
+            CLSFCT3 AS clsfct3,
+            CLASS AS classType,
+            PSNR AS psnr,
+            FLOC AS floc,
+            FNAME AS fname,
+            DELETE_YN AS deleteYn,
+            CREATEDATE AS createDate
+        FROM T_BID_FILEUPLOAD
+        WHERE 1=1
+            AND CLSFCT1 = #{bidMsgNo}
+            AND CLSFCT2 = 'KD'
+            AND CLASS = 'BB'
+       	    AND DELETE_YN != 'Y'
+    </select>
+
+    <!-- 입찰등록관리: 저장(작성중) -->
+    <update id="updateBidReg" parameterType="BidMstDto">
+        UPDATE T_BID_MST
+        SET
+            BID_NO = #{bidNo},
+            BID_KIND = #{bidKind},
+            BID_WAY = #{bidWay},
+            BID_AUCT_INFO = #{bidAuctInfo},
+            DLV_CON = #{dlvCon},
+            DLV_TERMS = #{dlvTerms},
+            BID_DOC = #{bidDoc},
+            BID_SUBJECT = #{bidSubject},
+            BID_ID = #{bidId},
+            BID_BIZNO = #{bidBizNo},
+            BID_ADDRESS = #{bidAddress},
+            BID_PERSON = #{bidPerson},
+            BID_DEPT = #{bidDept},
+            BID_DEPT_TEL = #{bidDeptTel},
+            BID_PERSON_HP = #{bidPersonHp},
+            BID_CURNT_PERSON = #{bidCurntPerson},
+            BID_DAY = #{bidDay},
+            BID_OPEN_DAY = #{bidOpenDay},
+            BID_FROM_DAY = #{bidFromDay},
+            BID_TO_DAY = #{bidToDay},
+            BID_TIME = #{bidTime},
+            REMARK = #{remark},
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+
+    <!-- 입찰등록관리: 저장(재입찰) -->
+    <update id="updateBidRegForReBid" parameterType="BidMstDto">
+        UPDATE T_BID_MST
+        SET
+            BID_SUBJECT = #{bidSubject},
+            BID_DAY = #{bidDay},
+            BID_OPEN_DAY = #{bidOpenDay},
+            BID_FROM_DAY = #{bidFromDay},
+            BID_TO_DAY = #{bidToDay},
+            BID_TIME = #{bidTime},
+            REMARK = #{remark},
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+
+    <!-- 입찰등록관리: 저장(새문서)-->
+    <insert id="insertBidReg" parameterType="BidMstDto">
+        INSERT INTO T_BID_MST (
+            BID_MSGNO, BID_NO,
+            BID_STS, BID_KIND, BID_WAY, BID_AUCT_INFO,
+            DLV_CON, DLV_TERMS,
+            BID_DOC, BID_SUBJECT,
+            BID_ID, BID_BIZNO, BID_ADDRESS,
+            BID_PERSON, BID_DEPT, BID_DEPT_TEL, BID_PERSON_HP, BID_CURNT_PERSON,
+            BID_DAY, BID_OPEN_DAY, BID_FROM_DAY, BID_TO_DAY, BID_TIME,
+            REMARK,
+            CREATE_ID, CREATEDATE
+        ) VALUES (
+            #{bidMsgNo}, #{bidNo},
+            'A', #{bidKind}, #{bidWay}, #{bidAuctInfo},
+            #{dlvCon}, #{dlvTerms},
+            #{bidDoc}, #{bidSubject},
+            #{bidId}, #{bidBizNo}, #{bidAddress},
+            #{bidPerson}, #{bidDept}, #{bidDeptTel}, #{bidPersonHp}, #{bidCurntPerson},
+            #{bidDay}, #{bidOpenDay}, #{bidFromDay}, #{bidToDay}, #{bidTime},
+            #{remark},
+            #{empNo}, GETDATE()
+        )
+    </insert>
+
+    <select id="selectMaxPsnr" resultType="int">
+        SELECT
+            COALESCE(MAX(CONVERT(INT, PSNR)), 0)
+        FROM T_BID_DETAIL
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </select>
+
+    <!-- 입찰등록관리: 입찰대상 품목 저장 -->
+    <insert id="insertBidItem" parameterType="BidDtlDto">
+        INSERT INTO T_BID_DETAIL (
+            BID_MSGNO, PSNR,
+            BID_PART, BID_PART_SPEC,
+            UNIT, QTY, CURR, BASIC_PRICE,
+            RMK,
+            CREATE_ID, CREATEDATE, DEL_YN
+        ) VALUES (
+            #{bidMsgNo}, #{psnr},
+            #{bidPart}, #{bidPartSpec},
+            #{unit}, #{qty}, #{curr}, #{basicPrice},
+            #{rmk},
+            #{empNo}, GETDATE(), 'N'
+        )
+    </insert>
+
+    <!-- 입찰등록관리: 입찰대상 품목 수정 -->
+    <update id="updateBidItem" parameterType="BidDtlDto">
+        UPDATE T_BID_DETAIL
+        SET
+            BID_PART = #{bidPart},
+            BID_PART_SPEC = #{bidPartSpec},
+            UNIT = #{unit},
+            QTY = #{qty},
+            CURR = #{curr},
+            BASIC_PRICE = #{basicPrice},
+            RMK = #{rmk},
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE 1=1
+            AND BID_MSGNO = #{bidMsgNo}
+            AND PSNR = #{psnr}
+    </update>
+
+    <!-- 입찰등록관리: 입찰대상 품목 삭제 -->
+    <update id="deleteBidItem" parameterType="BidDtlDto">
+        UPDATE T_BID_DETAIL
+        SET
+            DEL_YN = 'Y',
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE 1=1
+            AND BID_MSGNO = #{bidMsgNo}
+            AND PSNR = #{psnr}
+    </update>
+
+    <select id="selectBidMstCount" resultType="int">
+        SELECT COUNT(*) AS totalCnt
+        FROM T_BID_MST
+        WHERE 1=1
+            <include refid="bidMstWhere"/>
+    </select>
+
+    <select id="selectBidMstList" resultType="BidMstDto">
+        SELECT
+            BID_MSGNO                                       AS bidMsgNo,
+            BID_NO                                          AS bidNo,
+            BID_STS                                         AS bidSts,
+            dbo.ufn_getUsgNm('BB', 'STSS', BID_STS)         AS bidStsNm,
+            BID_WAY                                         AS bidWay,
+            dbo.ufn_getUsgNm('BB', 'BWAY', BID_WAY)         AS bidWayNm,
+            BID_KIND                                        AS bidKind,
+            dbo.ufn_getUsgNm('BB', 'KIND', BID_KIND)        AS bidKindNm,
+            BID_AUCT_INFO                                   AS bidAuctInfo,
+            dbo.ufn_getUsgNm('BB','AUCT', BID_AUCT_INFO)    AS bidAuctInfoNm,
+            DLV_CON                                         AS dlvCon,
+            dbo.ufn_getUsgNm('BB','DLVC', DLV_CON)          AS dlvConNm,
+            DLV_TERMS                                       AS dlvTerms,
+            dbo.ufn_getUsgNm('BB','TERM', DLV_TERMS)        AS dlvTermsNm,
+            BID_DOC                                         AS bidDoc,
+            dbo.ufn_getUsgNm('BB','BDOC', BID_DOC)          AS bidDocNm,
+            BID_SUBJECT                                     AS bidSubject,
+            BID_ID                                          AS bidId,
+            dbo.ufn_getCompanyNm(BID_ID)                    AS bidIdNm,
+            BID_BIZNO                                       AS bidBizNo,
+            BID_ADDRESS                                     AS bidAddress,
+            BID_PERSON                                      AS bidPerson,
+            dbo.ufn_getEmpNm(BID_PERSON)                    AS bidPersonNm,
+            BID_CURNT_PERSON                                AS bidCurntPerson,
+            dbo.ufn_getEmpNm(BID_CURNT_PERSON)              AS bidCurntPersonNm,
+            BID_DEPT                                        AS bidDept,
+            dbo.ufn_getDeptNm(BID_DEPT)                     AS bidDeptNm,
+            BID_DEPT_TEL                                    AS bidDeptTel,
+            BID_DAY                                         AS bidDay,
+            BID_OPEN_DAY                                    AS bidOpenDay,
+            BID_FROM_DAY                                    AS bidFromDay,
+            BID_TO_DAY                                      AS bidToDay,
+            STUFF(STUFF(BID_TIME, 3, 0, ':'), 6, 0, ':')    AS bidTime,
+            SIGNKEY_KD                                      AS signkeyKd,
+            SIGN_KD_EMP                                     AS signKdEmp,
+            dbo.ufn_getEmpNm(SIGN_KD_EMP)                   AS signKdEmpNm,
+            REMARK                                          AS remark,
+            DELETEYN                                        AS deleteYn,
+            UPDATE_ID                                       AS updateId,
+            dbo.ufn_getEmpNm(UPDATE_ID)                     AS updateIdNm,
+            FORMAT(UPDATE_DATE, 'yyyy-MM-dd')               AS updateDate,
+            CREATE_ID                                       AS createId,
+            dbo.ufn_getEmpNm(CREATE_ID)                     AS createIdNm,
+            FORMAT(CREATEDATE, 'yyyy-MM-dd')                AS createDate
+        FROM T_BID_MST
+        WHERE 1=1
+            <include refid="bidMstWhere"/>
+        ORDER BY BID_MSGNO DESC
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <!-- 입찰등록관리 : 입찰대상품목 /  입찰현황(그래프), 입찰현황1, 옥션진행현황 : 입찰품목 -->
+    <select id="selectBidItemDtlList" resultType="BidDtlDto">
+        SELECT
+            BID_MSGNO AS bidMsgNo,
+            PSNR AS psnr,
+            BID_PART AS bidPart,
+            BID_PART_SPEC AS bidPartSpec,
+            UNIT AS unit,
+            QTY AS qty,
+            CURR AS curr,
+            BASIC_PRICE AS basicPrice,
+            RMK AS rmk
+        FROM T_BID_DETAIL
+        WHERE 1=1
+            AND BID_MSGNO = #{bidMsgNo}
+            AND ISNULL(DEL_YN, 'N') != 'Y'
+        ORDER BY PSNR
+    </select>
+
+    <select id="selectPartSpecForItemDesc" resultType="String">
+        SELECT
+            MAKTX AS partSpec
+        FROM MAKT
+        WHERE MANDT = '210'
+            AND MATNR = #{bidPart}
+            AND SPRAS = '3'
+    </select>
+
+    <select id="selectUnitForItemDesc" resultType="String">
+        SELECT
+            MEINS AS unit
+        FROM MARA
+        WHERE MANDT = '210'
+            AND MATNR = #{bidPart}
+    </select>
+
+    <sql id="itemDescPriceWhere">
+        WHERE MANDT = '210'
+        <if test="bidId != null and bidId != ''">
+            AND EKORG LIKE LEFT(#{bidId}, 2) + '%'
+        </if>
+            AND MATNR = #{bidPart}
+    </sql>
+
+    <select id="selectPriceForItemDesc" resultType="String">
+        WITH BASE AS (
+            SELECT DATUV, ALL_TOTAL FROM Z33MMT002_A_1011
+            <include refid="itemDescPriceWhere"/>
+            UNION ALL
+            SELECT DATUV, ALL_TOTAL FROM Z33MMT002_A_1016
+            <include refid="itemDescPriceWhere"/>
+            UNION ALL
+            SELECT DATUV, ALL_TOTAL FROM Z33MMT002_A_1020
+            <include refid="itemDescPriceWhere"/>
+            UNION ALL
+            SELECT DATUV, ALL_TOTAL FROM Z33MMT002_A_1045
+            <include refid="itemDescPriceWhere"/>
+        )
+        SELECT
+            TOP 1 ALL_TOTAL AS price
+        FROM BASE
+        ORDER BY DATUV DESC
+    </select>
+
+    <select id="selectDokarAndFileNmForItemDesc" resultType="BidDtlDto">
+        SELECT TOP 1
+            DOKAR AS dokar,
+            FILENM AS fileNm
+        FROM Z33PLMT065
+        WHERE MANDT = '210'
+            AND MATNR = #{bidPart}
+        ORDER BY DOKVR DESC
+    </select>
+
+    <!-- 입찰현황(그래프) ： 그래프 -->
+    <select id="selectBidChartList" resultType="BidDtlDto">
+        SELECT
+            B.PARTNER_NM AS partnerNm,
+            CASE
+                WHEN E.BID_STS IN ('C', 'E', 'F', 'G') THEN A.BID_PRICE
+                ELSE 0
+            END AS bidPrice
+        FROM T_BID_VEND_DETAIL A
+            JOIN T_COM_PARTNERINFO B
+                ON A.PARTNER_ID = B.PARTNER_ID
+                    AND A.PARTNER_CLASS = B.PARTNER_CLASS
+            JOIN T_BID_VEND C
+                ON A.PARTNER_ID = C.PARTNER_ID
+                    AND A.PARTNER_CLASS = C.PARTNER_CLASS
+                    AND A.BID_MSGNO = C.BID_MSGNO
+                    AND ISNULL(C.DEL_YN, 'N') != 'Y'
+            JOIN T_BID_DETAIL D
+                ON A.BID_MSGNO = D.BID_MSGNO
+                    AND A.PSNR = D.PSNR
+                    AND ISNULL(D.DEL_YN, 'N') != 'Y'
+            JOIN T_BID_MST E
+                ON A.BID_MSGNO = E.BID_MSGNO
+        WHERE A.BID_MSGNO = #{bidMsgNo}
+            AND A.PSNR = #{psnr}
+        ORDER BY B.PARTNER_NM
+    </select>
+
+    <!-- 입찰현황1: 입찰업체내역 -->
+    <select id="selectBidVendList" resultType="BidDtlDto">
+        WITH TMP AS (
+            SELECT
+                A.BID_MSGNO AS bidMsgNo,
+                A.PARTNER_ID AS partnerId,
+                A.PARTNER_CLASS AS partnerClass,
+                C.PARTNER_NM AS partnerNm,
+                A.BID_STS AS bidSts,
+                dbo.ufn_getUsgNm('BB', 'STSV', A.BID_STS) AS bidStsNm,
+                A.BID_AUCT_YN AS bidAuctYn,
+                B.RMK AS rmk,
+                CASE
+                    WHEN D.BID_STS IN ('C', 'E', 'F', 'G') THEN A.BID_PRICE
+                    ELSE 0
+                END AS bidPrice
+            FROM T_BID_VEND_DETAIL A
+                JOIN T_BID_VEND B
+                    ON A.PARTNER_ID = B.PARTNER_ID
+                    AND A.PARTNER_CLASS = B.PARTNER_CLASS
+                    AND A.BID_MSGNO = B.BID_MSGNO
+                    AND ISNULL(B.DEL_YN, 'N') != 'Y'
+                JOIN T_COM_PARTNERINFO C
+                    ON A.PARTNER_ID = C.PARTNER_ID
+                    AND A.PARTNER_CLASS = C.PARTNER_CLASS
+                JOIN T_BID_MST D
+                    ON A.BID_MSGNO = D.BID_MSGNO
+            WHERE A.BID_MSGNO = #{bidMsgNo}
+                    AND A.PSNR = #{psnr}
+        )
+        SELECT * FROM TMP
+        ORDER BY bidPrice ASC;
+    </select>
+
+    <select id="selectBidPartnerNmListOrderByAmt" resultType="BidDtlDto">
+	    WITH T_CONT AS (
+			SELECT 
+				A.BID_MSGNO,
+				B.BID_PART, 
+				B.BID_PART_SPEC,
+				B.PSNR,
+				A.PARTNER_ID,
+				C.PARTNER_NM,    
+				B.QTY,  
+				B.UNIT,  
+				ISNULL(DBO.UFN_GETBIDPRICE(A.BID_MSGNO,A.PARTNER_ID, A.PARTNER_CLASS , B.PSNR ),0) AS BID_PRICE,  
+				ISNULL(DBO.UFN_GETBIDPRICE(A.BID_MSGNO,A.PARTNER_ID, A.PARTNER_CLASS , B.PSNR ),0) * B.QTY AS BID_AMT  
+			FROM T_BID_VEND A
+				JOIN T_BID_DETAIL B  
+					ON A.BID_MSGNO = B.BID_MSGNO  
+				JOIN T_COM_PARTNERINFO AS C  
+					ON C.PARTNER_ID = A.PARTNER_ID  
+					AND C.PARTNER_CLASS = A.PARTNER_CLASS  
+			WHERE A.BID_MSGNO = #{bidMsgNo}
+                AND ISNULL(A.DEL_YN, 'N') != 'Y'
+		)
+		SELECT 
+			AA.PARTNER_NM AS partnerNm,
+			AA.BID_AMT AS bidAmt
+		FROM ( 
+			SELECT 
+				PARTNER_NM,  
+				SUM(BID_AMT) AS BID_AMT  
+			FROM T_CONT    
+		    GROUP BY PARTNER_NM 
+		) AS AA   
+		ORDER BY AA.BID_AMT DESC   
+    </select>
+    
+    <select id="selectBidVendListOrderByAmt" resultType="BidDtlDto">
+        WITH T_CONT_TMP AS (
+        	SELECT
+        		A.BID_MSGNO,
+        		B.BID_PART,
+        		B.BID_PART_SPEC,
+        		B.PSNR,
+        		0 AS ORD,
+        		A.PARTNER_ID,
+        		C.PARTNER_NM,
+        		B.QTY,
+        		B.UNIT,
+        		ISNULL(DBO.UFN_GETBIDPRICE(A.BID_MSGNO,A.PARTNER_ID, A.PARTNER_CLASS , B.PSNR ),0) AS BID_PRICE,
+        		ISNULL(DBO.UFN_GETBIDPRICE(A.BID_MSGNO,A.PARTNER_ID, A.PARTNER_CLASS , B.PSNR ),0) * B.QTY AS BID_AMT
+        	FROM T_BID_VEND A
+        		JOIN T_BID_DETAIL B
+        			ON A.BID_MSGNO = B.BID_MSGNO
+        		JOIN T_COM_PARTNERINFO C
+        			ON C.PARTNER_ID  = A.PARTNER_ID
+        			AND C.PARTNER_CLASS = A.PARTNER_CLASS
+        	WHERE A.BID_MSGNO = #{bidMsgNo}
+                AND ISNULL(A.DEL_YN, 'N') != 'Y'
+        ),
+        T_ORD AS (
+        	SELECT
+				<choose>
+				  <when test="bidWay == 'A'.toString()">
+				    ROW_NUMBER() OVER ( ORDER BY AA.BID_AMT ASC ) AS ORD,
+				  </when>
+				  <otherwise>
+				    ROW_NUMBER() OVER ( ORDER BY AA.BID_AMT DESC ) AS ORD,
+				  </otherwise>
+				</choose>
+        		AA.PARTNER_NM AS PARTNER_NM,
+        		AA.PARTNER_ID
+        	FROM (
+        		SELECT
+        			PARTNER_NM,
+                    PARTNER_ID,
+                    SUM(BID_AMT) AS BID_AMT
+                FROM T_CONT_TMP
+                GROUP BY PARTNER_ID, PARTNER_NM
+            ) AA
+        ),
+        T_CONT AS (
+        	SELECT
+        		A.BID_MSGNO,
+        		A.BID_PART,
+        		A.BID_PART_SPEC,
+        		A.PSNR,
+        		A.PARTNER_ID,
+        		A.PARTNER_NM,
+        		A.QTY,
+        		A.UNIT,
+        		A.BID_PRICE,
+        		A.BID_AMT,
+        		B.ORD
+        	FROM T_CONT_TMP A
+        		JOIN T_ORD B
+        		ON A.PARTNER_ID = B.PARTNER_ID
+        ),
+        T_BASE AS (
+            SELECT DISTINCT
+                A.BID_MSGNO,
+                B.BID_PART,
+                B.BID_PART_SPEC,
+                B.PSNR,
+                B.QTY,
+                B.UNIT
+            FROM T_BID_VEND A
+                JOIN T_BID_DETAIL B
+                    ON A.BID_MSGNO = B.BID_MSGNO
+                JOIN T_COM_PARTNERINFO C
+                    ON C.PARTNER_ID = A.PARTNER_ID
+                    AND C.PARTNER_CLASS = A.PARTNER_CLASS
+            WHERE A.BID_MSGNO = #{bidMsgNo}
+                AND ISNULL(A.DEL_YN, 'N') != 'Y'
+        )
+		SELECT    
+			AA.BID_MSGNO AS bidMsgNo,
+			AA.BID_PART AS bidPart,
+			AA.BID_PART_SPEC AS bidPartSpec,
+			AA.PSNR AS psnr,
+			AA.QTY AS qty,
+			AA.UNIT AS unit,
+			SUM(AA.PRICE_1) AS PRICE_1,    
+			SUM(AA.AMT_1) AS AMT_1,  
+			SUM(AA.PRICE_2) AS PRICE_2,    
+			SUM(AA.AMT_2) AS AMT_2,  
+			SUM(AA.PRICE_3) AS PRICE_3,    
+			SUM(AA.AMT_3) AS AMT_3,  
+			SUM(AA.PRICE_4) AS PRICE_4,    
+			SUM(AA.AMT_4) AS AMT_4,  
+			SUM(AA.PRICE_5) AS PRICE_5,    
+			SUM(AA.AMT_5) AS AMT_5   
+		FROM (
+			SELECT 
+				A.BID_MSGNO,
+				A.BID_PART,
+				A.BID_PART_SPEC,
+				A.PSNR,
+				A.QTY,
+				A.UNIT,
+				CASE WHEN B.ORD = 1 THEN B.BID_PRICE ELSE 0 END AS PRICE_1,
+				CASE WHEN B.ORD = 1 THEN B.BID_AMT ELSE 0 END AS AMT_1,
+				CASE WHEN B.ORD = 2 THEN B.BID_PRICE ELSE 0 END AS PRICE_2,
+				CASE WHEN B.ORD = 2 THEN B.BID_AMT ELSE 0 END AS AMT_2,
+				CASE WHEN B.ORD = 3 THEN B.BID_PRICE ELSE 0 END AS PRICE_3,
+				CASE WHEN B.ORD = 3 THEN B.BID_AMT ELSE 0 END AS AMT_3,
+				CASE WHEN B.ORD = 4 THEN B.BID_PRICE ELSE 0 END AS PRICE_4,
+				CASE WHEN B.ORD = 4 THEN B.BID_AMT ELSE 0 END AS AMT_4,
+				CASE WHEN B.ORD = 5 THEN B.BID_PRICE ELSE 0 END AS PRICE_5,
+				CASE WHEN B.ORD = 5 THEN B.BID_AMT ELSE 0 END AS AMT_5
+			FROM T_BASE AS A
+			JOIN T_CONT AS B
+				ON B.BID_MSGNO = A.BID_MSGNO
+				AND B.PSNR = A.PSNR 
+		) AS AA    
+		GROUP BY AA.PSNR, AA.BID_MSGNO, AA.BID_PART, AA.BID_PART_SPEC, AA.QTY, AA.UNIT    
+    </select>
+
+    <!-- 옥션진행현황: 그래프 -->
+    <select id="selectAuctionChartList" resultType="BidDtlDto">
+        SELECT
+            B.PARTNER_NM,
+            A.BID_PRICE
+        FROM T_BID_VEND_DETAIL A
+            JOIN T_COM_PARTNERINFO B
+                ON A.PARTNER_ID = B.PARTNER_ID
+                    AND A.PARTNER_CLASS = B.PARTNER_CLASS
+            JOIN T_BID_VEND C
+                ON A.PARTNER_ID = C.PARTNER_ID
+                    AND A.PARTNER_CLASS = C.PARTNER_CLASS
+                    AND A.BID_MSGNO = C.BID_MSGNO
+                    AND ISNULL(C.DEL_YN, 'N') != 'Y'
+        WHERE A.BID_MSGNO = #{bidMsgNo}
+            AND A.PSNR = #{psnr}
+        ORDER BY B.PARTNER_NM
+    </select>
+
+    <!-- 낙찰현황: 입찰내역 -->
+    <select id="selectBidDtlList" resultType="BidDtlDto">
+        SELECT
+            B.BID_PART AS bidPart,
+            B.BID_PART_SPEC AS bidPartSpec,
+            A.PARTNER_ID AS partnerId,
+            C.PARTNER_NM AS partnerNm,
+            CASE
+                WHEN D.BID_STS IN ('C', 'E', 'F', 'G') THEN A.BID_PRICE
+                ELSE 0
+            END AS bidPrice,
+            A.BID_STS AS bidSts
+            FROM T_BID_VEND_DETAIL A
+                JOIN T_BID_DETAIL B
+                    ON A.BID_MSGNO = B.BID_MSGNO
+                        AND A.PSNR = B.PSNR
+                        AND ISNULL(B.DEL_YN, 'N') != 'Y'
+                JOIN T_COM_PARTNERINFO C
+                    ON A.PARTNER_ID = C.PARTNER_ID
+                    AND A.PARTNER_CLASS = C.PARTNER_CLASS
+                JOIN T_BID_MST D
+                    ON A.BID_MSGNO = D.BID_MSGNO
+            WHERE A.BID_MSGNO = #{bidMsgNo}
+            ORDER BY B.BID_PART, B.BID_PART_SPEC
+    </select>
+
+    <!-- 낙찰등록: 입찰업체 -->
+    <select id="selectBidVendDtlList" resultType="BidDtlDto">
+        SELECT
+            A.BID_MSGNO AS bidMsgNo,
+            B.PSNR AS psnr,
+            B.BID_PART AS bidPart,
+            B.BID_PART_SPEC AS bidPartSpec,
+            B.BASIC_PRICE AS basicPrice,
+            A.PARTNER_ID AS partnerId,
+            A.PARTNER_CLASS AS partnerClass,
+            D.PARTNER_NM AS partnerNm,
+            dbo.ufn_getUsgNm('BB', 'STSV', A.BID_STS) AS bidStsNm,
+            A.BID_PRICE AS bidPrice,
+            C.SIGN_PARTNER_NM AS signPartnerNm,
+            C.RMK AS rmk
+        FROM T_BID_VEND_DETAIL A
+            JOIN T_BID_DETAIL B
+                ON A.BID_MSGNO = B.BID_MSGNO
+                    AND A.PSNR = B.PSNR
+                    AND ISNULL(B.DEL_YN, 'N') != 'Y'
+            JOIN T_BID_VEND C
+                ON A.PARTNER_ID = C.PARTNER_ID
+                    AND A.PARTNER_CLASS = C.PARTNER_CLASS
+                    AND A.BID_MSGNO = C.BID_MSGNO
+                    AND ISNULL(C.DEL_YN, 'N') != 'Y'
+            JOIN T_COM_PARTNERINFO D
+                ON C.PARTNER_ID = D.PARTNER_ID
+                    AND C.PARTNER_CLASS = D.PARTNER_CLASS
+        WHERE 1=1
+            AND A.BID_MSGNO = #{bidMsgNo}
+        ORDER BY B.PSNR, A.BID_PRICE ASC
+    </select>
+
+    <!-- 낙찰등록, 입찰현황1 : 협력사 파일 -->
+    <select id="selectBidFileList" resultType="FileDto">
+        SELECT
+            A.CLSFCT1 AS clsFct1,
+            A.CLSFCT2 AS clsFct2,
+            A.CLSFCT3 AS clsFct3,
+            A.CLASS AS cls,
+            A.FNAME AS fName,
+            A.CREATEDATE AS createDate,
+            A.PSNR AS psnr,
+            A.FLOC AS fLoc,
+            B.PARTNER_NM AS partnerNm
+        FROM T_BID_FILEUPLOAD A
+            JOIN T_COM_PARTNERINFO B
+                ON A.CLSFCT3 = B.PARTNER_ID
+                AND B.PARTNER_CLASS = #{partnerClass}
+        WHERE 1=1
+            AND A.CLSFCT1 = #{bidMsgNo}
+            AND A.CLSFCT2 = 'VD'
+            AND A.CLSFCT3 = #{partnerId}
+            AND A.CLASS = 'BB'
+            AND A.DELETE_YN != 'Y'
+    </select>
+
+    <!-- 낙찰등록: 유찰 MST 상태 업데이트 -->
+    <update id="updateBidMstForFailBid" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            UPDATE T_BID_MST
+                SET BID_STS = 'G',
+                UPDATE_ID = #{item.empNo},
+                UPDATE_DATE = GETDATE()
+            WHERE BID_MSGNO = #{item.bidMsgNo}
+        </foreach>
+    </update>
+
+    <!-- 낙찰등록: 낙찰 MST 상태 업데이트 -->
+    <update id="updateBidMstForWinBid" parameterType="java.util.List">
+        UPDATE T_BID_MST
+            SET BID_STS = 'F',
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+    </update>
+
+    <!-- 낙찰등록: 낙찰 VEND DETAIL 업데이트 -->
+    <update id="updateVendDetailForWinBid" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            UPDATE T_BID_VEND_DETAIL
+            SET
+                BID_AUCT_YN = CASE
+                                WHEN #{item.chk} = '1' THEN 'Y'
+                                ELSE BID_AUCT_YN
+                              END,
+                BID_STS = CASE
+                            WHEN #{item.chk} = '1' THEN 'VB'
+                            WHEN BID_STS = 'VA' THEN 'VZ'
+                            ELSE BID_STS
+                          END,
+                UPDATE_ID = #{item.empNo},
+                UPDATE_DATE = GETDATE()
+            WHERE 1=1
+                AND BID_MSGNO = #{item.bidMsgNo}
+                AND PARTNER_ID = #{item.partnerId}
+                AND PARTNER_CLASS = #{item.partnerClass}
+                AND PSNR = #{item.psnr}
+        </foreach>
+    </update>
+
+    <sql id="ptnrBidMstWhere">
+        AND B.PARTNER_ID = #{partnerId}
+        AND B.PARTNER_CLASS = #{partnerClass}
+        <if test="bidMsgNo != null and bidMsgNo != ''">
+            AND A.BID_MSGNO LIKE '%'  + #{bidMsgNo} + '%'
+        </if>
+        <if test="bidKind != null and bidKind != ''">
+            AND A.BID_KIND = #{bidKind}
+        </if>
+            AND A.BID_STS NOT IN ('A', 'D', 'Z')
+        <if test="bidSts != null and bidSts != ''">
+            AND A.BID_STS = #{bidSts}
+        </if>
+        <if test="bidFromDay != null and bidFromDay != '' and bidToDay != null and bidToDay != ''">
+            AND (BID_FROM_DAY <![CDATA[ <= ]]> #{bidToDay} AND BID_TO_DAY <![CDATA[ >= ]]> #{bidFromDay})
+        </if>
+    </sql>
+
+    <select id="selectPtnrBidMst" resultType="BidMstDto">
+        SELECT
+            A.BID_MSGNO AS bidMsgNo,
+            A.BID_NO AS bidNo,
+            A.BID_STS AS bidSts,
+            dbo.ufn_getUsgNm('BB', 'STSS', A.BID_STS) AS bidStsNm,
+            A.BID_WAY AS bidWay,
+            dbo.ufn_getUsgNm('BB', 'BWAY', A.BID_WAY) AS bidWayNm,
+            A.BID_KIND AS bidKind,
+            dbo.ufn_getUsgNm('BB', 'KIND', A.BID_KIND) AS bidKindNm,
+            A.BID_AUCT_INFO AS bidAuctInfo,
+            dbo.ufn_getUsgNm('BB','AUCT', A.BID_AUCT_INFO) AS bidAuctInfoNm,
+            A.DLV_CON AS dlvCon,
+            dbo.ufn_getUsgNm('BB','DLVC', A.DLV_CON) AS dlvConNm,
+            A.DLV_TERMS AS dlvTerms,
+            dbo.ufn_getUsgNm('BB','TERM', A.DLV_TERMS) AS dlvTermsNm,
+            A.BID_DOC AS bidDoc,
+            dbo.ufn_getUsgNm('BB','BDOC', A.BID_DOC) AS bidDocNm,
+            A.BID_SUBJECT AS bidSubject,
+            A.BID_ID AS bidId,
+            dbo.ufn_getCompanyNm(A.BID_ID) AS bidIdNm,
+            A.BID_BIZNO AS bidBizNo,
+            A.BID_ADDRESS AS bidAddress,
+            A.BID_PERSON AS bidPerson,
+            dbo.ufn_getEmpNm(A.BID_PERSON) AS bidPersonNm,
+            A.BID_DEPT AS bidDept,
+            dbo.ufn_getDeptNm(A.BID_DEPT) AS bidDeptNm,
+            A.BID_CURNT_PERSON AS bidCurntPerson,
+            dbo.ufn_getEmpNm(A.BID_CURNT_PERSON) AS bidCurntPersonNm,
+            A.BID_DEPT_TEL AS bidDeptTel,
+            A.BID_PERSON_HP AS bidPersonHp,
+            A.BID_DAY AS bidDay,
+            A.BID_OPEN_DAY AS bidOpenDay,
+            A.BID_FROM_DAY AS bidFromDay,
+            A.BID_TO_DAY AS bidToDay,
+            STUFF(STUFF(A.BID_TIME, 3, 0, ':'), 6, 0, ':') AS bidTime,
+            A.SIGNKEY_KD AS signKeyKd,
+            dbo.ufn_getEmpNm(A.SIGN_KD_EMP) AS signKdEmpNm,
+            A.REMARK AS remark,
+            A.DELETEYN AS deleteYn,
+            A.UPDATE_ID AS updateId,
+            A.UPDATE_DATE AS updateDate,
+            A.CREATE_ID AS createId,
+            A.CREATEDATE AS createDate,
+            B.PARTNER_ID AS partnerId,
+            B.PARTNER_CLASS AS partnerClass,
+            B.SIGNKEY_PARTNER AS signKeyPartner,
+            B.SIGN_PARTNER_NM AS signPartnerNm
+        FROM T_BID_MST A
+            JOIN T_BID_VEND B
+                ON A.BID_MSGNO = B.BID_MSGNO
+        WHERE A.BID_MSGNO = #{bidMsgNo}
+            AND B.PARTNER_ID = #{partnerId}
+            AND B.PARTNER_CLASS = #{partnerClass}
+    </select>
+
+    <select id="selectPtnrBizNo" resultType="ContPartnerDto">
+        SELECT
+            PARTNER_BIZNO AS partnerBizNo
+        FROM T_COM_PARTNERINFO
+        WHERE PARTNER_ID = #{partnerId}
+            AND PARTNER_CLASS = #{partnerClass}
+    </select>
+
+    <select id="selectPartnerSignKey" resultType="String">
+        SELECT
+            SIGNKEY_KD AS signkeyKd
+        FROM T_PARTNER_SIGN
+        WHERE CONT_PARTNER_ID = #{partnerId}
+            AND CONT_BIZ = #{partnerClass}
+            AND USE_YN = 'Y'
+            AND DEL_YN != 'Y'
+    </select>
+
+    <update id="updateBidVendForCert">
+        UPDATE T_BID_VEND
+        SET
+            RMK = '',
+            SIGNKEY_PARTNER = #{signKeyPartner},
+            SIGN_PARTNER_DATE = GETDATE(),
+            SIGN_PARTNER_NM = #{signPartnerNm},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+            AND PARTNER_ID = #{partnerId}
+            AND PARTNER_CLASS = #{partnerClass}
+    </update>
+
+    <update id="updateBidVendDtl">
+        MERGE INTO T_BID_VEND_DETAIL AS A
+            USING (
+                SELECT
+                    #{bidMsgNo} AS BID_MSGNO,
+                    #{partnerId} AS PARTNER_ID,
+                    #{partnerClass} AS PARTNER_CLASS,
+                    #{psnr} AS PSNR,
+                    #{bidPrice} AS BID_PRICE
+            ) AS B
+            ON
+                A.BID_MSGNO = B.BID_MSGNO
+                AND A.PARTNER_ID = B.PARTNER_ID
+                AND A.PARTNER_CLASS = B.PARTNER_CLASS
+                AND A.PSNR = B.PSNR
+        WHEN MATCHED THEN
+            UPDATE SET
+                BID_STS = 'VA',
+                BID_PRICE = #{bidPrice},
+                UPDATE_ID = #{partnerId},
+                UPDATE_DATE = GETDATE()
+        WHEN NOT MATCHED THEN
+            INSERT (BID_MSGNO, PARTNER_ID, PARTNER_CLASS, PSNR, BID_STS, BID_PRICE, CREATE_ID, CREATEDATE)
+            VALUES (B.BID_MSGNO, B.PARTNER_ID, B.PARTNER_CLASS, B.PSNR, 'VA', B.BID_PRICE, GETDATE(), GETDATE())
+        ;
+    </update>
+
+    <update id="updateBidVendForDecline">
+        UPDATE T_BID_VEND
+        SET
+            RMK = #{rmk},
+            SIGN_PARTNER_NM = #{signPartnerNm},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+            AND PARTNER_ID = #{partnerId}
+            AND PARTNER_CLASS = #{partnerClass}
+    </update>
+
+    <update id="updateBidVendDtlForDecline">
+        UPDATE T_BID_VEND_DETAIL
+        SET
+            BID_STS = 'VX',
+            UPDATE_ID = #{partnerId},
+            UPDATE_DATE = GETDATE()
+        WHERE BID_MSGNO = #{bidMsgNo}
+            AND PARTNER_ID = #{partnerId}
+            AND PARTNER_CLASS = #{partnerClass}
+    </update>
+
+
+    <select id="selectPtnrBidMstCount" resultType="int">
+        SELECT COUNT(*) AS totalCnt
+        FROM T_BID_MST A
+            INNER JOIN T_BID_VEND B
+                ON A.BID_MSGNO = B.BID_MSGNO
+        WHERE 1=1
+            <include refid="ptnrBidMstWhere"/>
+    </select>
+
+    <select id="selectPtnrBidMstList" resultType="BidMstDto">
+        SELECT
+            A.BID_MSGNO                                    AS bidMsgNo,
+            A.BID_STS                                      AS bidSts,
+            dbo.ufn_getUsgNm('BB' ,'STSS',A.BID_STS)       AS bidStsNm,
+            A.BID_WAY                                      AS bidWay,
+            dbo.ufn_getUsgNm('BB' ,'BWAY',A.BID_WAY)       AS bidWayNm,
+            A.BID_KIND                                     AS bidKind,
+            dbo.ufn_getUsgNm('BB' ,'KIND',A.BID_KIND)      AS bidKindNm,
+            A.BID_AUCT_INFO                                AS bidAuctInfo,
+            dbo.ufn_getUsgNm('BB' ,'AUCT',A.BID_AUCT_INFO) AS bidAuctInfoNm,
+            A.DLV_CON                                      AS dlvCon,
+            dbo.ufn_getUsgNm('BB' ,'DLVC',A.DLV_CON)       AS dlvConNm,
+            A.DLV_TERMS                                    AS dlvTerms,
+            dbo.ufn_getUsgNm('BB' ,'TERM',A.DLV_TERMS)     AS dlvTermsNm,
+            A.BID_DOC                                      AS bidDoc,
+            dbo.ufn_getUsgNm('BB' ,'BDOC',A.BID_DOC)       AS bidDocNm,
+            A.BID_SUBJECT                                  AS bidSubject,
+            A.BID_ID                                       AS bidId,
+            dbo.ufn_getCompanyNm(A.BID_ID)                 AS bidIdNm,
+            A.BID_BIZNO                                    AS bidBizNo,
+            A.BID_ADDRESS                                  AS bidAddress,
+            A.BID_PERSON                                   AS bidPerson,
+            dbo.ufn_getEmpNm(A.BID_PERSON)                 AS bidPersonNm,
+            A.BID_CURNT_PERSON                             AS bidCurntPerson,
+            dbo.ufn_getEmpNm(A.BID_CURNT_PERSON)           AS bidCurntPersonNm,
+            A.BID_DEPT_TEL                                 AS bidDeptTel,
+            A.BID_DAY                                      AS bidDay,
+            A.BID_OPEN_DAY                                 AS bidOpenDay,
+            A.BID_FROM_DAY                                 AS bidFromDay,
+            A.BID_TO_DAY                                   AS bidToDay,
+            STUFF(STUFF(A.BID_TIME, 3, 0, ':'), 6, 0, ':') AS bidTime,
+            A.REMARK                                       AS remark,
+            B.PARTNER_ID                                   AS partnerId,
+            B.PARTNER_CLASS                                AS partnerClass,
+            B.RMK                                          AS rmk
+        FROM T_BID_MST A
+            INNER JOIN T_BID_VEND B
+                ON A.BID_MSGNO = B.BID_MSGNO
+        WHERE 1=1
+            <include refid="ptnrBidMstWhere"/>
+        ORDER BY A.BID_MSGNO DESC
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+    
+    <select id="selectPtnrBidDtlList" resultType="BidDtlDto">
+        SELECT
+            dbo.ufn_getUsgNm('BB' ,'STSV',B.BID_STS) AS bidStsNm,
+            A.BID_PART AS bidPart,
+            A.BID_PART_SPEC AS bidPartSpec,
+            A.CURR AS curr,
+            B.BID_PRICE AS bidPrice,
+            A.UNIT AS unit,
+            A.QTY AS qty,
+            A.BID_MSGNO AS bidMsgNo,
+            A.PSNR AS psnr,
+            A.RMK AS rmk
+        FROM T_BID_DETAIL A
+            LEFT OUTER JOIN T_BID_VEND_DETAIL B
+                ON A.BID_MSGNO = B.BID_MSGNO
+                    AND A.PSNR = B.PSNR
+                    AND B.PARTNER_ID = #{partnerId}
+                    AND B.PARTNER_CLASS = #{partnerClass}
+        WHERE A.BID_MSGNO = #{bidMsgNo}
+            AND A.DEL_YN != 'Y'
+        ORDER BY A.PSNR
+    </select>
+
+    <select id="selectPtnrAuctionChartList" resultType="BidDtlDto">
+        SELECT
+            AA.partnerNm,
+            AA.bidPrice
+        FROM (
+            SELECT
+                CASE
+                    WHEN B.PARTNER_ID = #{partnerId} THEN B.PARTNER_NM
+                    ELSE dbo.ufn_getUsgNm('BB', 'RAND', ROW_NUMBER() OVER(order by  B.PARTNER_ID, B.PARTNER_ID))
+                END AS partnerNm,
+                ISNULL(C.BID_PRICE, 0) AS bidPrice
+            FROM T_BID_VEND A
+                JOIN T_COM_PARTNERINFO B
+                    ON A.PARTNER_ID = B.PARTNER_ID
+                        AND A.PARTNER_CLASS = B.PARTNER_CLASS
+                LEFT OUTER JOIN T_BID_VEND_DETAIL C
+                    ON A.BID_MSGNO = C.BID_MSGNO
+                        AND A.PARTNER_ID = C.PARTNER_ID
+                        AND A.PARTNER_CLASS = C.PARTNER_CLASS
+            WHERE 1=1
+                AND A.BID_MSGNO = #{bidMsgNo}
+                AND ISNULL(A.DEL_YN, 'N') != 'Y'
+        ) AA
+        ORDER BY AA.partnerNm
+    </select>
+
+    <select id="selectBidPartnerList" resultType="ContPartnerDto">
+        SELECT
+            PARTNER_ID AS partnerId,
+            PARTNER_NM AS partnerNm,
+            PARTNER_NM2 AS partnerNm2,
+            PARTNER_ADDR AS partnerAddr
+        FROM T_COM_PARTNERINFO
+        WHERE 1=1
+            AND PARTNER_CLASS = 'MM'
+        <if test="partnerId != null and partnerId != ''">
+            AND PARTNER_ID LIKE '%' + #{partnerId} + '%'
+        </if>
+        <if test="partnerNm != null and partnerNm != ''">
+            AND (PARTNER_NM LIKE '%' + #{partnerNm} + '%'
+            OR PARTNER_NM2 LIKE '%' + #{partnerNm} + '%')
+        </if>
+        ORDER BY PARTNER_NM
+    </select>
+
+    <select id="selectBidMstListForExcel" resultType="BidMstDto">
+        SELECT
+            BID_MSGNO                                       AS bidMsgNo,
+            BID_NO                                          AS bidNo,
+            BID_STS                                         AS bidSts,
+            dbo.ufn_getUsgNm('BB', 'STSS', BID_STS)         AS bidStsNm,
+            BID_WAY                                         AS bidWay,
+            dbo.ufn_getUsgNm('BB', 'BWAY', BID_WAY)         AS bidWayNm,
+            BID_KIND                                        AS bidKind,
+            dbo.ufn_getUsgNm('BB', 'KIND', BID_KIND)        AS bidKindNm,
+            BID_AUCT_INFO                                   AS bidAuctInfo,
+            dbo.ufn_getUsgNm('BB','AUCT', BID_AUCT_INFO)    AS bidAuctInfoNm,
+            DLV_CON                                         AS dlvCon,
+            dbo.ufn_getUsgNm('BB','DLVC', DLV_CON)          AS dlvConNm,
+            DLV_TERMS                                       AS dlvTerms,
+            dbo.ufn_getUsgNm('BB','TERM', DLV_TERMS)        AS dlvTermsNm,
+            BID_DOC                                         AS bidDoc,
+            dbo.ufn_getUsgNm('BB','BDOC', BID_DOC)          AS bidDocNm,
+            BID_SUBJECT                                     AS bidSubject,
+            BID_ID                                          AS bidId,
+            dbo.ufn_getCompanyNm(BID_ID)                    AS bidIdNm,
+            BID_BIZNO                                       AS bidBizNo,
+            BID_ADDRESS                                     AS bidAddress,
+            BID_PERSON                                      AS bidPerson,
+            dbo.ufn_getEmpNm(BID_PERSON)                    AS bidPersonNm,
+            BID_CURNT_PERSON                                AS bidCurntPerson,
+            dbo.ufn_getEmpNm(BID_CURNT_PERSON)              AS bidCurntPersonNm,
+            BID_DEPT                                        AS bidDept,
+            dbo.ufn_getDeptNm(BID_DEPT)                     AS bidDeptNm,
+            BID_DEPT_TEL                                    AS bidDeptTel,
+            BID_DAY                                         AS bidDay,
+            BID_OPEN_DAY                                    AS bidOpenDay,
+            BID_FROM_DAY                                    AS bidFromDay,
+            BID_TO_DAY                                      AS bidToDay,
+            STUFF(STUFF(BID_TIME, 3, 0, ':'), 6, 0, ':')    AS bidTime,
+            SIGNKEY_KD                                      AS signkeyKd,
+            SIGN_KD_EMP                                     AS signKdEmp,
+            dbo.ufn_getEmpNm(SIGN_KD_EMP)                   AS signKdEmpNm,
+            REMARK                                          AS remark,
+            DELETEYN                                        AS deleteYn,
+            UPDATE_ID                                       AS updateId,
+            dbo.ufn_getEmpNm(UPDATE_ID)                     AS updateIdNm,
+            FORMAT(UPDATE_DATE, 'yyyy-MM-dd')               AS updateDate,
+            CREATE_ID                                       AS createId,
+            dbo.ufn_getEmpNm(CREATE_ID)                     AS createIdNm,
+            FORMAT(CREATEDATE, 'yyyy-MM-dd')                AS createDate
+        FROM T_BID_MST
+        WHERE 1=1
+            <include refid="bidMstWhere"/>
+        ORDER BY BID_MSGNO DESC
+    </select>
+
+    <select id="selectPtnrBidMstListForExcel" resultType="BidMstDto">
+        SELECT
+            A.BID_MSGNO                                    AS bidMsgNo,
+            A.BID_STS                                      AS bidSts,
+            dbo.ufn_getUsgNm('BB' ,'STSS',A.BID_STS)       AS bidStsNm,
+            A.BID_WAY                                      AS bidWay,
+            dbo.ufn_getUsgNm('BB' ,'BWAY',A.BID_WAY)       AS bidWayNm,
+            A.BID_KIND                                     AS bidKind,
+            dbo.ufn_getUsgNm('BB' ,'KIND',A.BID_KIND)      AS bidKindNm,
+            A.BID_AUCT_INFO                                AS bidAuctInfo,
+            dbo.ufn_getUsgNm('BB' ,'AUCT',A.BID_AUCT_INFO) AS bidAuctInfoNm,
+            A.DLV_CON                                      AS dlvCon,
+            dbo.ufn_getUsgNm('BB' ,'DLVC',A.DLV_CON)       AS dlvConNm,
+            A.DLV_TERMS                                    AS dlvTerms,
+            dbo.ufn_getUsgNm('BB' ,'TERM',A.DLV_TERMS)     AS dlvTermsNm,
+            A.BID_DOC                                      AS bidDoc,
+            dbo.ufn_getUsgNm('BB' ,'BDOC',A.BID_DOC)       AS bidDocNm,
+            A.BID_SUBJECT                                  AS bidSubject,
+            A.BID_ID                                       AS bidId,
+            dbo.ufn_getCompanyNm(A.BID_ID)                 AS bidIdNm,
+            A.BID_BIZNO                                    AS bidBizNo,
+            A.BID_ADDRESS                                  AS bidAddress,
+            A.BID_PERSON                                   AS bidPerson,
+            dbo.ufn_getEmpNm(A.BID_PERSON)                 AS bidPersonNm,
+            A.BID_CURNT_PERSON                             AS bidCurntPerson,
+            dbo.ufn_getEmpNm(A.BID_CURNT_PERSON)           AS bidCurntPersonNm,
+            A.BID_DEPT_TEL                                 AS bidDeptTel,
+            A.BID_DAY                                      AS bidDay,
+            A.BID_OPEN_DAY                                 AS bidOpenDay,
+            A.BID_FROM_DAY                                 AS bidFromDay,
+            A.BID_TO_DAY                                   AS bidToDay,
+            STUFF(STUFF(A.BID_TIME, 3, 0, ':'), 6, 0, ':') AS bidTime,
+            A.REMARK                                       AS remark,
+            B.PARTNER_ID                                   AS partnerId,
+            B.PARTNER_CLASS                                AS partnerClass,
+            B.RMK                                          AS rmk
+        FROM T_BID_MST A
+            INNER JOIN T_BID_VEND B
+                ON A.BID_MSGNO = B.BID_MSGNO
+        WHERE 1=1
+            <include refid="ptnrBidMstWhere"/>
+        ORDER BY A.BID_MSGNO DESC
+    </select>
+</mapper>

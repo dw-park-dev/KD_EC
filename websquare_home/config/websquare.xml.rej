@@ -1,0 +1,10 @@
+diff a/websquare_home/config/websquare.xml b/websquare_home/config/websquare.xml	(rejected hunks)
+@@ -2,7 +2,7 @@
+ <websquare>
+ 	<upload support="false">
+ 	
+-		<baseDir value="src\main\resources\static\fileUpload"></baseDir>
++		<baseDir value="C:\etender_dev\src\main\resources\static\fileUpload"></baseDir>
+ 		<!-- 
+ 			���ε��ϴ� ������ �����̸� ���ڵ�
+ 		 -->

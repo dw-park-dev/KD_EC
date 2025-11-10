@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="677 244">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dataList3" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="titleColumn" name="titleColumn" dataType="text"></w2:column>
+						<w2:column id="idColumn" name="idColumn" dataType="text"></w2:column>
+						<w2:column id="starColumn" name="starColumn" dataType="text"></w2:column>
+						<w2:column id="endColumn" name="endColumn" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<titleColumn><![CDATA[111]]></titleColumn>
+							<idColumn><![CDATA[222]]></idColumn>
+							<starColumn><![CDATA[33]]></starColumn>
+							<endColumn><![CDATA[33]]></endColumn>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getBidMstList" ref="data:json,dma_search" target="data:json,dlt_bidMstList"
+				action="/bidding/getBidMstList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getBidMstList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getBidDtlList" ref="data:json,dma_dtlSearch" target="data:json,dlt_bidDtlList"
+				action="/bidding/getBidDtlList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getBidDtlList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getBidChartList" ref="data:json,dma_dtlSearch" target="data:json,dlt_bidChartList"
+				action="/bidding/getBidChartList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[// TODO: grd_bidMst 더블 클릭 시 FrmBidMasterA 파일 오픈
+
+scwin.onpageload = function () {
+	pgl_exam1.setCount(14);
+	pgl_exam1.setSelectedIndex(1);
+};
+
+
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style=""><xf:group class="shbox" id="" style="">
+				<xf:group class="" id="tbl_search" style="">
+					<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="colgroup">
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:160px;" tagname="col"></xf:group>
+							<xf:group style="width:60px;" tagname="col"></xf:group>
+							<xf:group style="width:400px;" tagname="col"></xf:group>
+							<xf:group style="" tagname="col"></xf:group>
+
+
+
+
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="req" id="" label="사업장" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="sbx_grpCd" ref="" renderType="native" style="width:150px;display: none;"
+									submenuSize="auto">
+									<xf:choices>
+										<xf:itemset nodeset="data:dlt_commonSearchItem">
+											<xf:label ref="grpCd"></xf:label>
+											<xf:value ref="grpCd"></xf:value>
+										</xf:itemset>
+									</xf:choices>
+								</xf:select1>
+								<xf:checkcombobox id="" chooseOption="" displayMode="label" style="" submenuSize="auto" allOption="true"
+									disabled="false" direction="auto" ref="" displayAllOptionLabel="true" separator=",">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[사업장명]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[사업자명2]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[사업자명3]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:checkcombobox>
+							</xf:group>
+							<xf:group class="w2tb_th" style="" tagname="th">
+								<w2:textbox class="" id="" label="검색" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td" id="">
+							<xf:select1 submenuSize="auto" appearance="minimal" disabledClass="w2selectbox_disabled" chooseOption="" style="width:120px;margin-right:10px;" disabled="false" id="" allOption="" direction="auto" ref="">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[선택]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select1><xf:input id="" style="width:240px;"></xf:input></xf:group>
+
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:trigger class="btn_cm sch" disabled="" ev:onclick="scwin.btn_search_onclick" id="trigger1" style=""
+									type="button">
+									<xf:label><![CDATA[조회]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+
+				
+			</xf:group>
+			<xf:group id="" class="" style="position:relative;">
+
+				<w2:scheduleCalendar dataList="" defaultDate="" editable="true" endColumn="end" eventLimit="true" eventOrderColumn=""
+					headerLeftBtn="true" headerRightBtn="true" headerTitle="true" id="scheduleCalendar1" idColumn="id" includeScheduleEnd="false"
+					ioFormat="yyyyMMdd" lang="ko" nextDayThreshold="" selectable="true" startColumn="start" style="width: 100%;height: 700px;"
+					themeColumn="" timeFormat="" titleColumn="title" tooltipDisplay="" version="3.6">
+				</w2:scheduleCalendar>
+				<xf:group style="position:absolute; right:0;top:0" id="">
+					<xf:trigger type="button" style="width:80px;height:32px;" id="" class="btn_cm btn-blue">
+						<xf:label><![CDATA[등록]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head meta_vertical_guides="" meta_horizontal_guides="480">
+        <w2:type>COMPONENT</w2:type>
+        <w2:buildDate/>
+        <w2:MSA/>
+        <xf:model>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataMap baseNode="map" id="search">
+        			<w2:keyInfo>
+        				<w2:key id="addr" name="주소" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_addr" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="address" name="주소" dataType="text"></w2:column>
+        				<w2:column id="roadAddress" name="도로명주소" dataType="text"></w2:column>
+        				<w2:column id="zipNumber" name="우편번호" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        			<w2:data use="false"></w2:data>
+        		</w2:dataList>
+        	</w2:dataCollection>
+        	<w2:workflowCollection />
+        	<xf:submission id="sbm_searchAddr" ref='data:json,search'
+        		target='data:json,{"id":"dlt_addr","key":"result.addrList"}' action="/api/v1/partner/searchAddr"
+        		method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <w2:layoutInfo/>
+        <w2:publicInfo method=""/>
+        <script lazy="false" type="text/javascript"><![CDATA[scwin.onpageload = function() {};
+
+scwin.gridView1_oncellclick = function(row,col,colId) {
+    var data = {
+        "address" : gridView1.getCellDisplayData(row, 0),
+        "roadAddress" : gridView1.getCellDisplayData(row, 1),
+        "zipNumber" : gridView1.getCellDisplayData(row, 2)
+    }
+
+    com.win.closePopup(data, 'scwin.callBackAddr');
+};
+
+scwin.btn_search_onclick = function(e) {
+
+    var searchQuery = input_search.getValue();
+    if (!searchQuery) {
+        alert("검색어를 입력해주세요.");
+        return;
+    }
+    
+    com.sbm.execute(sbm_searchAddr);
+};
+
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    	<xf:group class="pop_contents title-on" id="" style="">
+    		<xf:group class="search-box1" style="" tagname="div">
+    			<xf:group class="box" id="">
+    				<w2:textbox id="" label="조회조건" style=""></w2:textbox>
+    				<xf:group class="" style="flex:1;" tagname="div">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    					</w2:attributes>
+    					<xf:input class="" id="input_search" placeholder="" style="width:100%;" ref="data:search.addr"></xf:input>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="div">
+    				<xf:trigger class="btn_cm " id="btn_search" style="" type="button" ev:onclick="scwin.btn_search_onclick">
+    			<xf:label><![CDATA[조회]]></xf:label>
+    		</xf:trigger></xf:group>
+    			</xf:group>
+    		</xf:group>
+    		
+    		<xf:group class="titbox" id="" style="height:50%;">
+    			<xf:group adaptiveThreshold="" class="gvwbox" id="" style="">
+    				<w2:gridView autoFit="allColumn" checkReadOnlyOnPasteEnable="" class="table1" dataList="data:dlt_addr"
+    					defaultCellHeight="26" focusMode="row" id="gridView1" scrollByColumn="false" scrollByColumnAdaptive="false"
+    					style="min-height:50px;" visibleRowNum="10" ev:oncellclick="scwin.gridView1_oncellclick">
+    					<w2:caption id="caption2" style="" value="this is a grid caption."></w2:caption>
+    					<w2:header id="header2" style="">
+    						<w2:row id="row3" style="">
+    							<w2:column blockSelect="false" displayMode="label" id="lbl_addr" inputType="text" removeBorderStyle="false"
+    								value="지번 주소" width="70">
+    							</w2:column>
+    							<w2:column blockSelect="false" displayMode="label" id="lbl_addr" inputType="text" removeBorderStyle="false"
+    								value="도로명 주소" width="70">
+    							</w2:column>
+    							<w2:column blockSelect="false" displayMode="label" id="lbl_zone_cno" inputType="text"
+    								removeBorderStyle="false" value="우편번호" width="30">
+    							</w2:column>
+    						</w2:row>
+    					</w2:header>
+    					<w2:gBody id="gBody2" style="">
+    						<w2:row id="row4" style="">
+    							<w2:column blockSelect="false" displayMode="label" id="address" inputType="text" removeBorderStyle="false"
+    								width="70" readOnly="true">
+    							</w2:column>
+    							<w2:column blockSelect="false" displayMode="label" id="roadAddress" inputType="text"
+    								removeBorderStyle="false" width="70" readOnly="true">
+    							</w2:column>
+    							<w2:column blockSelect="false" displayMode="label" id="zipNumber" inputType="text" removeBorderStyle="false"
+    								width="30" readOnly="true">
+    							</w2:column>
+    						</w2:row>
+    					</w2:gBody>
+    				</w2:gridView>
+    			</xf:group>
+    		</xf:group>
+
+    		
+    	</xf:group>
+    </body>
+</html>

@@ -1,0 +1,1054 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.common.mapper.CommonMapper">
+
+	<!-- 전자계약입찰 공통코드 테이블의 전체 데이타 읽어오기  IS_USE = 'Y' -->
+    <select id="selectElecCommonCodeList" resultType="Map">
+        SELECT A.BSPCD + A.CD_IND AS GRP_CD
+         	, A.CD AS COM_CD
+         	, A.CDNAME AS CODE_NM
+			, CD2 AS CD2
+			, CD3 AS CD3
+         	, A.QUERYSEQ AS SORT_ORDER
+        FROM T_COM_COMCODE A
+        WHERE 1=1
+        AND A.DELYN = 'N'
+        AND A.USEYN = 'Y'
+        AND A.CD_IND != CD
+        AND A.BSPCD + A.CD_IND IN
+        <foreach collection="CODE" item="item" index="index"  open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+        ORDER BY A.BSPCD + A.CD_IND, A.QUERYSEQ
+    </select>    
+    
+    
+    <!-- 전자계약 Start -->
+	<!-- 운영코드 관리 -->
+    <!-- 코드그룹 -->
+    <select id="selectCodeGrpList" resultType="ContCommonCodeDto">
+    /*CommonMapper.selectCodeGrpList */
+        SELECT 
+        	CD_IND AS cdInd, 
+        	CDNAME AS cdName
+		FROM 
+			T_COM_COMCODE
+		WHERE 
+			BSPCD = #{bspCd}
+			AND CD_IND = CD
+			AND DELYN != 'Y'
+		ORDER BY
+			CAST(QUERYSEQ AS INT)
+    </select>
+    
+    <!-- 대분류 리스트 -->
+    <select id="selectCommonGroupList" resultType="ContCommonCodeDto">
+    /*CommonMapper.selectCommonGroupList */
+        SELECT 
+        	BSPCD as bspCd,
+        	CD_IND AS cdInd, 
+        	CDNAME AS cdName, 
+        	RMK AS rmk, 
+        	QUERYSEQ as querySeq,
+        	DELYN as delYn
+		FROM 
+			T_COM_COMCODE
+		WHERE 
+			BSPCD = #{bspCd}
+			AND CD_IND = CD
+			AND DELYN = 'N'
+		<if test="cdInd != null and cdInd != ''">
+           AND CD_IND = #{cdInd}
+        </if>
+		ORDER BY 
+			CAST(QUERYSEQ AS INT)
+    </select>
+    
+    <select id="selectContCommonCodeList" resultType="ContCommonCodeDto">
+    /*CommonMapper.selectContCommonCodeList */
+        SELECT 
+	        BSPCD AS bspCd,
+	        CD_IND AS cdInd,
+	        CD AS cd,
+	        CDNAME AS cdName,
+	        QUERYSEQ AS querySeq,
+	        CD2 AS cd2,
+	        CD2NAME AS cd2Name,
+	        CD3 AS cd3,
+	        CD3NAME AS cd3Name,
+	        CD4 AS cd4,
+	        CD4NAME AS cd4Name,
+	        CD5 AS cd5,
+	        CD5NAME AS cd5Name,
+	        CD6 AS cd6,
+	        CD6NAME AS cd6Name,
+	        RMK AS rmk,
+	        USEYN AS useYn,
+	        MODEMPNO AS modemPno,
+	        DELYN AS delYn
+	    FROM T_COM_COMCODE
+		WHERE 
+			BSPCD = #{bspCd}
+			AND CD_IND = #{cdInd}
+			AND CD_IND != CD
+			AND DELYN = 'N'
+		ORDER BY 
+			CAST(QUERYSEQ AS INT)
+    </select>
+
+	<insert id ="insertContCommonGrp">
+		/*CommonMapper.insertContCommonGrp */
+		INSERT INTO T_COM_COMCODE (
+			BSPCD,
+			CD_IND,
+			CDNAME,
+			CD,
+			QUERYSEQ,
+			RMK,
+			USEYN,
+			DELYN
+		) VALUES (
+			#{bspCd},
+			#{cdInd},
+			#{cdName},
+			#{cdInd},
+			#{querySeq},
+			#{rmk},
+			'Y',
+			#{delYn}
+			)
+	</insert>
+
+	<update id="updateContCommonGrp">
+		MERGE INTO T_COM_COMCODE AS A
+			USING (
+				SELECT
+					#{bspCd} AS BSPCD,
+					#{cdInd} AS CD_IND,
+					#{cdName} AS CDNAME,
+					#{querySeq} AS QUERYSEQ,
+					#{rmk} AS RMK,
+					#{useYn} AS USEYN,
+					#{delYn} AS DELYN
+				) AS B
+			ON
+				A.BSPCD = B.BSPCD
+				AND A.CD_IND = B.CD_IND
+				AND A.CD_IND = A.CD
+		WHEN MATCHED THEN
+			UPDATE SET
+				CDNAME = #{cdName},
+				QUERYSEQ = #{querySeq},
+				RMK = #{rmk},
+				USEYN = #{useYn},
+				DELYN = #{delYn}
+		WHEN NOT MATCHED THEN
+		INSERT (BSPCD, CD_IND, CDNAME, CD, QUERYSEQ, RMK, USEYN, DELYN)
+		VALUES (#{bspCd}, #{cdInd}, #{cdName}, #{cdInd}, #{querySeq}, #{rmk}, 'Y', #{delYn})
+		;
+	</update>
+
+	<insert id ="insertContCommonCode">
+		/*CommonMapper.insertContCommonCode */
+		INSERT INTO T_COM_COMCODE (
+			BSPCD,
+			CD_IND,
+			CD,
+			CDNAME,
+			QUERYSEQ,
+			CD2,
+			CD2NAME,
+			CD3,
+			CD3NAME,
+			CD4,
+			CD4NAME,
+			CD5,
+			CD5NAME,
+			CD6,
+			CD6NAME,
+			RMK,
+			USEYN,
+			MODEMPNO,
+			DELYN
+		) VALUES (
+			#{bspCd},
+			#{cdInd},
+			#{cd},
+			#{cdName},
+			#{querySeq},
+			#{cd2},
+			#{cd2Name},
+			#{cd3},
+			#{cd3Name},
+			#{cd4},
+			#{cd4Name},
+			#{cd5},
+			#{cd5Name},
+			#{cd6},
+			#{cd6Name},
+			#{rmk},
+			#{useYn},
+			#{modEmpNo},
+			#{delYn}
+			)
+	</insert>
+
+	<update id="updateContCommonCode">
+		MERGE INTO T_COM_COMCODE AS A
+			USING (
+				SELECT
+					#{bspCd} AS BSPCD,
+					#{cdInd} AS CD_IND,
+					#{cd} AS CD,
+					#{cdName} AS CDNAME,
+					#{querySeq} AS QUERYSEQ,
+					#{cd2} AS CD2,
+					#{cd2Name} AS CD2NAME,
+					#{cd3} AS CD3,
+					#{cd3Name} AS CD3NAME,
+					#{cd4} AS CD4,
+					#{cd4Name} AS CD4NAME,
+					#{cd5} AS CD5,
+					#{cd5Name} AS CD5NAME,
+					#{cd6} AS CD6,
+					#{cd6Name} AS CD6NAME,
+					#{rmk} AS RMK,
+					#{useYn} AS USEYN,
+					#{modEmpNo} AS MODEMPNO,
+					#{delYn} AS DELYN
+				) AS B
+			ON
+				A.BSPCD = B.BSPCD
+				AND A.CD_IND = B.CD_IND
+				AND A.CD = B.CD
+		WHEN MATCHED THEN
+			UPDATE SET
+				CDNAME = #{cdName},
+				QUERYSEQ = #{querySeq},
+				CD2 = #{cd2},
+				CD2NAME = #{cd2Name},
+				CD3 = #{cd3},
+				CD3NAME = #{cd3Name},
+				CD4 = #{cd4},
+				CD4NAME = #{cd4Name},
+				CD5 = #{cd5},
+				CD5NAME = #{cd5Name},
+				CD6 = #{cd6},
+				CD6NAME = #{cd6Name},
+				RMK = #{rmk},
+				USEYN = #{useYn},
+				MODEMPNO = #{modEmpNo},
+				DELYN = #{delYn}
+		WHEN NOT MATCHED THEN
+		INSERT (
+			BSPCD, CD_IND, CD, CDNAME, QUERYSEQ,
+			CD2, CD2NAME, CD3, CD3NAME, CD4, CD4NAME, CD5, CD5NAME, CD6, CD6NAME,
+			RMK, USEYN, MODEMPNO, DELYN
+		) VALUES (
+			#{bspCd}, #{cdInd}, #{cd}, #{cdName}, #{querySeq},
+			#{cd2}, #{cd2Name}, #{cd3}, #{cd3Name}, #{cd4}, #{cd4Name}, #{cd5}, #{cd5Name}, #{cd6}, #{cd6Name},
+			#{rmk}, #{useYn}, #{modEmpNo}, #{delYn}
+		)
+		;
+	</update>
+
+	<select id="selectUserCnt" resultType="int">
+		/* CommonMapper.selectUserCnt */
+		SELECT
+			COUNT(*) AS  totalCnt
+		FROM T_COM_EMP A
+		LEFT OUTER JOIN T_COM_DEPT B ON A.DEPTCD = B.DEPTCD
+		<include refid="userWhere"/>
+	</select>
+
+	<!-- 사용자관리 -->
+	<select id="selectUserList" resultType="EmployeeDto">
+    /* CommonMapper.selectUserList */
+	    SELECT 
+	        A.ID as id, 
+	        A.NAME as name, 
+	        A.DEPTCD as deptCd, 
+	        B.DEPTNM as deptNm, 
+	        A.JIKGUB as jikgub, 
+	        A.CHIEFYN as chiefYn, 
+	        A.EMAIL as email, 
+	        A.TEL as tel, 
+	        A.MOBILE as mobile, 
+	        A.PASSYN as passYn, 
+	        A.LOGINYN as loginYn, 
+	        A.PASSWD as passwd, 
+	        A.SECURE_GRADE as secureGrade, 
+	        A.MODEMPNO as modEmpNo 
+	    FROM 
+	        T_COM_EMP A 
+	        LEFT OUTER JOIN T_COM_DEPT B ON A.DEPTCD = B.DEPTCD 
+	    <include refid="userWhere"/>
+	    ORDER BY A.ID ASC
+	    
+		OFFSET #{offset} ROWS
+		FETCH NEXT #{pageSize} ROWS ONLY
+	</select>
+
+	<!-- 사용자관리 - 엑셀 다운로드용 -->
+	<select id="selectUserListForExcel" resultType="EmployeeDto">
+    /* CommonMapper.selectUserListForExcel */
+	    SELECT
+	        A.ID as id,
+	        A.NAME as name,
+	        A.DEPTCD as deptCd,
+	        B.DEPTNM as deptNm,
+	        A.JIKGUB as jikgub,
+	        A.CHIEFYN as chiefYn,
+	        A.EMAIL as email,
+	        A.TEL as tel,
+	        A.MOBILE as mobile,
+	        A.PASSYN as passYn,
+	        A.LOGINYN as loginYn,
+	        A.PASSWD as passwd,
+	        A.SECURE_GRADE as secureGrade,
+	        A.MODEMPNO as modEmpNo
+	    FROM
+	        T_COM_EMP A
+	        LEFT OUTER JOIN T_COM_DEPT B ON A.DEPTCD = B.DEPTCD
+	    <include refid="userWhere"/>
+	    ORDER BY A.ID ASC
+	</select>
+
+	<sql id="userWhere">
+		<where>
+			A.DELYN = 'N'
+			<if test="name != null and name != ''">
+				AND A.NAME LIKE CONCAT('%',#{name},'%')
+			</if>
+			<if test="deptCd != null and deptCd != ''">
+				AND A.DEPTCD LIKE CONCAT('%',#{deptCd},'%')
+			</if>
+		</where>
+	</sql>
+	
+	<!-- 부서 리스트 -->
+	<select id="selectDeptList" resultType="DeptDto">
+    /*CommonMapper.selectDeptList */
+       SELECT DISTINCT
+			DEPTCD AS deptCd,
+			DEPTNM AS deptNm,
+			COMPANYNM AS companyNm
+		FROM
+			T_COM_DEPT
+		WHERE
+			USEYN = 'Y'
+			<if test="deptNm != null and deptNm != ''">
+				AND DEPTNM LIKE CONCAT('%',#{deptNm},'%')
+			</if>
+		ORDER BY
+			DEPTNM ASC
+    </select>
+
+    <insert id="insertUserList">
+		/*CommonMapper.insertUserList */
+         INSERT INTO T_COM_EMP(
+			ID,
+			NAME,
+			EMAIL,
+			DEPTCD,
+			JIKGUB,
+			SECURE_GRADE,
+			TEL,
+			MOBILE,
+			PASSYN,
+			LOGINYN,
+			CHIEFYN,
+			PASSWD,
+			MODEMPNO,
+			DELYN
+			)
+		VALUES
+			(
+			#{id},
+			#{name},
+			#{email},
+			#{deptCd},
+			#{jikgub},
+			#{secureGrade},
+			#{tel},
+			#{mobile},
+			#{passYn},
+			#{loginYn},
+			#{chiefYn},
+			#{passwd},
+			#{modEmpNo},
+			#{delYn}
+			)
+    </insert>
+
+    <update id="updateUserList">
+		/*CommonMapper.updateUserList */
+		UPDATE T_COM_EMP
+        SET
+            NAME = #{name},
+            EMAIL = #{email},
+            DEPTCD = #{deptCd},
+            JIKGUB = #{jikgub},
+            SECURE_GRADE = #{secureGrade},
+            TEL = #{tel},
+            MOBILE = #{mobile},
+            PASSYN = #{passYn},
+            LOGINYN = #{loginYn},
+            CHIEFYN = #{chiefYn},
+            PASSWD = #{passwd},
+            MODEMPNO = #{modEmpNo},
+            DELYN = #{delYn}
+        WHERE ID = #{id}
+    </update>
+
+	<!-- 회사관리 -->
+	<select id="selectCompanyCnt" resultType="int">
+		/*CommonMapper.selectCompanyCnt */
+		SELECT
+			COUNT(*) AS totalCnt
+		FROM T_COM_COMPANY
+		<include refid="companyWhere"/>
+	</select>
+
+	<select id="selectCompanyList" resultType="CompanyDto">
+		/*CommonMapper.selectCompanyList */
+	    SELECT
+	        COMPANY_ID AS companyId,
+	        COMPANY_NM AS companyNm,
+	        COMPANY_ADDR AS companyAddr,
+	        COMPANY_ZIP AS companyZip,
+	        COMPANY_REP AS companyRep,
+	        COMPANY_BIZNO AS companyBizNo,
+	        COMPANY_BIZNM AS companyBizNm,
+	        COMPANY_TEL AS companyTel,
+	        COMPANY_FAX AS companyFax,
+	        USEYN AS useYn,
+	        DELYN AS delYn,
+	        MODEMPNO AS modEmpNo
+	    FROM T_COM_COMPANY
+		<include refid="companyWhere"/>
+		ORDER BY COMPANY_ID ASC
+
+		OFFSET #{offset} ROWS
+		FETCH NEXT #{pageSize} ROWS ONLY
+	</select>
+
+	<sql id="companyWhere">
+		<where>
+			USEYN = 'Y'
+			AND DELYN = 'N'
+			<if test="companyNm != null and companyNm != ''">
+				COMPANY_NM LIKE CONCAT('%',#{companyNm},'%')
+			</if>
+		</where>
+	</sql>
+	
+	<insert id="insertCompany">
+		/*CommonMapper.insertCompany */
+	    INSERT INTO T_COM_COMPANY (
+	        COMPANY_ID, 
+	        COMPANY_NM, 
+	        COMPANY_ADDR, 
+	        COMPANY_ZIP, 
+	        COMPANY_REP, 
+	        COMPANY_BIZNO, 
+	        COMPANY_BIZNM, 
+	        COMPANY_TEL, 
+	        COMPANY_FAX, 
+	        USEYN, 
+	        DELYN,
+	        MODEMPNO
+	    ) VALUES (
+	        #{companyId}, 
+	        #{companyNm}, 
+	        #{companyAddr}, 
+	        #{companyZip}, 
+	        #{companyRep}, 
+	        #{companyBizNo}, 
+	        #{companyBizNm}, 
+	        #{companyTel}, 
+	        #{companyFax}, 
+	        #{useYn}, 
+	        #{delYn},
+	        #{modEmpNo}
+	    )
+	</insert>
+	
+	<update id="updateCompany">
+		/*CommonMapper.updateCompany */
+	    UPDATE T_COM_COMPANY
+	    SET 
+	        COMPANY_NM = #{companyNm},
+	        COMPANY_ADDR = #{companyAddr},
+	        COMPANY_ZIP = #{companyZip},
+	        COMPANY_REP = #{companyRep},
+	        COMPANY_BIZNO = #{companyBizNo},
+	        COMPANY_BIZNM = #{companyBizNm},
+	        COMPANY_TEL = #{companyTel},
+	        COMPANY_FAX = #{companyFax},
+	        USEYN = #{useYn},
+	        DELYN = #{delYn},
+	        MODEMPNO = #{modEmpNo}
+	    WHERE COMPANY_ID = #{companyId}
+	</update>
+
+	<!-- 공지사항 -->
+	<select id="selectNoticeCnt" resultType="int">
+		/*CommonMapper.selectNoticeCnt */
+		SELECT COUNT(DISTINCT board_idx)
+		FROM dbo.T_COM_BBS A
+		<include refid="noticeWhere"/>
+	</select>
+
+	<select id="selectNoticeList" resultType="NoticeDto">
+		/*CommonMapper.selectNoticeList */
+		SELECT
+			count(B.CLSFCT1) AS fileCnt,
+			CASE
+				WHEN count(B.CLSFCT1) > 0 THEN 'Y'
+				ELSE 'N'
+			END AS fileYn,
+			A.board_idx AS boardIdx ,
+			A.board_type AS boardType,
+			CASE
+				WHEN A.board_type = 'AA' THEN '전자계약'
+				WHEN A.board_type = 'BB' THEN '전자입찰'
+			ELSE A.board_type
+			END AS boardTypeNm,
+			A.board_title AS boardTitle,
+			A.board_content AS boardContent ,
+			CONVERT(varchar(10), A.board_regdate, 120) AS boardRegDate,
+			A.board_moddate AS boardModDate
+		FROM dbo.T_COM_BBS as A
+		LEFT OUTER JOIN dbo.T_COM_FILEUPLOAD as B ON A.board_idx = B.CLSFCT1
+		<include refid="noticeWhere"/>
+		GROUP BY A.board_idx,
+			A.board_type,
+			A.board_title,
+			A.board_content,
+			A.board_regdate,
+			A.board_moddate
+		ORDER BY A.board_regdate DESC
+
+		OFFSET #{offset} ROWS
+		FETCH NEXT #{pageSize} ROWS ONLY
+	</select>
+
+	<sql id="noticeWhere">
+		<where>
+			CAST(A.board_regdate AS DATE) BETWEEN #{boardFromDate} AND #{boardRegDate}
+				AND A.del_yn != 'Y'
+			<if test="boardType != null and boardType != ''">
+				AND A.board_type = #{boardType}
+			</if>
+		</where>
+	</sql>
+
+	<select id="selectNoticeDtl" resultType="NoticeDto">
+		/*CommonMapper.selectNoticeDtl */
+		WITH currNoticeDtl AS (
+		SELECT
+			board_idx,
+			board_title,
+			board_content,
+			board_writer,
+			board_regdate,
+			board_type,
+			ROW_NUMBER() OVER (ORDER BY board_regdate ASC) AS seq
+		FROM T_COM_BBS
+		WHERE del_yn != 'Y'
+		)
+		SELECT
+			curr.board_idx          AS boardIdx,
+			curr.board_title        AS boardTitle,
+			curr.board_type         AS boardType,
+			curr.board_content      AS boardContent,
+			curr.board_writer       AS boardWriter,
+			CONVERT(varchar(10), curr.board_regdate, 120) AS boardRegDate,
+
+			prev.board_idx          AS prevIdx,
+			ISNULL( prev.board_title, '이전 글이 없습니다.' ) AS prevTitle,
+			CONVERT(varchar(10), prev.board_regdate, 120) AS prevCreateDate,
+			prev.seq                AS prevSeq,
+
+			next.board_idx          AS nextIdx,
+			ISNULL( next.board_title, '다음 글이 없습니다.' ) AS nextTitle,
+			CONVERT(varchar(10), next.board_regdate, 120) AS nextCreateDate,
+			next.seq                AS nextSeq
+
+		FROM currNoticeDtl curr
+		LEFT JOIN currNoticeDtl prev ON prev.seq = curr.seq - 1
+		LEFT JOIN currNoticeDtl next ON next.seq = curr.seq + 1
+		WHERE curr.board_idx = #{boardIdx}
+
+	</select>
+
+	<insert id="insertNotice">
+		/*CommonMapper.insertNotice */
+		INSERT INTO T_COM_BBS (
+			board_idx,
+			board_type,
+			board_title,
+			board_content,
+			board_writer,
+			board_regdate,
+			board_moddate,
+			del_yn
+		) VALUES (
+			#{boardIdx},
+			#{boardType},
+			#{boardTitle},
+			#{boardContent},
+			#{boardWriter},
+			GETDATE(),
+			GETDATE(),
+			'N'
+		)
+	</insert>
+
+	<update id="updateNotice">
+		/*CommonMapper.updateNotice */
+		UPDATE T_COM_BBS
+		SET
+			board_type = #{boardType},
+			board_title = #{boardTitle},
+			board_content = #{boardContent},
+			board_moddate = GETDATE()
+		WHERE
+			board_idx = #{boardIdx}
+	</update>
+
+	<update id="deleteNotice">
+		/*CommonMapper.deleteNotice */
+		UPDATE T_COM_BBS
+		SET
+			board_moddate = GETDATE(),
+			del_yn = 'Y'
+		WHERE
+			board_idx = #{boardIdx}
+	</update>
+
+	<!-- 공지사항 - 엑셀다운로드 -->
+	<select id="selectNoticeListForExcel" resultType="NoticeDto">
+		/*CommonMapper.selectNoticeListForExcel */
+		SELECT
+			count(B.CLSFCT1) AS fileCnt,
+			CASE
+				WHEN count(B.CLSFCT1) > 0 THEN 'Y'
+				ELSE 'N'
+			END AS fileYn,
+			A.board_idx AS boardIdx ,
+			A.board_type AS boardType,
+			CASE
+				WHEN A.board_type = 'AA' THEN '전자계약'
+				WHEN A.board_type = 'BB' THEN '전자입찰'
+			ELSE A.board_type
+			END AS boardTypeNm,
+			A.board_title AS boardTitle,
+			A.board_content AS boardContent ,
+			CONVERT(varchar(10), A.board_regdate, 120) AS boardRegDate,
+			A.board_moddate AS boardModDate
+		FROM dbo.T_COM_BBS as A
+		LEFT OUTER JOIN dbo.T_COM_FILEUPLOAD as B ON A.board_idx = B.CLSFCT1
+		<include refid="noticeWhere"/>
+		GROUP BY A.board_idx,
+			A.board_type,
+			A.board_title,
+			A.board_content,
+			A.board_regdate,
+			A.board_moddate
+		ORDER BY A.board_regdate DESC
+	</select>
+
+	<!-- 협력사 관리-->
+	<select id="selectPartnerCnt" resultType="int">
+		/*CommonMapper.selectPartnerCnt */
+		SELECT
+			COUNT(*) AS totalCnt
+		FROM T_COM_PARTNERINFO
+		<include refid="partnerWhere"/>
+	</select>
+
+	<select id="selectPartnerList" resultType="contPartnerDto">
+		/*CommonMapper.selectPartnerList */
+		SELECT
+			CASE
+				WHEN LEFT(PARTNER_ID, 4) = '0000' THEN SUBSTRING(PARTNER_ID, 5, LEN(PARTNER_ID))
+				ELSE PARTNER_ID
+			END AS formatPartnerId,
+			PARTNER_ID AS partnerId,
+			PARTNER_CLASS AS partnerClass,
+			CASE
+				WHEN PARTNER_CLASS = 'SD' THEN '영업'
+				WHEN PARTNER_CLASS = 'MM' THEN '구매'
+				WHEN PARTNER_CLASS = 'ZZ' THEN '일반'
+				ELSE PARTNER_CLASS
+			END AS partnerClassNm,
+			PARTNER_NM AS partnerNm,
+			PARTNER_NM2 AS partnerNm2,
+			PARTNER_ADDR AS partnerAddr,
+			PARTNER_ZIP AS partnerZip,
+			PARTNER_REP AS partnerRep,
+			PARTNER_BIZNO AS partnerBizNo,
+			PARTNER_BIZNM AS partnerBizNm,
+			PARTNER_TEL AS partnerTel,
+			PARTNER_HP AS partnerHp,
+			PARTNER_FAX AS partnerFax,
+			PARTNER_EMAIL AS partnerEmail,
+			USEYN AS useYn,
+			MODEMPNO AS modEmpNo,
+			PARTNER_KDGRP AS partnerKdGrp,
+			PARTNER_VKGRP AS partnerVkGrp
+		FROM T_COM_PARTNERINFO
+		<include refid="partnerWhere"/>
+		ORDER BY PARTNER_ID ASC
+
+		OFFSET #{offset} ROWS
+		FETCH NEXT #{pageSize} ROWS ONLY
+	</select>
+
+	<sql id="partnerWhere">
+		<where>
+			DELYN != 'Y'
+			<if test="partnerNm != null and partnerNm != ''">
+				AND (PARTNER_NM LIKE CONCAT('%', #{partnerNm}, '%')
+				OR PARTNER_NM2 LIKE CONCAT('%', #{partnerNm}, '%')
+				OR PARTNER_ID LIKE CONCAT('%', #{partnerNm}, '%'))
+			</if>
+			<if test="partnerClass != null and partnerClass != ''">
+				AND PARTNER_CLASS LIKE CONCAT(#{partnerClass}, '%')
+			</if>
+			<if test="partnerKdGrp != null and partnerKdGrp != ''">
+				AND PARTNER_KDGRP LIKE CONCAT(#{partnerKdGrp}, '%')
+			</if>
+			<if test="partnerVkGrp != null and partnerVkGrp != ''">
+				AND PARTNER_VKGRP LIKE CONCAT(#{partnerVkGrp}, '%')
+			</if>
+		</where>
+	</sql>
+
+	<insert id = "insertPartner">
+		/*CommonMapper.insertPartner */
+		INSERT INTO T_COM_PARTNERINFO (
+			PARTNER_ID,
+			PARTNER_CLASS,
+			PARTNER_NM,
+			PARTNER_NM2,
+			PARTNER_ADDR,
+			PARTNER_ZIP,
+			PARTNER_REP,
+			PARTNER_BIZNO,
+			PARTNER_BIZNM,
+			PARTNER_TEL,
+			PARTNER_HP,
+			PARTNER_FAX,
+			PARTNER_EMAIL,
+			USEYN,
+			MODEMPNO,
+			PARTNER_KDGRP,
+			PARTNER_VKGRP,
+			DELYN,
+			CREATEDATE
+		)
+		VALUES (
+			#{partnerId},
+			#{partnerClass},
+			#{partnerNm},
+			#{partnerNm2},
+			#{partnerAddr},
+			#{partnerZip},
+			#{partnerRep},
+			#{partnerBizNo},
+			#{partnerBizNm},
+			#{partnerTel},
+			#{partnerHp},
+			#{partnerFax},
+			#{partnerEmail},
+			#{useYn},
+			#{modEmpNo},
+			#{partnerKdGrp},
+			#{partnerVkGrp},
+			#{delYn},
+			GETDATE()
+		)
+	</insert>
+
+	<update id="updatePartner">
+		/*CommonMapper.updatePartner */
+		UPDATE T_COM_PARTNERINFO
+		SET
+			PARTNER_NM = #{partnerNm},
+			PARTNER_NM2 = #{partnerNm2},
+			PARTNER_ADDR = #{partnerAddr},
+			PARTNER_ZIP = #{partnerZip},
+			PARTNER_REP = #{partnerRep},
+			PARTNER_BIZNO = #{partnerBizNo},
+			PARTNER_BIZNM = #{partnerBizNm},
+			PARTNER_TEL = #{partnerTel},
+			PARTNER_HP = #{partnerHp},
+			PARTNER_FAX = #{partnerFax},
+			PARTNER_EMAIL = #{partnerEmail},
+			USEYN = #{useYn},
+			MODEMPNO = #{modEmpNo},
+			PARTNER_KDGRP = #{partnerKdGrp},
+			PARTNER_VKGRP = #{partnerVkGrp},
+			DELYN = #{delYn}
+		WHERE
+			PARTNER_ID = #{partnerId}
+			AND PARTNER_CLASS = #{partnerClass}
+	</update>
+
+	<select id="selectPartnerListForExcel" resultType="contPartnerDto">
+		/*CommonMapper.selectPartnerListForExcel */
+		SELECT
+			CASE
+				WHEN LEFT(PARTNER_ID, 4) = '0000' THEN SUBSTRING(PARTNER_ID, 5, LEN(PARTNER_ID))
+				ELSE PARTNER_ID
+			END AS formatPartnerId,
+			PARTNER_ID AS partnerId,
+			PARTNER_CLASS AS partnerClass,
+			CASE
+				WHEN PARTNER_CLASS = 'SD' THEN '영업'
+				WHEN PARTNER_CLASS = 'MM' THEN '구매'
+				WHEN PARTNER_CLASS = 'ZZ' THEN '일반'
+				ELSE PARTNER_CLASS
+			END AS partnerClassNm,
+			PARTNER_NM AS partnerNm,
+			PARTNER_NM2 AS partnerNm2,
+			PARTNER_ADDR AS partnerAddr,
+			PARTNER_ZIP AS partnerZip,
+			PARTNER_REP AS partnerRep,
+			PARTNER_BIZNO AS partnerBizNo,
+			PARTNER_BIZNM AS partnerBizNm,
+			PARTNER_TEL AS partnerTel,
+			PARTNER_HP AS partnerHp,
+			PARTNER_FAX AS partnerFax,
+			PARTNER_EMAIL AS partnerEmail,
+			USEYN AS useYn,
+			MODEMPNO AS modEmpNo,
+			PARTNER_KDGRP AS partnerKdGrp,
+			PARTNER_VKGRP AS partnerVkGrp
+		FROM T_COM_PARTNERINFO
+		<include refid="partnerWhere"/>
+		ORDER BY PARTNER_ID ASC
+	</select>
+
+	<!-- 전자계약입찰 메인 -->
+	<!-- 공지사항 -->
+	<select id="selectTop11Notice" resultType="NoticeDto">
+		/*CommonMapper.selectTop11Notice */
+		SELECT
+			TOP 11 COUNT(B.CLSFCT1) AS fileCnt ,
+			A.board_title AS boardTitle,
+			A.board_idx AS boardIdx ,
+			A.board_content AS boardContent ,
+			CONVERT(varchar(10), A.board_regdate, 120) AS boardRegDate
+		FROM T_COM_BBS AS A
+		LEFT OUTER JOIN T_COM_FILEUPLOAD as B on A.board_idx = b.CLSFCT1
+		WHERE board_type= #{boardType}
+			AND del_yn != 'Y'
+		GROUP BY A.board_title,
+				A.board_idx,
+				A.board_content,
+				A.board_regdate
+		ORDER BY A.board_regdate DESC
+	</select>
+
+	<!-- 전자계약 내처리문서, 내참조문서 -->
+	<select id="selectContMyDocs" resultType="ContractDto">
+		/*CommonMapper.selectContMyDocs */
+		SELECT TOP 20
+			CONT_MSGNO AS contMsgNo,
+			CONT_STS As contSts,
+			dbo.ufn_getUsgNm('AA', 'STSS', CONT_STS) AS contStsNm,
+			CONT_PARTNER_NM AS contPartnerNm,
+			CONT_SUBJECT AS contSubject
+		FROM T_CONT_CONTMST
+		WHERE 1=1
+		<if test='type.equals("B")'> <!-- 참조 및 참조사원 조회 -->
+			AND CONT_CURNT_PERSON != #{empNo}
+			AND (
+				dbo.ufn_getRefEmp(CONT_MSGNO, #{empNo}) = 'Y' OR
+				dbo.ufn_getRefDept(CONT_MSGNO, #{deptCd}) = 'Y'
+			)
+		</if>
+		<if test='type.equals("A")'>
+		<choose>
+			<when test='loginType != null and loginType != ""'>
+				/* loginType 값: ${loginType}, 길이: ${loginType.length()} */
+				AND CONT_STS NOT IN ('A', 'Z') <!-- 업체에서 조회하는 리스트는 작성중 과 삭제는 보여주지 않는다  -->
+				AND CONT_BIZ = #{loginType}
+				AND CONT_PARTNER_ID = #{partnerCd}
+			</when>
+			<otherwise>
+				AND CONT_CURNT_PERSON = #{empNo}
+			</otherwise>
+		</choose>
+		</if>
+		ORDER BY CONT_MSGNO DESC
+	</select>
+
+	<!-- 전자입찰 내처리문서, 내참조문서 -->
+	<select id="selectBidMyDocs" resultType="BidMstDto">
+		/*CommonMapper.selectBidMyDocs */
+		SELECT TOP 20
+			B.BID_MSGNO AS bidMsgNo,
+			B.BID_STS AS bidSts,
+			dbo.ufn_getUsgNm('BB' ,'STSS', B.BID_STS)  AS bidStsNm,
+			B.BID_SUBJECT AS bidSubject
+		FROM T_BID_MST B
+		WHERE 1=1
+		<if test='type.equals("B")'> <!-- 참조 및 참조사원 조회 -->
+			AND B.BID_CURNT_PERSON != #{empNo}
+			AND dbo.ufn_getBidRefEmp(B.BID_MSGNO, #{empNo})  = 'Y'   <!-- 참조사원 -->
+		</if>
+		<if test='type.equals("A")'>
+		<choose>
+			<when test='loginType != null and loginType != ""'>
+				AND B.BID_STS NOT IN ('A', 'D', 'Z')
+				AND EXISTS (
+					SELECT 1
+					FROM T_BID_VEND V
+					WHERE V.BID_MSGNO = B.BID_MSGNO
+						AND V.PARTNER_CLASS = #{loginType}
+						AND V.PARTNER_ID = #{partnerCd}
+				)
+			</when>
+			<otherwise>
+				AND B.BID_CURNT_PERSON = #{empNo}
+			</otherwise>
+		</choose>
+		</if>
+		ORDER BY B.BID_MSGNO DESC
+	</select>
+
+	<select id="selectContInfoList" resultType="CompanyDto">
+		 SELECT
+			 COMPANY_ID AS companyId,
+			 COMPANY_NM AS companyNm,
+			 COMPANY_ADDR AS companyAddr,
+			 COMPANY_BIZNO AS companyBizNo,
+			 COMPANY_REP AS companyRep
+		 FROM T_COM_COMPANY
+		 WHERE COMPANY_NM LIKE '%' + #{companyNm} + '%'
+			AND DELYN != 'Y'
+	</select>
+
+	<select id="selectEmpInfoList" resultType="EmployeeDto">
+		 SELECT
+			 A.ID AS id,
+			 A.NAME AS name,
+			 A.DEPTCD AS deptCd,
+			 B.DEPTNM AS deptNm,
+			 A.JIKGUB AS jikgub
+		 FROM T_COM_EMP A
+			 JOIN T_COM_DEPT B
+				 ON A.DEPTCD = B.DEPTCD
+		 WHERE 1=1
+			 <if test="empNm != null and empNm != ''">
+				 AND (A.ID LIKE '%' + #{empNm} + '%'
+				 		OR A.NAME LIKE '%' + #{empNm} + '%')
+			 </if>
+			 <if test="deptCd != null and deptCd != ''">
+				 AND A.DEPTCD = #{deptCd}
+			 </if>
+		 ORDER BY A.NAME
+	</select>
+
+	<select id="selectMemberCnt" resultType="int">
+		/* UserMapper.selectMemberCnt */
+		SELECT
+			COUNT(*) AS  totalCnt
+		FROM EC_MEMBER EM
+		INNER JOIN EC_MEMBER_AUTHORITY EMA ON EMA.MEMBER_ID = EM.MEMBER_ID
+		<include refid="memberWhere"/>
+	</select>
+
+	<!-- 계정관리 - 사용자 조회 -->
+	<select id="selectMemberList" resultType="MemberDto">
+		/* UserMapper.selectMemberList */
+		SELECT
+			EM.MEMBER_ID AS memberId,
+			EM.MEMBER_NM AS memberNm,
+			EM.EMAIL AS email,
+			EM.PHONE_NO AS phoneNo,
+			EM.PARTNER_CD AS partnerCd,
+			EM.PARTNER_NM AS partnerNm,
+			EM.JOIN_STATUS_CD AS joinStatusCd,
+			EM.CREATE_DATE AS createDate,
+			EMA.AUTHORITY_CD AS authorityCd
+		FROM EC_MEMBER EM
+		INNER JOIN EC_MEMBER_AUTHORITY EMA ON EMA.MEMBER_ID = EM.MEMBER_ID
+		<include refid="memberWhere"/>
+	</select>
+
+	<sql id="memberWhere">
+		<where>
+			EM.DEL_YN = 'N'
+			AND EM.KD_EMP_YN = 'N'
+			<if test="keyword != null and keyword != ''">
+				AND (EM.MEMBER_NM LIKE CONCAT('%',#{keyword},'%') OR EM.MEMBER_ID LIKE CONCAT('%',#{keyword},'%'))
+			</if>
+		</where>
+	</sql>
+
+	<insert id="updateMemberList">
+		/*UserMapper.updateMemberList */
+		MERGE INTO EC_MEMBER AS target
+		USING (
+		SELECT
+		#{memberId} AS MEMBER_ID,
+		#{memberNm} AS MEMBER_NM,
+		#{email} AS EMAIL,
+		#{phoneNo} AS PHONE_NO,
+		#{partnerCd} AS PARTNER_CD,
+		#{partnerNm} AS PARTNER_NM,
+		#{username} AS USERNAME,
+		#{delYn} AS DEL_YN
+		) AS source
+		ON (target.MEMBER_ID = source.MEMBER_ID)
+		WHEN MATCHED THEN
+		UPDATE SET
+		target.MEMBER_NM = source.MEMBER_NM,
+		target.EMAIL = source.EMAIL,
+		target.PHONE_NO = source.PHONE_NO,
+		target.PARTNER_CD = source.PARTNER_CD,
+		target.PARTNER_NM = source.PARTNER_NM,
+		target.LAST_UPDATE_DATE = GETDATE(),
+		target.LAST_UPDATE_BY = source.USERNAME,
+		target.DEL_YN = source.DEL_YN
+		WHEN NOT MATCHED THEN
+		INSERT (
+		MEMBER_ID,
+		MEMBER_NM,
+		EMAIL,
+		PHONE_NO,
+		PARTNER_CD,
+		PARTNER_NM,
+		JOIN_STATUS_CD,
+		CREATE_DATE,
+		CREATE_BY,
+		LAST_UPDATE_DATE,
+		KD_EMP_YN,
+		MAIN_LAYOUT_CD,
+		DEL_YN
+		)
+		VALUES (
+		source.MEMBER_ID,
+		source.MEMBER_NM,
+		source.EMAIL,
+		source.PHONE_NO,
+		source.PARTNER_CD,
+		source.PARTNER_NM,
+		'10',
+		GETDATE(),
+		'admin',
+		GETDATE(),
+		'N',
+		'T',
+		ISNULL(source.DEL_YN, 'N')
+		);
+	</insert>
+
+</mapper>

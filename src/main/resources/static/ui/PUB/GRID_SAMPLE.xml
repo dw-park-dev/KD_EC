@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList21" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="" dataType="text"></w2:column>
+						<w2:column id="col2" name="배송유형" dataType="text"></w2:column>
+						<w2:column id="col3" name="배송주소" dataType="text"></w2:column>
+						<w2:column id="col4" name="조건그룹" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제번호" dataType="text"></w2:column>
+						<w2:column id="col6" name="자제내역" dataType="text"></w2:column>
+						<w2:column id="col7" name="판매단가" dataType="text"></w2:column>
+						<w2:column id="col8" name="판매금액" dataType="text"></w2:column>
+						<w2:column id="col9" name="부가세" dataType="text"></w2:column>
+						<w2:column id="col10" name="합계금액" dataType="text"></w2:column>
+						<w2:column id="col11" name="수량" dataType="text"></w2:column>
+						<w2:column id="col12" name="출고요청일" dataType="text"></w2:column>
+						<w2:column id="col13" name="출하약속일" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col2><![CDATA[설치만 요청]]></col2>
+							<col3><![CDATA[경기도 성남시 분당구 정자1동 210-2]]></col3>
+							<col4><![CDATA[일반]]></col4>
+							<col5><![CDATA[PASDASD8138]]></col5>
+							<col6><![CDATA[RAC551;900,터치식,정풍량]]></col6>
+							<col7><![CDATA[7,800,000]]></col7>
+							<col8><![CDATA[800,000]]></col8>
+							<col9><![CDATA[800,000]]></col9>
+							<col10><![CDATA[15,000,000]]></col10>
+							<col11><![CDATA[2]]></col11>
+							<col12><![CDATA[20240401]]></col12>
+							<col13><![CDATA[25-01-16]]></col13>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="현장주소" dataType="text"></w2:column>
+						<w2:column id="col4" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col5" name="적용시작일" dataType="text"></w2:column>
+						<w2:column id="col6" name="적용종료일" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList11" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="name1" dataType="text"></w2:column>
+						<w2:column id="col2" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col3" name="품목" dataType="text"></w2:column>
+						<w2:column id="col4" name="자제" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제내역" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="할인총수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="기출교수량" dataType="text"></w2:column>
+						<w2:column id="col9" name="출고잔량" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList12" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="납품문서" dataType="text"></w2:column>
+						<w2:column id="col4" name="품목" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="기출고수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="출고잔량" dataType="text"></w2:column>
+						<w2:column id="col9" name="삭제" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[001300]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[0237361]]></col3>
+							<col4><![CDATA[01030]]></col4>
+							<col5><![CDATA[0138938PWNA]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[0]]></col8>
+							<col9><![CDATA[1]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.onpageload = function () {
+	pgl_exam1.setCount(14);
+	pgl_exam1.setSelectedIndex(1);
+
+};
+
+scwin.gridView_imageClickFunc = function(rowIndex, colId, nowValue){
+       alert('image clicked!');
+  }
+
+  
+  
+scwin.btn_cancel_onclick = function () {
+	com.win.closePopup();
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents">
+    	<xf:group id="" class="popup-head">
+    		<xf:group style="" id="" class="title">
+    			<xf:group id="" class="tit">
+    				<w2:textbox tagname="strong" style="" id="" label="GRIDVIEW 타입별 정리"></w2:textbox>
+    			</xf:group>
+
+    		</xf:group>
+
+
+    	</xf:group>
+    	<xf:group class="table-head" id="" style="">
+    		<xf:group class="left" id="" style="">
+    			<xf:group class="total" id="">
+    				<w2:textbox class="" id="" label="총" style="" tagname="span"></w2:textbox>
+    				<w2:textbox class="total" id="" label="12" style="" tagname="strong"></w2:textbox>
+    				<w2:textbox class="" id="" label="개" style="" tagname="span"></w2:textbox>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="right" id="" style="">
+    			<xf:trigger class="btn_cm ico-plus" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+    				<xf:label><![CDATA[추가]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm ico-cancle" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+    				<xf:label><![CDATA[취소]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm ico-refresh" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+    				<xf:label><![CDATA[새로고침]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm ico-trash" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+    				<xf:label><![CDATA[삭제]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm ico-auth" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+    				<xf:label><![CDATA[공인인증등록]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm ico-excel" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+    				<xf:label><![CDATA[엑셀 다운로드]]></xf:label>
+    			</xf:trigger><xf:trigger class="btn_cm ico-pdf" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="" type="button">
+    				<xf:label><![CDATA[PDF 다운로드]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm btn-blue" ev:onclick="scwin.btn_cancelGrp_onclick" id="" style="width:80px;" type="button">
+    				<xf:label><![CDATA[등록]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm btn-blue" ev:onclick="scwin.btnNoticeRegPopup" id="btn_trigger9" style="" type="button">
+    				<xf:label><![CDATA[공지사항등록팝업]]></xf:label>
+    			</xf:trigger>
+
+
+
+    			
+    		</xf:group>
+
+
+    	</xf:group>
+    	<w2:textbox id="" label="그리도 기본(height 40, font 14)" style="margin-bottom:15px;" tagname="div" class="title1 "></w2:textbox>
+    	<xf:group id="" class="" style="margin-bottom:40px;">
+    		<w2:gridView oddEvenColorDisplay="false" rowMouseOver="false" checkAllType="false" dataList="data:dlt_dataList1"
+    			style="min-height:100px;" autoFit="allColumn" id="" visibleRowNum="all" class="" defaultCellHeight="46" focusMode="none">
+    			<w2:caption style="" id="caption3" value="this is a grid caption."></w2:caption>
+    			<w2:header style="" id="header1">
+    				<w2:row style="" id="row1">
+    					<w2:column width="70" inputType="text" style="" id="column5" value="단납현장" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column4" value="납품처/현장" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column3" value="현장주소" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column2" value="단납문서" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column1" value="적용시작일" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column9" value="적용종료일" displayMode="label"></w2:column>
+    				</w2:row>
+    			</w2:header>
+    			<w2:gBody style="" id="gBody1">
+    				<w2:row style="" id="row2">
+    					<w2:column width="70" inputType="text" style="" id="col1" value="" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="col2" value="" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="col3" value="" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="col4" value="" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="col5" value="" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="col6" value="" displayMode="label"></w2:column>
+    				</w2:row>
+    			</w2:gBody>
+    		</w2:gridView>
+    	</xf:group>
+    	<w2:textbox class="title1 " id="" label="그리드 type-medium(height 50, font15)" style="margin-bottom:15px;" tagname="div"></w2:textbox>
+    	<xf:group class="type-medium" id="" style="margin-bottom:40px;">
+    		<w2:gridView autoFit="allColumn" checkAllType="false" class="" dataList="data:dlt_dataList1" defaultCellHeight="46"
+    			focusMode="none" id="" oddEvenColorDisplay="false" rowMouseOver="false" style="min-height:100px;" visibleRowNum="all">
+    			<w2:caption id="caption3" style="" value="this is a grid caption."></w2:caption>
+    			<w2:header id="header1" style="">
+    				<w2:row id="row1" style="">
+    					<w2:column displayMode="label" id="column5" inputType="text" style="" value="단납현장" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column4" inputType="text" style="" value="납품처/현장" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column3" inputType="text" style="" value="현장주소" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column2" inputType="text" style="" value="단납문서" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column1" inputType="text" style="" value="적용시작일" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column9" inputType="text" style="" value="적용종료일" width="70"></w2:column>
+    				</w2:row>
+    			</w2:header>
+    			<w2:gBody id="gBody1" style="">
+    				<w2:row id="row2" style="">
+    					<w2:column displayMode="label" id="col1" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col2" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col3" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col4" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col5" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col6" inputType="text" style="" value="" width="70"></w2:column>
+    				</w2:row>
+    			</w2:gBody>
+    		</w2:gridView>
+    	</xf:group>
+    	<w2:textbox class="title1 " id="" label="그리드 type-small (height 28, font 13)" style="margin-bottom:15px;" tagname="div"></w2:textbox>
+    	<xf:group class="type-small" id="" style="margin-bottom:40px;">
+    		<w2:gridView autoFit="allColumn" checkAllType="false" class="" dataList="data:dlt_dataList1" defaultCellHeight="46" id=""
+    			oddEvenColorDisplay="false" rowMouseOver="false" style="min-height:100px;" visibleRowNum="all" focusMode="none">
+    			<w2:caption id="caption3" style="" value="this is a grid caption."></w2:caption>
+    			<w2:header id="header1" style="">
+    				<w2:row id="row1" style="">
+    					<w2:column displayMode="label" id="column5" inputType="text" style="" value="단납현장" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column4" inputType="text" style="" value="납품처/현장" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column3" inputType="text" style="" value="현장주소" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column2" inputType="text" style="" value="단납문서" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column1" inputType="text" style="" value="적용시작일" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column9" inputType="text" style="" value="적용종료일" width="70"></w2:column>
+    				</w2:row>
+    			</w2:header>
+    			<w2:gBody id="gBody1" style="">
+    				<w2:row id="row2" style="">
+    					<w2:column displayMode="label" id="col1" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col2" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col3" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col4" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col5" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col6" inputType="text" style="" value="" width="70"></w2:column>
+    				</w2:row>
+    			</w2:gBody>
+    		</w2:gridView>
+    	</xf:group><w2:textbox class="title1 " id="" label="그리드 type-xsmall (height 22, font 12)" style="margin-bottom:15px;" tagname="div"></w2:textbox><xf:group class="type-xsmall" id="" style="margin-bottom:40px;">
+    		<w2:gridView autoFit="allColumn" checkAllType="false" class="" dataList="data:dlt_dataList1" defaultCellHeight="46" focusMode="none" id="" oddEvenColorDisplay="false" rowMouseOver="false" style="min-height:100px;" visibleRowNum="all">
+    			<w2:caption id="caption3" style="" value="this is a grid caption."></w2:caption>
+    			<w2:header id="header1" style="">
+    				<w2:row id="row1" style="">
+    					<w2:column displayMode="label" id="column5" inputType="text" style="" value="단납현장" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column4" inputType="text" style="" value="납품처/현장" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column3" inputType="text" style="" value="현장주소" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column2" inputType="text" style="" value="단납문서" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column1" inputType="text" style="" value="적용시작일" width="70"></w2:column>
+    					<w2:column displayMode="label" id="column9" inputType="text" style="" value="적용종료일" width="70"></w2:column>
+    				</w2:row>
+    			</w2:header>
+    			<w2:gBody id="gBody1" style="">
+    				<w2:row id="row2" style="">
+    					<w2:column displayMode="label" id="col1" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col2" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col3" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col4" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col5" inputType="text" style="" value="" width="70"></w2:column>
+    					<w2:column displayMode="label" id="col6" inputType="text" style="" value="" width="70"></w2:column>
+    				</w2:row>
+    			</w2:gBody>
+    		</w2:gridView>
+    	</xf:group>
+
+    	<w2:textbox class="title1 " id="" label="샘플" style="margin-bottom:15px;" tagname="div"></w2:textbox>
+    	<xf:group id="" class="table1" style="margin-bottom:40px;">
+    		<w2:gridView checkAllType="false" dataList="data:dlt_dataList21" style="width: 100%;min-height:100px;" id=""
+    			defaultCellHeight="46" visibleRowNum="10" autoFit="allColumn" autoFitMinWidth="40" rowMouseOver="false" contextMenu="false"
+    			ignoreCellClick="false" readOnly="false" rowNumRowMouseOverColor="false" focusMode="none" editModeEvent="onclick"
+    			sortEvent="onclick">
+    			<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    			<w2:header style="" id="header1">
+    				<w2:row style="" id="row1">
+    					<w2:column width="50" inputType="checkbox" style="" checkboxLabel="선택" id="column13" value="" displayMode="label"
+    						fixColumnWidth="true">
+    					</w2:column>
+    					<w2:column width="150" inputType="text" style="" minWidth="160" id="column12" value="배송유형" displayMode="label"></w2:column>
+    					<w2:column width="250" inputType="text" style="" minWidth="250" id="column11" value="배송주소" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column10" value="조건그룹" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column9" value="자제번호" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column8" value="자제내역" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column7" value="판매단가" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column6" value="판매금액" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column5" value="부가세" displayMode="label"></w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column4" value="합계금액" displayMode="label"></w2:column>
+    					<w2:column width="90" inputType="text" style="" id="column3" value="수량" displayMode="label" minWidth="90"
+    						fixColumnWidth="true">
+    					</w2:column>
+    					<w2:column width="120" viewType="icon" inputType="text" style="" minWidth="150" id="column2"
+    						viewTypeIconImage="true" value="출고요청일" displayMode="label">
+    					</w2:column>
+    					<w2:column width="70" inputType="text" style="" id="column1" value="출하약속일" displayMode="label"></w2:column>
+    				</w2:row>
+    			</w2:header>
+    			<w2:gBody style="" id="gBody1">
+    				<w2:row style="" id="row2">
+    					<w2:column width="70" inputType="checkbox" style="" checkboxLabel="선택" readOnly="false" id="col1" value=""
+    						displayMode="label">
+    					</w2:column>
+    					<w2:column width="150" inputType="textImage" style="" id="col2" value="" displayMode="label" blockSelect="false"
+    						minWidth="150" viewTypeIconImage="true" imageSrc="/cm/images/common/btn_change.svg" viewType="icon" imageWidth="64"
+    						imageClickFunction="scwin.gridView_imageClickFunc" readOnly="true">
+    					</w2:column>
+    					<w2:column width="250" inputType="textImage" style="" id="col3" value="" displayMode="label" blockSelect="false"
+    						minWidth="250" viewTypeIconImage="true" imageSrc="/cm/images/common/btn_change.svg" viewType="icon" imageWidth="64"
+    						imageClickFunction="scwin.gridView_imageClickFunc" readOnly="true">
+    					</w2:column>
+    					<w2:column width="70" inputType="" style="" readOnly="true" id="col4" value="" displayMode="label"
+    						blockSelect="false" viewType="icon">
+    					</w2:column>
+    					<w2:column width="70" inputType="" style="" readOnly="true" id="col5" value="" displayMode="label"
+    						blockSelect="false">
+    					</w2:column>
+    					<w2:column width="70" inputType="" style="" readOnly="true" id="col6" value="" displayMode="label"
+    						blockSelect="false">
+    					</w2:column>
+    					<w2:column width="70" inputType="" style="" readOnly="true" id="col7" value="" displayMode="label"
+    						blockSelect="false">
+    					</w2:column>
+    					<w2:column width="70" inputType="" style="" readOnly="true" id="col8" value="" displayMode="label"
+    						blockSelect="false">
+    					</w2:column>
+    					<w2:column width="70" inputType="" style="" readOnly="true" id="col9" value="" displayMode="label"
+    						blockSelect="false">
+    					</w2:column>
+    					<w2:column width="70" inputType="" style="" readOnly="true" id="col10" value="" displayMode="label"
+    						blockSelect="false">
+    					</w2:column>
+    					<w2:column inputType="spinner" style="" id="col11" value="" displayMode="value" blockSelect="true"
+    						editModeEvent="onclick" editModeEventIcon="onclick" viewType="icon" viewTypeIconImage="true">
+    					</w2:column>
+    					<w2:column editModeEvent="onclick" directOpen="true" readOnly="false" minWidth="120" displayMode="value"
+    						editModeEventIcon="onclick" fixColumnWidth="true" width="70" viewType="icon" inputType="calendar" style="" id="col12" value=""
+    						viewTypeIconImage="true" noDisabledOnReadOnly="true">
+    					</w2:column>
+    					<w2:column width="70" inputType="text" style="" readOnly="true" id="col13" value="" displayMode="label"></w2:column>
+    				</w2:row>
+    			</w2:gBody>
+    		</w2:gridView>
+
+    	</xf:group>
+    	<w2:textbox class="title1 " id="" label="페이징" style="margin-bottom:15px;" tagname="div"></w2:textbox>
+    	<xf:group class="paging" id="" style="">
+    		<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+    			disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:90px;"
+    			submenuSize="auto">
+    			<xf:choices>
+    				<xf:item>
+    					<xf:label><![CDATA[10]]></xf:label>
+    					<xf:value><![CDATA[]]></xf:value>
+    				</xf:item>
+    				<xf:item>
+    					<xf:label><![CDATA[20]]></xf:label>
+    					<xf:value><![CDATA[]]></xf:value>
+    				</xf:item>
+    				<xf:item>
+    					<xf:label><![CDATA[30]]></xf:label>
+    					<xf:value><![CDATA[]]></xf:value>
+    				</xf:item>
+    				<xf:item>
+    					<xf:label><![CDATA[40]]></xf:label>
+    					<xf:value><![CDATA[]]></xf:value>
+    				</xf:item>
+    			</xf:choices>
+    		</xf:select1>
+    		<w2:pageList class="wq_pglist" displayButtonType="display" displayFormat="#" ev:onchange="" ev:onclick="scwin.pgl_list_onclick"
+    			id="pgl_exam1" pageSize="10" pagingType="2" renderType="" style="">
+    		</w2:pageList>
+    	</xf:group>
+
+
+
+
+
+    	
+    	
+    </xf:group>
+	</body>
+</html>

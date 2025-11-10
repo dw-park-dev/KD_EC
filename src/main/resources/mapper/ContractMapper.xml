@@ -1,0 +1,1464 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.contract.mapper.ContractMapper">
+
+    <!-- 전자계약현황 - 부서 조회 -->
+    <select id="selectDept" resultType="DeptDto">
+    /*ContractMapper.selectDept */
+        SELECT DEPTCD AS deptCd
+        FROM T_COM_EMP WITH(NOLOCK)
+        WHERE ID = #{empNo}
+    </select>
+
+    <!-- 전자계약현황 - COUNT -->
+    <select id="selectContMstCnt" resultType="int">
+    /*ContractMapper.selectContMstCnt */
+        SELECT
+            COUNT(DISTINCT A.CONT_MSGNO) AS  totalCnt
+        FROM T_CONT_CONTMST A WITH(NOLOCK)
+        <include refid="contMstWhere"/>
+    </select>
+
+    <!-- 전자계약현황 - 조회 -->
+    <select id="selectContMst" resultType="ContractDto">
+    /*ContractMapper.selectContMst */
+        SELECT DISTINCT
+            A.CONT_MSGNO AS contMsgNo,
+            A.CONT_NO AS contNo,
+            A.CONT_STS AS contSts,
+            dbo.ufn_getUsgNm('AA', 'STSS', A.CONT_STS) AS contStsNm,
+            A.CONT_BIZ AS contBiz,
+            dbo.ufn_getUsgNm('AA', 'BIZC', A.CONT_BIZ) AS contBizNm,
+            A.CONT_KIND AS contKind,
+            dbo.ufn_getUsgNm('AA', 'KIND', A.CONT_KIND) AS contKindNm,
+            A.AUTO_RENEW_YN AS autoRenewYn,
+            A.AUTO_ALARM_KIND AS autoAlarmKind,
+            dbo.ufn_getUsgNm('AA', 'EXTD', A.AUTO_ALARM_KIND) AS autoAlarmKindNm,
+            A.CONT_SECRTY AS contSecrty,
+            dbo.ufn_getUsgNm('AA', 'SETY', A.CONT_SECRTY) AS contSecrtyNm,
+            A.CONT_SUBJECT AS contSubject,
+            A.CONT_ID AS contId,
+            dbo.ufn_getCompanyNm(A.CONT_ID) AS contIdNm,
+            A.CONT_BIZNO AS contBizNo,
+            A.CONT_ADDRESS AS contAddress,
+            A.CONT_REP AS contRep,
+            A.CONT_PERSON AS contPerson,
+            dbo.ufn_getEmpNm(A.CONT_PERSON) AS contPersonNm,
+            A.CONT_CURNT_PERSON AS contCurntPerson,
+            dbo.ufn_getEmpNm(A.CONT_CURNT_PERSON) AS contCurntPersonNm,
+            A.CONT_DEPT AS contDept,
+            dbo.ufn_getDeptNm(A.CONT_DEPT) AS contDeptNm,
+            A.CONT_DEPT_TEL AS contDeptTel,
+            A.CONT_CENTER_ID AS contCenterId,
+            CASE
+                WHEN LEFT(A.CONT_PARTNER_ID, 4) = '0000' THEN SUBSTRING(A.CONT_PARTNER_ID, 5, LEN(A.CONT_PARTNER_ID))
+                ELSE A.CONT_PARTNER_ID
+            END AS formatPartnerId,
+            A.CONT_PARTNER_ID AS contPartnerId,
+            A.CONT_PARTNER_NM AS contPartnerNm,
+            A.CONT_PARTNER_ADDR AS contPartnerAddr,
+            A.CONT_PARTNER_ZIP AS contPartnerZip,
+            A.CONT_PARTNER_REP AS contPartnerRep,
+            A.CONT_PARTNER_BIZNO AS contPartnerBizNo,
+            A.CONT_PARTNER_TEL AS contPartnerTel,
+            A.CONT_PARTNER_HP AS contPartnerHp,
+            A.CONT_PARTNER_FAX AS contPartnerFax,
+            A.CONT_PARTNER_BIZNM AS contPartnerBizNm,
+            A.CONT_DAY AS contDay,
+            A.CONT_FROM_DAY AS contFromDay,
+            A.CONT_TO_DAY AS contToDay,
+            CONVERT(VARCHAR(10), CAST(A.CONT_DAY AS DATE), 23) AS formatContDay,
+            CONVERT(VARCHAR(10), CAST(A.CONT_FROM_DAY AS DATE), 23) AS formatContFromDay,
+            CONVERT(VARCHAR(10), CAST(A.CONT_TO_DAY AS DATE), 23) AS formatContToDay,
+            A.SIGNKEY_KD AS signkeyKd,
+            A.SIGN_KD_EMP AS signKdEmp,
+            dbo.ufn_getEmpNm(A.SIGN_KD_EMP) AS signKdEmpNm,
+            A.SIGNKEY_PARTNER AS signkeyPartner,
+            A.SIGN_PARTNER AS signPartner,
+            A.SIGN_PARTNER_DATE AS signPartnerDate,
+            CONVERT(VARCHAR(19), A.SIGN_PARTNER_DATE, 120) AS formatSignPartnerDate,
+            A.REMARK AS remark,
+            A.DELETEYN AS deleteYn,
+            A.UPDATE_ID AS updateId,
+            dbo.ufn_getEmpNm(A.UPDATE_ID) AS updateIdNm,
+            A.UPDATE_DATE AS updateDate,
+            CONVERT(VARCHAR(19), A.UPDATE_DATE, 120) AS formatUpdateDate,
+            A.CREATE_ID AS createId,
+            dbo.ufn_getEmpNm(A.CREATE_ID) AS createIdNm,
+            A.CREATEDATE AS createDate,
+            CONVERT(VARCHAR(19), A.CREATEDATE, 120) AS formatCreateDate,
+            A.DOCU_YN AS docuYn,
+            A.CONT_DEPT AS contDept
+        FROM T_CONT_CONTMST A WITH(NOLOCK)
+        <include refid="contMstWhere"/>
+        ORDER BY A.CONT_MSGNO DESC
+
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <sql id="contMstWhere">
+        <where>
+            <if test="contMsgNo != null and contMsgNo != ''">
+                AND A.CONT_MSGNO LIKE '%' + #{contMsgNo} + '%'
+            </if>
+            <if test="contNo != null and contNo != ''">
+                AND A.CONT_NO LIKE '%' + #{contNo} + '%'
+            </if>
+            <if test="contSts != null and contSts != ''">
+                AND A.CONT_STS LIKE '%' + #{contSts} + '%'
+            </if>
+            <if test="contKind != null and contKind != ''">
+                AND A.CONT_KIND LIKE '%' + #{contKind} + '%'
+            </if>
+            <if test="contBiz != null and contBiz != ''">
+                AND A.CONT_BIZ LIKE '%' + #{contBiz} + '%'
+            </if>
+            <if test="contSubject != null and contSubject != ''">
+                AND A.CONT_SUBJECT LIKE '%' + #{contSubject} + '%'
+            </if>
+            <if test="contPerson != null and contPerson != ''">
+                AND A.CONT_CURNT_PERSON LIKE '%' + #{contPerson} + '%'
+            </if>
+            <if test="contPartnerId != null and contPartnerId != ''">
+                AND A.CONT_PARTNER_ID LIKE '%' + #{contPartnerId} + '%'
+            </if>
+            <if test="contDept != null and contDept != ''">
+                AND A.CONT_DEPT LIKE '%' + #{contDept} + '%'
+            </if>
+            <if test="contFromDay != null and contToDay != null and contFromDay != '' and contToDay != ''">
+                AND (
+                (A.CONT_FROM_DAY <![CDATA[ <= ]]> #{contFromDay} AND A.CONT_TO_DAY <![CDATA[ >= ]]> #{contToDay})
+                OR (A.CONT_FROM_DAY <![CDATA[ >= ]]> #{contFromDay} AND A.CONT_FROM_DAY <![CDATA[ <= ]]> #{contToDay})
+                OR (A.CONT_TO_DAY <![CDATA[ >= ]]> #{contFromDay} AND A.CONT_TO_DAY <![CDATA[ <= ]]> #{contToDay})
+                OR (A.CONT_FROM_DAY <![CDATA[ >= ]]> #{contFromDay} AND A.CONT_TO_DAY <![CDATA[ <= ]]> #{contToDay})
+                )
+            </if>
+            <choose>
+                <when test="contExpDay != null and contExpDay != ''">
+                    AND A.CONT_TO_DAY = #{contExpDay}
+                    AND A.CONT_STS NOT IN ('A', 'Z', 'F', 'G')
+                    AND (
+                        A.CONT_CURNT_PERSON = #{empNo}
+                        OR dbo.ufn_getAuthDept(A.CONT_MSGNO, #{deptCd}) = 'Y'
+                    )
+                </when>
+                <otherwise>
+                    AND (
+                        <!--A.CONT_SECRTY = 'A'-->
+                        A.CONT_CURNT_PERSON = #{empNo}
+                        OR A.CONT_PERSON = #{empNo}
+                        OR dbo.ufn_getAuthDept(A.CONT_MSGNO, #{deptCd}) = 'Y'
+                        OR dbo.ufn_getAuth('AA', 'AUTH', '2', #{empNo}) = 'Y'
+                        OR dbo.ufn_getRefEmp(A.CONT_MSGNO, #{empNo}) = 'Y'
+                        OR dbo.ufn_getRefDept(A.CONT_MSGNO, #{deptCd}) = 'Y'
+                    )
+                </otherwise>
+            </choose>
+        </where>
+    </sql>
+
+    <!-- 전자계약현황 - 파일 조회 -->
+    <select id="selectContFileList" resultType="FileDto">
+        /*ContractMapper.selectContFileList */
+        SELECT
+            FNAME AS fname,
+            CREATEDATE AS createDate,
+            PSNR AS psnr,
+            FLOC AS floc,
+            CHECKYN AS checkYn
+        FROM T_COM_FILEUPLOAD
+        WHERE CLSFCT1 = #{contMsgNo}
+        AND CLASS = 'AA'
+        AND DELETE_YN != 'Y'
+    </select>
+	
+	<!-- 전자계약현황 - 자동연장이력 조회 -->
+    <select id="selectContExtend" resultType="ContExtendDto">
+        /*ContractMapper.selectContExtend */
+        SELECT
+            CONT_MSGNO AS contMsgNo,
+            PSNR AS psnr,
+            CONT_FROM_DAY AS contFromDay,
+            CONT_TO_DAY AS contToDay,
+            CREATEDATE AS createDate
+        FROM T_CONT_CONTEXTENT
+        WHERE  CONT_MSGNO = #{contMsgNo}
+    </select>
+
+    <!-- 전자계약현황 - 조회(엑셀다운로드용) -->
+    <select id="selectContMstForExcel" resultType="ContractDto">
+    /*ContractMapper.selectContMstForExcel */
+        SELECT DISTINCT
+            A.CONT_MSGNO AS contMsgNo,
+            A.CONT_NO AS contNo,
+            A.CONT_STS AS contSts,
+            dbo.ufn_getUsgNm('AA', 'STSS', A.CONT_STS) AS contStsNm,
+            A.CONT_BIZ AS contBiz,
+            dbo.ufn_getUsgNm('AA', 'BIZC', A.CONT_BIZ) AS contBizNm,
+            A.CONT_KIND AS contKind,
+            dbo.ufn_getUsgNm('AA', 'KIND', A.CONT_KIND) AS contKindNm,
+            A.AUTO_RENEW_YN AS autoRenewYn,
+            A.AUTO_ALARM_KIND AS autoAlarmKind,
+            dbo.ufn_getUsgNm('AA', 'EXTD', A.AUTO_ALARM_KIND) AS autoAlarmKindNm,
+            A.CONT_SECRTY AS contSecrty,
+            dbo.ufn_getUsgNm('AA', 'SETY', A.CONT_SECRTY) AS contSecrtyNm,
+            A.CONT_SUBJECT AS contSubject,
+            A.CONT_ID AS contId,
+            dbo.ufn_getCompanyNm(A.CONT_ID) AS contIdNm,
+            A.CONT_BIZNO AS contBizNo,
+            A.CONT_ADDRESS AS contAddress,
+            A.CONT_REP AS contRep,
+            A.CONT_PERSON AS contPerson,
+            dbo.ufn_getEmpNm(A.CONT_PERSON) AS contPersonNm,
+            A.CONT_CURNT_PERSON AS contCurntPerson,
+            dbo.ufn_getEmpNm(A.CONT_CURNT_PERSON) AS contCurntPersonNm,
+            A.CONT_DEPT AS contDept,
+            dbo.ufn_getDeptNm(A.CONT_DEPT) AS contDeptNm,
+            A.CONT_DEPT_TEL AS contDeptTel,
+            A.CONT_CENTER_ID AS contCenterId,
+            CASE
+                WHEN LEFT(A.CONT_PARTNER_ID, 4) = '0000' THEN SUBSTRING(A.CONT_PARTNER_ID, 5, LEN(A.CONT_PARTNER_ID))
+                ELSE A.CONT_PARTNER_ID
+            END AS formatPartnerId,
+            A.CONT_PARTNER_ID AS contPartnerId,
+            A.CONT_PARTNER_NM AS contPartnerNm,
+            A.CONT_PARTNER_ADDR AS contPartnerAddr,
+            A.CONT_PARTNER_ZIP AS contPartnerZip,
+            A.CONT_PARTNER_REP AS contPartnerRep,
+            A.CONT_PARTNER_BIZNO AS contPartnerBizNo,
+            A.CONT_PARTNER_TEL AS contPartnerTel,
+            A.CONT_PARTNER_HP AS contPartnerHp,
+            A.CONT_PARTNER_FAX AS contPartnerFax,
+            A.CONT_PARTNER_BIZNM AS contPartnerBizNm,
+            A.CONT_DAY AS contDay,
+            A.CONT_FROM_DAY AS contFromDay,
+            A.CONT_TO_DAY AS contToDay,
+            CONVERT(VARCHAR(10), CAST(A.CONT_DAY AS DATE), 23) AS formatContDay,
+            CONVERT(VARCHAR(10), CAST(A.CONT_FROM_DAY AS DATE), 23) AS formatContFromDay,
+            CONVERT(VARCHAR(10), CAST(A.CONT_TO_DAY AS DATE), 23) AS formatContToDay,
+            A.SIGNKEY_KD AS signkeyKd,
+            A.SIGN_KD_EMP AS signKdEmp,
+            dbo.ufn_getEmpNm(A.SIGN_KD_EMP) AS signKdEmpNm,
+            A.SIGNKEY_PARTNER AS signkeyPartner,
+            A.SIGN_PARTNER AS signPartner,
+            A.SIGN_PARTNER_DATE AS signPartnerDate,
+            CONVERT(VARCHAR(19), A.SIGN_PARTNER_DATE, 120) AS formatSignPartnerDate,
+            A.REMARK AS remark,
+            A.DELETEYN AS deleteYn,
+            A.UPDATE_ID AS updateId,
+            dbo.ufn_getEmpNm(A.UPDATE_ID) AS updateIdNm,
+            A.UPDATE_DATE AS updateDate,
+            CONVERT(VARCHAR(19), A.UPDATE_DATE, 120) AS formatUpdateDate,
+            A.CREATE_ID AS createId,
+            dbo.ufn_getEmpNm(A.CREATE_ID) AS createIdNm,
+            A.CREATEDATE AS createDate,
+            CONVERT(VARCHAR(19), A.CREATEDATE, 120) AS formatCreateDate,
+            A.DOCU_YN AS docuYn,
+            A.CONT_DEPT AS contDept
+        FROM T_CONT_CONTMST A WITH(NOLOCK)
+        <include refid="contMstWhere"/>
+        ORDER BY A.CONT_MSGNO DESC
+    </select>
+
+    <!-- 전자계약체결 및 등록 - 새문서 -->
+    <select id="selectContMsgNo" parameterType="String" resultType="ContractDto">
+    /*ContractMapper.selectContMsgNo */
+        SELECT
+            C.CONT_MSGNO AS contMsgNo,
+            C.CONT_STS AS contSts,
+            C.CONT_CURNT_PERSON AS contCurntPerson,
+            E.EMAIL
+        FROM T_CONT_CONTMST C
+        LEFT OUTER JOIN T_COM_EMP E ON E.ID = C.CONT_CURNT_PERSON
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </select>
+
+    <!-- 전자계약 체결 및 등록 - 수정 권한 조회 -->
+    <select id="selectEditAuth" resultType="ContractAuthDto">
+        /*ContractMapper.selectEditAuth */
+        SELECT
+            CONT_STS AS contSts,
+            CONT_BIZ AS contBiz,
+            CONT_DEPT AS contDept,
+            DOCU_YN AS docuYn,
+            CONT_CURNT_PERSON AS contCurntPerson,
+            dbo.ufn_getAuth('AA', 'CFRM', '2', #{empNo}) AS confirmYn,
+            dbo.ufn_getRefDeptAuth('AA','DEPT', #{deptCd}) AS refDeptSaveYn
+        FROM T_CONT_CONTMST WITH(NOLOCK)
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </select>
+
+    <!-- 전자계약체결 및 등록 - 전자계약 상세 조회 -->
+    <select id="selectContMstDtl" resultType="ContractDto">
+        /*ContractMapper.selectContMstDtl */
+        SELECT
+            A.CONT_MSGNO AS contMsgNo,
+            A.CONT_NO AS contNo,
+            A.CONT_STS AS contSts,
+            dbo.ufn_getUsgNm('AA', 'STSS', A.CONT_STS) AS contStsNm,
+            A.CONT_BIZ AS contBiz,
+            dbo.ufn_getUsgNm('AA', 'BIZC', A.CONT_BIZ) AS contBizNm,
+            A.CONT_KIND AS contKind,
+            dbo.ufn_getUsgNm('AA', 'KIND', A.CONT_KIND) AS contKindNm,
+            A.AUTO_RENEW_YN AS autoRenewYn,
+            A.AUTO_ALARM_KIND AS autoAlarmKind,
+            dbo.ufn_getUsgNm('AA', 'EXTD', A.AUTO_ALARM_KIND) AS autoAlarmKindNm,
+            A.CONT_SECRTY AS contSecrty,
+            dbo.ufn_getUsgNm('AA', 'SETY', A.CONT_SECRTY) AS contSecrtyNm,
+            A.CONT_SUBJECT AS contSubject,
+            A.CONT_ID AS contId,
+            dbo.ufn_getCompanyNm(A.CONT_ID) AS contIdNm,
+            A.CONT_BIZNO AS contBizNo,
+            A.CONT_ADDRESS AS contAddress,
+            A.CONT_REP AS contRep,
+            A.CONT_PERSON AS contPerson,
+            dbo.ufn_getEmpNm(A.CONT_PERSON) AS contPersonNm,
+            A.CONT_CURNT_PERSON AS contCurntPerson,
+            dbo.ufn_getEmpNm(A.CONT_CURNT_PERSON) AS contCurntPersonNm,
+            A.CONT_DEPT AS contDept,
+            dbo.ufn_getDeptNm(A.CONT_DEPT) AS contDeptNm,
+            A.CONT_DEPT_TEL AS contDeptTel,
+            A.CONT_CENTER_ID AS contCenterId,
+            A.CONT_PARTNER_ID AS contPartnerId,
+            CASE
+                WHEN LEFT(A.CONT_PARTNER_ID, 4) = '0000' THEN SUBSTRING(A.CONT_PARTNER_ID, 5, LEN(A.CONT_PARTNER_ID))
+                ELSE A.CONT_PARTNER_ID
+            END AS formatPartnerId,
+            A.CONT_PARTNER_NM AS contPartnerNm,
+            A.CONT_PARTNER_ADDR AS contPartnerAddr,
+            A.CONT_PARTNER_ZIP AS contPartnerZip,
+            A.CONT_PARTNER_REP AS contPartnerRep,
+            A.CONT_PARTNER_BIZNO AS contPartnerBizNo,
+            A.CONT_PARTNER_TEL AS contPartnerTel,
+            A.CONT_PARTNER_HP AS contPartnerHp,
+            A.CONT_PARTNER_FAX AS contPartnerFax,
+            A.CONT_PARTNER_BIZNM AS contPartnerBizNm,
+            A.CONT_DAY AS contDay,
+            A.CONT_FROM_DAY AS contFromDay,
+            A.CONT_TO_DAY AS contToDay,
+            A.SIGNKEY_KD AS signkeyKd,
+            A.SIGN_KD_EMP AS signKdEmp,
+            dbo.ufn_getEmpNm(A.SIGN_KD_EMP) AS signKdEmpNm,
+            A.SIGNKEY_PARTNER AS signkeyPartner,
+            A.SIGN_PARTNER AS signPartner,
+            A.SIGN_PARTNER_DATE AS signPartnerDate,
+            CONVERT(VARCHAR(19), A.SIGN_PARTNER_DATE, 120) AS formatSignPartnerDate,
+            A.REMARK AS remark,
+            A.DELETEYN AS deleteYn,
+            A.UPDATE_ID AS updateId,
+            dbo.ufn_getEmpNm(A.UPDATE_ID) AS updateIdNm,
+            A.UPDATE_DATE AS updateDate,
+            CONVERT(VARCHAR(19), A.UPDATE_DATE, 120) AS formatUpdateDate,
+            A.CREATE_ID AS createId,
+            dbo.ufn_getEmpNm(A.CREATE_ID) AS createIdNm,
+            A.CREATEDATE AS createdate,
+            CONVERT(VARCHAR(19), A.CREATEDATE, 120) AS formatCreateDate,
+            A.DOCU_YN AS docuYn,
+            A.CONT_DEPT AS contDept,
+            FORMAT(CAST(A.CONT_FROM_DAY AS DATE), 'yyyy년 MM월 dd일') AS formatContFromDay,
+            FORMAT(CAST(A.CONT_TO_DAY AS DATE), 'yyyy년 MM월 dd일') AS formatContToDay,
+            C.COMPANY_NM AS companyNm,
+            CASE
+                WHEN A.CONT_STS IN ('B', 'C', 'D') THEN '(직인생략)'
+                ELSE ' '
+            END AS contKdOk,
+            CASE
+                WHEN A.CONT_STS IN ('C', 'D') THEN '(직인생략)'
+                ELSE ' '
+            END AS contPartnerOk
+        FROM T_CONT_CONTMST A
+        LEFT JOIN T_COM_COMPANY C ON C.COMPANY_ID = A.CONT_ID
+        WHERE A.CONT_MSGNO = #{contMsgNo}
+    </select>
+
+    <!-- 전자계약체결 및 등록 - 전자계약 참조부서 조회 -->
+    <select id="selectContRefDeptList" resultType="ContRefDeptDto">
+        /*ContractMapper.selectContRefDeptList */
+        SELECT
+            CD.CONT_MSGNO,
+            CD.DEPTCD,
+            CD.DELYN,
+            D.DEPTNM
+        FROM T_CONT_REFDEPT CD
+        LEFT JOIN T_COM_DEPT D ON D.DEPTCD = CD.DEPTCD
+        WHERE CONT_MSGNO = #{contMsgNo}
+            AND CD.DELYN != 'Y'
+    </select>
+
+    <!-- 전자계약체결 및 등록 - 전자계약 참조사원 조회 -->
+    <select id="selectContRefEmpList" resultType="ContRefEmpDto">
+        /*ContractMapper.selectContRefEmpList */
+        SELECT
+            TCR.CONT_MSGNO,
+            TCR.ID,
+            TCR.DELYN,
+            TCR.CREATEDATE,
+            TCE.NAME,
+            TCD.DEPTCD,
+            TCD.DEPTNM
+        FROM T_CONT_REFEMP TCR
+        LEFT OUTER JOIN T_COM_EMP TCE ON TCE.ID = TCR.ID
+        LEFT OUTER JOIN T_COM_DEPT TCD ON TCD.DEPTCD = TCE.DEPTCD
+        WHERE CONT_MSGNO = #{contMsgNo}
+            AND TCR.DELYN != 'Y'
+    </select>
+
+    <!-- 전자계약 체결 및 등록 - 저장 -->
+    <insert id="insertContMst">
+    /*ContractMapper.insertContMst */
+        INSERT INTO T_CONT_CONTMST (
+            CONT_MSGNO,
+            CONT_NO,
+            CONT_STS,
+            CONT_BIZ,
+            CONT_KIND,
+            AUTO_RENEW_YN,
+            AUTO_ALARM_KIND,
+            CONT_SECRTY,
+            CONT_SUBJECT,
+            CONT_ID,
+            CONT_BIZNO,
+            CONT_ADDRESS,
+            CONT_REP,
+            CONT_PERSON,
+            CONT_DEPT,
+            CONT_DEPT_TEL,
+            CONT_CURNT_PERSON,
+            CONT_CENTER_ID,
+            CONT_PARTNER_ID,
+            CONT_PARTNER_NM,
+            CONT_PARTNER_ADDR,
+            CONT_PARTNER_ZIP,
+            CONT_PARTNER_REP,
+            CONT_PARTNER_BIZNO,
+            CONT_PARTNER_TEL,
+            CONT_PARTNER_HP,
+            CONT_PARTNER_FAX,
+            CONT_PARTNER_BIZNM,
+            CONT_DAY,
+            CONT_FROM_DAY,
+            CONT_TO_DAY,
+            SIGNKEY_KD,
+            SIGN_KD_EMP,
+            SIGNKEY_PARTNER,
+            SIGN_PARTNER,
+            SIGN_PARTNER_DATE,
+            SIGNKEY_CNCL_KD,
+            SIGN_KD_CNCL_EMP,
+            SIGN_KD_CNCL_DATE,
+            SIGNKEY_CNCL_PARTNER,
+            SIGN_CNCL_PARTNER,
+            SIGN_CNCL_PTNR_DATE,
+            REMARK,
+            DELETEYN,
+            UPDATE_ID,
+            UPDATE_DATE,
+            CREATE_ID,
+            CREATEDATE,
+            DOCU_YN
+        ) VALUES (
+            #{contMsgNo},
+            #{contNo},
+            #{contSts},
+            #{contBiz},
+            #{contKind},
+            #{autoRenewYn},
+            #{autoAlarmKind},
+            #{contSecrty},
+            #{contSubject},
+            #{contId},
+            #{contBizNo},
+            #{contAddress},
+            #{contRep},
+            #{contPerson},
+            #{contDept},
+            #{contDeptTel},
+            #{contCurntPerson},
+            #{contCenterId},
+            #{contPartnerId},
+            #{contPartnerNm},
+            #{contPartnerAddr},
+            #{contPartnerZip},
+            #{contPartnerRep},
+            #{contPartnerBizNo},
+            #{contPartnerTel},
+            #{contPartnerHp},
+            #{contPartnerFax},
+            #{contPartnerBizNm},
+            #{contDay},
+            #{contFromDay},
+            #{contToDay},
+            #{signkeyKd},
+            #{signKdEmp},
+            #{signkeyPartner},
+            #{signPartner},
+            NULL,
+            #{signkeyCnclKd},
+            #{signKdCnclEmp},
+            NULL,
+            #{signkeyCnclPartner},
+            #{signCnclPartner},
+            NULL,
+            #{remark},
+            #{deleteYn},
+            #{empNo},
+            GETDATE(),
+            #{empNo},
+            GETDATE(),
+            #{docuYn}
+        )
+    </insert>
+
+    <!-- 전자계약 체결 및 등록 - 수정 -->
+    <update id="updateContMst">
+    /*ContractMapper.updateContMst */
+        UPDATE T_CONT_CONTMST
+        SET
+            CONT_NO = #{contNo},
+            CONT_STS = #{contSts},
+            CONT_BIZ = #{contBiz},
+            CONT_KIND = #{contKind},
+            AUTO_RENEW_YN = #{autoRenewYn},
+            AUTO_ALARM_KIND = #{autoAlarmKind},
+            CONT_SECRTY = #{contSecrty},
+            CONT_SUBJECT = #{contSubject},
+            CONT_ID = #{contId},
+            CONT_BIZNO = #{contBizNo},
+            CONT_ADDRESS = #{contAddress},
+            CONT_REP = #{contRep},
+            CONT_PERSON = #{contPerson},
+            CONT_DEPT = #{contDept},
+            CONT_DEPT_TEL = #{contDeptTel},
+            CONT_CURNT_PERSON = #{contCurntPerson},
+            CONT_CENTER_ID = #{contCenterId},
+            CONT_PARTNER_ID = #{contPartnerId},
+            CONT_PARTNER_NM = #{contPartnerNm},
+            CONT_PARTNER_ADDR = #{contPartnerAddr},
+            CONT_PARTNER_ZIP = #{contPartnerZip},
+            CONT_PARTNER_REP = #{contPartnerRep},
+            CONT_PARTNER_BIZNO = #{contPartnerBizNo},
+            CONT_PARTNER_TEL = #{contPartnerTel},
+            CONT_PARTNER_HP = #{contPartnerHp},
+            CONT_PARTNER_FAX = #{contPartnerFax},
+            CONT_PARTNER_BIZNM = #{contPartnerBizNm},
+            CONT_DAY = #{contDay},
+            CONT_FROM_DAY = #{contFromDay},
+            CONT_TO_DAY = #{contToDay},
+            SIGNKEY_KD = #{signkeyKd},
+            SIGN_KD_EMP = #{signKdEmp},
+            SIGNKEY_PARTNER = #{signkeyPartner},
+            SIGN_PARTNER = #{signPartner},
+            SIGN_PARTNER_DATE = #{signPartnerDate},
+            SIGNKEY_CNCL_KD = #{signkeyCnclKd},
+            SIGN_KD_CNCL_EMP = #{signKdCnclEmp},
+            SIGN_KD_CNCL_DATE = #{signKdCnclDate},
+            SIGNKEY_CNCL_PARTNER = #{signkeyCnclPartner},
+            SIGN_CNCL_PARTNER = #{signCnclPartner},
+            SIGN_CNCL_PTNR_DATE = #{signCnclPtnrDate},
+            REMARK = #{remark},
+            DELETEYN = #{deleteYn},
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = #{updateDate},
+            CREATE_ID = #{empNo},
+            CREATEDATE = #{createDate},
+            DOCU_YN = #{docuYn}
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 삭제/취소 -->
+    <update id="deleteContMst">
+        UPDATE T_CONT_CONTMST
+        SET
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE(),
+            <choose>
+                <when test='contSts.equals("A")'> <!-- 작성중 -->
+                    DELETEYN = 'Y',
+                    CONT_STS = 'Z'
+                </when>
+                <when test='contSts.equals("B")'> <!-- 경동 확인 -->
+                    CONT_STS = 'A'
+                </when>
+                <when test='contSts.equals("H")'> <!-- 법무팀 점검 -->
+                    CONT_STS = 'A',
+                    REMARK = #{remark}
+                </when>
+                <otherwise>
+                    CONT_STS = CONT_STS
+                </otherwise>
+            </choose>
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+
+    <!-- 전자계약체결 및 등록 - 법무팀 체크 -->
+    <select id="selectLegalChecker" resultType="LegalCheckerDto">
+        /*ContractMapper.selectLegalChecker */
+        SELECT
+            C.CD AS empNo,
+            C.CDNAME AS name,
+            E.EMAIL AS email
+        FROM T_COM_COMCODE C
+        LEFT JOIN T_COM_EMP E ON E.ID = C.CD
+        WHERE C.BSPCD = #{bspCd}
+            AND C.CD_IND != CD
+            AND C.CD_IND = #{cdInd}
+            AND C.CD = #{empNo}
+            AND C.USEYN = 'Y'
+            AND C.DELYN = 'N'
+    </select>
+
+    <!-- 전자계약 체결 및 등록 - 공인인증/계약해지 : 공인인증키 조회 -->
+    <select id="selectKDSignKey" resultType="SignKeyDto">
+        /*ContractMapper.selectKDSignKey */
+        SELECT
+            COMPANY_ID AS companyId,
+            PSNR AS psnr,
+            SIGNKEY_KD AS signKeyKd,
+            CREATE_ID AS createId,
+            CREATEDATE AS createDate
+        FROM T_KD_SIGN
+        WHERE CREATE_ID = #{empNo}
+            AND USE_YN = 'Y'
+            AND DEL_YN = 'N'
+    </select>
+
+    <!-- 전자계약 체결 및 등록(협력사) - 공인인증 : 공인인증키 조회 -->
+    <select id="selectPartnerSignKey" resultType="SignKeyDto">
+        /*ContractMapper.selectPartnerSignKey */
+        SELECT
+            CONT_PARTNER_ID AS contPartnerId,
+            CASE
+                WHEN LEFT(CONT_PARTNER_ID, 4) = '0000' THEN SUBSTRING(CONT_PARTNER_ID, 5, LEN(CONT_PARTNER_ID))
+                ELSE CONT_PARTNER_ID
+            END AS formatPartnerId,
+            CONT_BIZ AS contBiz,
+            PSNR AS psnr,
+            SIGNKEY_KD AS signKeyKd,
+            CREATE_ID AS createId,
+            CREATEDATE AS createDate
+        FROM T_PARTNER_SIGN
+        WHERE CONT_PARTNER_ID = #{contPartnerId}
+            AND CONT_BIZ = #{contBiz}
+            AND USE_YN = 'Y'
+            AND DEL_YN = 'N'
+    </select>
+
+    <!-- 전자계약 체결 및 등록 - 공인인증 -->
+    <update id="updateCertContMst">
+        /*ContractMapper.updateCertContMst */
+        UPDATE T_CONT_CONTMST
+        SET
+        <choose>
+            <when test='"Y".equals(partnerYn)'> <!-- 협력사공인인증일때 -->
+                CONT_STS = 'C',
+                SIGNKEY_PARTNER = #{signkeyPartner},
+                SIGN_PARTNER = #{contPartnerId},
+                SIGN_PARTNER_DATE = GETDATE()
+            </when>
+            <otherwise>
+                CONT_STS = 'B',
+                SIGNKEY_KD = #{signkeyKd},
+                SIGN_KD_EMP = #{empNo},
+                SIGN_KD_DATE = GETDATE(),
+                UPDATE_ID = #{empNo},
+                UPDATE_DATE = GETDATE()
+            </otherwise>
+        </choose>
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 계약완료 -->
+    <update id="updateCompleteContMst">
+        /*ContractMapper.updateCompleteContMst */
+        UPDATE T_CONT_CONTMST
+        SET
+            CONT_STS = 'D',
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 계약해지 -->
+    <update id="updateCancelContMst">
+        /*ContractMapper.updateCancelContMst */
+        UPDATE T_CONT_CONTMST
+        SET
+        <choose>
+            <when test='"Y".equals(partnerYn)'> <!-- 협력사공인인증일때 -->
+                CONT_STS = 'G',
+                SIGNKEY_PARTNER = #{signkeyCnclPartner},
+                SIGN_PARTNER = #{contPartnerId},
+                SIGN_PARTNER_DATE = GETDATE()
+            </when>
+            <otherwise>
+                CONT_STS = 'E',
+                SIGNKEY_CNCL_KD = #{signkeyKd},
+                SIGN_KD_CNCL_EMP = #{empNo},
+                SIGN_KD_CNCL_DATE = GETDATE(),
+                UPDATE_ID = #{empNo},
+                UPDATE_DATE = GETDATE()
+            </otherwise>
+        </choose>
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 연장/담당 -->
+    <update id="updateExtendAndEmpMst">
+        /*ContractMapper.updateExtendAndEmpMst */
+        UPDATE T_CONT_CONTMST
+        SET
+            AUTO_RENEW_YN = #{autoRenewYn},
+            AUTO_ALARM_KIND = #{autoAlarmKind},
+            CONT_DEPT = #{contDept},
+            CONT_CURNT_PERSON = #{contCurntPerson},
+            UPDATE_ID = #{empNo},
+            UPDATE_DATE = GETDATE()
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 참조부서 저장 -->
+    <update id="mergeRefDept">
+        /*ContractMapper.mergeRefDept */
+        MERGE INTO T_CONT_REFDEPT AS A
+            USING (
+                SELECT
+                    #{contMsgNo} AS CONT_MSGNO,
+                    #{deptCd} AS DEPTCD
+            ) AS B
+            ON
+                A.CONT_MSGNO = B.CONT_MSGNO
+                AND A.DEPTCD = B.DEPTCD
+        WHEN MATCHED THEN
+            UPDATE SET
+                DELYN = 'N'
+        WHEN NOT MATCHED THEN
+			INSERT (CONT_MSGNO, DEPTCD, DELYN, CREATEDATE)
+			VALUES (B.CONT_MSGNO, B.DEPTCD, 'N', GETDATE())
+        ;
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 참조부서 삭제 -->
+    <update id="deleteRefDept">
+        /*ContractMapper.deleteRefDept */
+        UPDATE T_CONT_REFDEPT
+        SET
+            DELYN = 'Y'
+        WHERE CONT_MSGNO = #{contMsgNo}
+            AND DEPTCD = #{deptCd}
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 참조사원 저장 -->
+    <update id="mergeRefEmp">
+        /*ContractMapper.updateRefEmp */
+        MERGE INTO T_CONT_REFEMP AS A
+            USING (
+                SELECT
+                    #{contMsgNo} AS CONT_MSGNO,
+                    #{id} AS ID
+            ) AS B
+            ON
+                A.CONT_MSGNO = B.CONT_MSGNO
+                AND A.ID = B.ID
+        WHEN MATCHED THEN
+            UPDATE SET
+                DELYN = 'N'
+        WHEN NOT MATCHED THEN
+			INSERT (CONT_MSGNO, ID, DELYN, CREATEDATE)
+			VALUES (B.CONT_MSGNO, B.ID, 'N', GETDATE())
+        ;
+    </update>
+
+    <!-- 전자계약 체결 및 등록 - 참조 수정 -->
+    <update id="deleteRefEmp">
+        /*ContractMapper.deleteRefEmp */
+        UPDATE T_CONT_REFEMP
+        SET
+            DELYN = 'Y'
+        WHERE CONT_MSGNO = #{contMsgNo}
+            AND ID = #{id}
+    </update>
+
+    <!-- 전자계약 체결 현황 - COUNT -->
+    <select id="selectContSignCnt" resultType="int">
+        /*ContractMapper.selectContSignCnt */
+        SELECT
+            COUNT(*) AS totalCnt
+        FROM dbo.T_COM_PARTNERINFO AS A WITH(NOLOCK)
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1100 WITH(NOLOCK) ON LFB1_1100.PARTNER_ID = A.PARTNER_ID AND LFB1_1100.COMPANY_ID = '1100'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1100.PARTNER_CLASS = #{contBiz}
+        </if>
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1300 WITH(NOLOCK) ON LFB1_1300.PARTNER_ID = A.PARTNER_ID AND LFB1_1300.COMPANY_ID = '1300'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1300.PARTNER_CLASS = #{contBiz}
+        </if>
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1400 WITH(NOLOCK) ON LFB1_1400.PARTNER_ID = A.PARTNER_ID AND LFB1_1400.COMPANY_ID = '1400'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1400.PARTNER_CLASS = #{contBiz}
+        </if>
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1250 WITH(NOLOCK) ON LFB1_1250.PARTNER_ID = A.PARTNER_ID AND LFB1_1250.COMPANY_ID = '1250'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1250.PARTNER_CLASS = #{contBiz}
+        </if>
+        <include refid="contractSignWhere"/>
+
+    </select>
+
+    <!-- 전자계약 체결 현황 - 조회 -->
+    <select id="selectContSignList" resultType="ContractSignDto">
+    /*ContractMapper.selectContractSignList */
+        SELECT
+            A.PARTNER_ID      AS partnerId,
+            CASE
+                WHEN LEFT(A.PARTNER_ID, 4) = '0000' THEN SUBSTRING(A.PARTNER_ID, 5, LEN(A.PARTNER_ID))
+                ELSE A.PARTNER_ID
+            END AS formatPartnerId,
+            A.PARTNER_NM      AS partnerNm,
+            A.PARTNER_NM2     AS partnerNm2,
+            A.PARTNER_ADDR    AS partnerAddr,
+            A.PARTNER_BIZNO   AS partnerBizNo,
+            A.PARTNER_TEL     AS partnerTel,
+            A.SPERR           AS sperr,
+            A.SPERM           AS sperm,
+
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1100', '') AS dealClsfct1100,
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1300', '') AS dealClsfct1300,
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1400', '') AS dealClsfct1400,
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1300', 'A') AS dealOrg1300,
+
+            CASE WHEN LFB1_1100.BRSCH = 'V200' THEN '하도급' ELSE '비하도급' END AS vend1100,
+            CASE WHEN LFB1_1300.BRSCH = 'V200' THEN '하도급' ELSE '비하도급' END AS vend1300,
+            CASE WHEN LFB1_1400.BRSCH = 'V200' THEN '하도급' ELSE '비하도급' END AS vend1400,
+
+            C.contPersonNm,
+            C.docu1100,
+            C.cont1100,
+            C.cont1100Sts,
+            C.docu1300,
+            C.cont1300,
+            C.cont1300Sts,
+            C.docu1400,
+            C.cont1400,
+            C.cont1400Sts
+
+        FROM dbo.T_COM_PARTNERINFO AS A WITH(NOLOCK)
+
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1100 WITH(NOLOCK) ON LFB1_1100.PARTNER_ID = A.PARTNER_ID AND LFB1_1100.COMPANY_ID = '1100'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1100.PARTNER_CLASS = #{contBiz}
+        </if>
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1300 WITH(NOLOCK) ON LFB1_1300.PARTNER_ID = A.PARTNER_ID AND LFB1_1300.COMPANY_ID = '1300'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1300.PARTNER_CLASS = #{contBiz}
+        </if>
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1400 WITH(NOLOCK) ON LFB1_1400.PARTNER_ID = A.PARTNER_ID AND LFB1_1400.COMPANY_ID = '1400'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1400.PARTNER_CLASS = #{contBiz}
+        </if>
+
+        <!--LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1250 WITH(NOLOCK) ON LFB1_1250.PARTNER_ID = A.PARTNER_ID AND LFB1_1250.COMPANY_ID = '1250'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1250.PARTNER_CLASS = #{contBiz}
+        </if>-->
+        <!-- 경동전자는 없음 pdw 20250729 -->
+
+        OUTER APPLY (
+            SELECT TOP 1
+            MAX(dbo.ufn_getEmpNm(F.CONT_CURNT_PERSON)) AS contPersonNm,
+
+            MAX(CASE WHEN F.CONT_ID = '1100' THEN F.DOCU_YN END) AS docu1100,
+            MAX(CASE WHEN F.CONT_ID = '1100' THEN 'Y' ELSE 'N' END) AS cont1100,
+            MAX(CASE WHEN F.CONT_ID = '1100' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1100Sts,
+
+            MAX(CASE WHEN F.CONT_ID = '1300' THEN F.DOCU_YN END) AS docu1300,
+            MAX(CASE WHEN F.CONT_ID = '1300' THEN 'Y' ELSE 'N' END) AS cont1300,
+            MAX(CASE WHEN F.CONT_ID = '1300' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1300Sts,
+
+            MAX(CASE WHEN F.CONT_ID = '1400' THEN F.DOCU_YN END) AS docu1400,
+            MAX(CASE WHEN F.CONT_ID = '1400' THEN 'Y' ELSE 'N' END) AS cont1400,
+            MAX(CASE WHEN F.CONT_ID = '1400' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1400Sts
+
+            <!--MAX(CASE WHEN F.CONT_ID = '1000005' THEN F.DOCU_YN END) AS docu1250,
+            MAX(CASE WHEN F.CONT_ID = '1000005' THEN 'Y' ELSE 'N' END) AS cont1250,
+            MAX(CASE WHEN F.CONT_ID = '1000005' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1250Sts-->
+            <!-- 경동전자는 없음 pdw 20250729 -->
+
+            FROM dbo.T_CONT_CONTMST AS F WITH(NOLOCK)
+            WHERE F.CONT_BIZ = #{contBiz}
+            AND F.DELETEYN != 'Y'
+            AND F.CONT_STS = 'D'
+            AND F.CONT_PARTNER_ID = A.PARTNER_ID
+        ) AS C
+        <include refid="contractSignWhere"/>
+        ORDER BY A.PARTNER_ID DESC
+
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <!-- 전자계약 체결 현황 - 조회 -->
+    <select id="selectContSignListForExcel" resultType="ContractSignDto">
+    /*ContractMapper.selectContSignListForExcel */
+        SELECT
+            A.PARTNER_ID      AS partnerId,
+            CASE
+                WHEN LEFT(A.PARTNER_ID, 4) = '0000' THEN SUBSTRING(A.PARTNER_ID, 5, LEN(A.PARTNER_ID))
+                ELSE A.PARTNER_ID
+            END AS formatPartnerId,
+            A.PARTNER_NM      AS partnerNm,
+            A.PARTNER_NM2     AS partnerNm2,
+            A.PARTNER_ADDR    AS partnerAddr,
+            A.PARTNER_BIZNO   AS partnerBizNo,
+            A.PARTNER_TEL     AS partnerTel,
+            A.SPERR           AS sperr,
+            A.SPERM           AS sperm,
+
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1100', '') AS dealClsfct1100,
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1300', '') AS dealClsfct1300,
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1400', '') AS dealClsfct1400,
+            dbo.ufn_getPartnerSts(A.PARTNER_ID, A.SPERR, A.SPERM, '1300', 'A') AS dealOrg1300,
+
+            CASE WHEN LFB1_1100.BRSCH = 'V200' THEN '하도급' ELSE '비하도급' END AS vend1100,
+            CASE WHEN LFB1_1300.BRSCH = 'V200' THEN '하도급' ELSE '비하도급' END AS vend1300,
+            CASE WHEN LFB1_1400.BRSCH = 'V200' THEN '하도급' ELSE '비하도급' END AS vend1400,
+
+            C.contPersonNm,
+            C.docu1100,
+            C.cont1100,
+            C.cont1100Sts,
+            C.docu1300,
+            C.cont1300,
+            C.cont1300Sts,
+            C.docu1400,
+            C.cont1400,
+            C.cont1400Sts
+
+        FROM dbo.T_COM_PARTNERINFO AS A WITH(NOLOCK)
+
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1100 WITH(NOLOCK) ON LFB1_1100.PARTNER_ID = A.PARTNER_ID AND LFB1_1100.COMPANY_ID = '1100'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1100.PARTNER_CLASS = #{contBiz}
+        </if>
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1300 WITH(NOLOCK) ON LFB1_1300.PARTNER_ID = A.PARTNER_ID AND LFB1_1300.COMPANY_ID = '1300'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1300.PARTNER_CLASS = #{contBiz}
+        </if>
+        LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1400 WITH(NOLOCK) ON LFB1_1400.PARTNER_ID = A.PARTNER_ID AND LFB1_1400.COMPANY_ID = '1400'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1400.PARTNER_CLASS = #{contBiz}
+        </if>
+
+        <!--LEFT JOIN dbo.T_COM_LFB1 AS LFB1_1250 WITH(NOLOCK) ON LFB1_1250.PARTNER_ID = A.PARTNER_ID AND LFB1_1250.COMPANY_ID = '1250'
+        <if test="contBiz != null and contBiz != ''">
+        	AND LFB1_1250.PARTNER_CLASS = #{contBiz}
+        </if>-->
+        <!-- 경동전자는 없음 pdw 20250729 -->
+
+        OUTER APPLY (
+            SELECT TOP 1
+            MAX(dbo.ufn_getEmpNm(F.CONT_CURNT_PERSON)) AS contPersonNm,
+
+            MAX(CASE WHEN F.CONT_ID = '1100' THEN F.DOCU_YN END) AS docu1100,
+            MAX(CASE WHEN F.CONT_ID = '1100' THEN 'Y' ELSE 'N' END) AS cont1100,
+            MAX(CASE WHEN F.CONT_ID = '1100' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1100Sts,
+
+            MAX(CASE WHEN F.CONT_ID = '1300' THEN F.DOCU_YN END) AS docu1300,
+            MAX(CASE WHEN F.CONT_ID = '1300' THEN 'Y' ELSE 'N' END) AS cont1300,
+            MAX(CASE WHEN F.CONT_ID = '1300' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1300Sts,
+
+            MAX(CASE WHEN F.CONT_ID = '1400' THEN F.DOCU_YN END) AS docu1400,
+            MAX(CASE WHEN F.CONT_ID = '1400' THEN 'Y' ELSE 'N' END) AS cont1400,
+            MAX(CASE WHEN F.CONT_ID = '1400' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1400Sts
+
+            <!--MAX(CASE WHEN F.CONT_ID = '1000005' THEN F.DOCU_YN END) AS docu1250,
+            MAX(CASE WHEN F.CONT_ID = '1000005' THEN 'Y' ELSE 'N' END) AS cont1250,
+            MAX(CASE WHEN F.CONT_ID = '1000005' THEN dbo.ufn_getUsgNm('AA','STSS', F.CONT_STS) END) AS cont1250Sts-->
+            <!-- 경동전자는 없음 pdw 20250729 -->
+
+            FROM dbo.T_CONT_CONTMST AS F WITH(NOLOCK)
+            WHERE F.CONT_BIZ = #{contBiz}
+            AND F.DELETEYN != 'Y'
+            AND F.CONT_STS = 'D'
+            AND F.CONT_PARTNER_ID = A.PARTNER_ID
+        ) AS C
+        <include refid="contractSignWhere"/>
+        ORDER BY A.PARTNER_ID DESC
+    </select>
+
+    <sql id="contractSignWhere">
+        <where>
+            A.PARTNER_CLASS != 'MM'
+            <if test="contBiz != null and contBiz != ''">
+                AND A.PARTNER_CLASS = #{contBiz}
+            </if>
+            <if test="contBiz == 'MM'">
+                AND LEFT(A.PARTNER_ID, 2) IN ('10', '11', '12')
+            </if>
+            <if test="partnerId != null and partnerId != ''">
+                AND A.PARTNER_ID LIKE '%' + #{partnerId} + '%'
+            </if>
+        </where>
+    </sql>
+
+    <!-- 계약만료예정관리 - 조회 -->
+    <select id="selectContExpCntList" resultType="ContExpCntDto">
+        /*ContractMapper.selectContExpCntList */
+        SELECT
+            CONT_TO_DAY AS contToDay,
+            COUNT(*) AS contCnt,
+            CAST(COUNT(*) AS VARCHAR) + '건' AS contCntNm
+        FROM T_CONT_CONTMST
+        WHERE CONT_STS NOT IN ('A', 'Z', 'F', 'G')
+            AND CONT_TO_DAY LIKE '%' + #{month} + '%'
+            AND (
+            CONT_CURNT_PERSON = #{empNo}
+            OR dbo.ufn_getAuthDept(CONT_MSGNO, #{deptCd}) = 'Y'
+            )
+        GROUP BY CONT_TO_DAY
+        ORDER BY CONT_TO_DAY
+    </select>
+
+    <!-- 전자계약체결(협력사) - 수정 권한 조회 -->
+    <select id="selectEditPartnerAuth" resultType="ContractAuthDto">
+        /*ContractMapper.selectEditPartnerAuth */
+        SELECT
+            CONT_STS AS contSts,
+            CONT_BIZ AS contBiz,
+            CONT_PARTNER_ID AS contPartnerId
+        FROM T_CONT_CONTMST WITH(NOLOCK)
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </select>
+
+    <!-- 전자계약현황(협력사) - 리스트 CNT -->
+    <select id="selectPartnerContMstCnt" resultType="int">
+        /*ContractMapper.selectPartnerContMstCnt */
+        SELECT
+            COUNT(*) AS totalCnt
+        FROM T_CONT_CONTMST
+        <include refid="partnerContWhere"/>
+    </select>
+
+    <!-- 전자계약현황(협력사) - 리스트 조회 -->
+    <select id="selectPartnerContMst" resultType="ContractDto">
+        /*ContractMapper.selectPartnerContMst */
+        SELECT
+            CONT_MSGNO                                 AS contMsgNo,
+            CONT_NO                                    AS contNo,
+            CONT_STS                                   AS contSts,
+            dbo.ufn_getUsgNm('AA', 'STSS', CONT_STS)   AS contStsNm,
+            CONT_BIZ                                   AS contBiz,
+            dbo.ufn_getUsgNm('AA', 'BIZC', CONT_BIZ)   AS contBizNm,
+            CONT_KIND                                  AS contKind,
+            dbo.ufn_getUsgNm('AA', 'KIND', CONT_KIND)  AS contKindNm,
+            AUTO_RENEW_YN                              AS autoRenewYn,
+            AUTO_ALARM_KIND                            AS autoAlarmKind,
+            dbo.ufn_getUsgNm('AA', 'EXTD', AUTO_ALARM_KIND) AS autoAlarmKindNm,
+            CONT_SECRTY                                AS contSecrty,
+            dbo.ufn_getUsgNm('AA', 'SETY', CONT_SECRTY) AS contSecrtyNm,
+            CONT_SUBJECT                               AS contSubject,
+            CONT_ID                                    AS contId,
+            dbo.ufn_getCompanyNm(CONT_ID)              AS contIdNm,
+            CONT_BIZNO                                 AS contBizNo,
+            CONT_ADDRESS                               AS contAddress,
+            CONT_CURNT_PERSON                          AS contPerson,
+            dbo.ufn_getEmpNm(CONT_CURNT_PERSON)        AS contPersonNm,
+            CONT_DEPT                                  AS contDept,
+            dbo.ufn_getDeptNm(CONT_DEPT)               AS contDeptNm,
+            CONT_DEPT_TEL                              AS contDeptTel,
+            CONT_CENTER_ID                             AS contCenterId,
+            CONT_PARTNER_ID                            AS contPartnerId,
+            CASE
+                WHEN LEFT(CONT_PARTNER_ID, 4) = '0000' THEN SUBSTRING(CONT_PARTNER_ID, 5, LEN(CONT_PARTNER_ID))
+                ELSE CONT_PARTNER_ID
+            END AS formatPartnerId,
+            CONT_PARTNER_NM                            AS contPartnerNm,
+            CONT_PARTNER_ADDR                          AS contPartnerAddr,
+            CONT_PARTNER_ZIP                           AS contPartnerZip,
+            CONT_PARTNER_REP                           AS contPartnerRep,
+            CONT_PARTNER_BIZNO                         AS contPartnerBizNo,
+            CONT_PARTNER_TEL                           AS contPartnerTel,
+            CONT_PARTNER_HP                            AS contPartnerHp,
+            CONT_PARTNER_FAX                           AS contPartnerFax,
+            CONT_PARTNER_BIZNM                         AS contPartnerBizNm,
+            CONT_DAY                                   AS contDay,
+            CONT_FROM_DAY                              AS contFromDay,
+            CONT_TO_DAY                                AS contToDay,
+            SIGNKEY_KD                                 AS signkeyKd,
+            SIGN_KD_EMP                                AS signKdEmp,
+            dbo.ufn_getEmpNm(SIGN_KD_EMP)              AS signKdEmpNm,
+            SIGNKEY_PARTNER                            AS signkeyPartner,
+            SIGN_PARTNER                               AS signPartner,
+            REMARK                                     AS remark,
+            DELETEYN                                   AS deleteYn,
+            UPDATE_ID                                  AS updateId,
+            dbo.ufn_getEmpNm(UPDATE_ID)                AS updateIdNm,
+            UPDATE_DATE                                AS updateDate,
+            CONVERT(VARCHAR(19), UPDATE_DATE, 120) AS formatUpdateDate,
+            CREATE_ID                                  AS createId,
+            dbo.ufn_getEmpNm(CREATE_ID)                AS createIdNm,
+            CREATEDATE                                 AS createDate,
+            CONVERT(VARCHAR(19), CREATEDATE, 120) AS formatUpdateDate
+        FROM T_CONT_CONTMST
+        <include refid="partnerContWhere"/>
+        ORDER BY contMsgNo DESC
+
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <!-- 전자계약현황(협력사) - 엑셀 다운로드용 -->
+    <select id="selectPartnerContMstForExcel" resultType="ContractDto">
+        /*ContractMapper.selectPartnerContMstForExcel */
+        SELECT
+            CONT_MSGNO                                 AS contMsgNo,
+            CONT_NO                                    AS contNo,
+            CONT_STS                                   AS contSts,
+            dbo.ufn_getUsgNm('AA', 'STSS', CONT_STS)   AS contStsNm,
+            CONT_BIZ                                   AS contBiz,
+            dbo.ufn_getUsgNm('AA', 'BIZC', CONT_BIZ)   AS contBizNm,
+            CONT_KIND                                  AS contKind,
+            dbo.ufn_getUsgNm('AA', 'KIND', CONT_KIND)  AS contKindNm,
+            AUTO_RENEW_YN                              AS autoRenewYn,
+            AUTO_ALARM_KIND                            AS autoAlarmKind,
+            dbo.ufn_getUsgNm('AA', 'EXTD', AUTO_ALARM_KIND) AS autoAlarmKindNm,
+            CONT_SECRTY                                AS contSecrty,
+            dbo.ufn_getUsgNm('AA', 'SETY', CONT_SECRTY) AS contSecrtyNm,
+            CONT_SUBJECT                               AS contSubject,
+            CONT_ID                                    AS contId,
+            dbo.ufn_getCompanyNm(CONT_ID)              AS contIdNm,
+            CONT_BIZNO                                 AS contBizNo,
+            CONT_ADDRESS                               AS contAddress,
+            CONT_CURNT_PERSON                          AS contPerson,
+            dbo.ufn_getEmpNm(CONT_CURNT_PERSON)        AS contPersonNm,
+            CONT_DEPT                                  AS contDept,
+            dbo.ufn_getDeptNm(CONT_DEPT)               AS contDeptNm,
+            CONT_DEPT_TEL                              AS contDeptTel,
+            CONT_CENTER_ID                             AS contCenterId,
+            CONT_PARTNER_ID                            AS contPartnerId,
+            CASE
+                WHEN LEFT(CONT_PARTNER_ID, 4) = '0000' THEN SUBSTRING(CONT_PARTNER_ID, 5, LEN(CONT_PARTNER_ID))
+                ELSE CONT_PARTNER_ID
+            END AS formatPartnerId,
+            CONT_PARTNER_NM                            AS contPartnerNm,
+            CONT_PARTNER_ADDR                          AS contPartnerAddr,
+            CONT_PARTNER_ZIP                           AS contPartnerZip,
+            CONT_PARTNER_REP                           AS contPartnerRep,
+            CONT_PARTNER_BIZNO                         AS contPartnerBizNo,
+            CONT_PARTNER_TEL                           AS contPartnerTel,
+            CONT_PARTNER_HP                            AS contPartnerHp,
+            CONT_PARTNER_FAX                           AS contPartnerFax,
+            CONT_PARTNER_BIZNM                         AS contPartnerBizNm,
+            CONT_DAY                                   AS contDay,
+            CONT_FROM_DAY                              AS contFromDay,
+            CONT_TO_DAY                                AS contToDay,
+            SIGNKEY_KD                                 AS signkeyKd,
+            SIGN_KD_EMP                                AS signKdEmp,
+            dbo.ufn_getEmpNm(SIGN_KD_EMP)              AS signKdEmpNm,
+            SIGNKEY_PARTNER                            AS signkeyPartner,
+            SIGN_PARTNER                               AS signPartner,
+            REMARK                                     AS remark,
+            DELETEYN                                   AS deleteYn,
+            UPDATE_ID                                  AS updateId,
+            dbo.ufn_getEmpNm(UPDATE_ID)                AS updateIdNm,
+            UPDATE_DATE                                AS updateDate,
+            CONVERT(VARCHAR(19), UPDATE_DATE, 120) AS formatUpdateDate,
+            CREATE_ID                                  AS createId,
+            dbo.ufn_getEmpNm(CREATE_ID)                AS createIdNm,
+            CREATEDATE                                 AS createDate,
+            CONVERT(VARCHAR(19), CREATEDATE, 120) AS formatUpdateDate
+        FROM T_CONT_CONTMST
+        <include refid="partnerContWhere"/>
+        ORDER BY contMsgNo DESC
+    </select>
+
+    <sql id="partnerContWhere">
+        <where>
+            CONT_STS NOT IN ('A', 'Z') -- 작성중, 삭제 제외
+            <if test="contBiz != null and contBiz != ''">
+                AND CONT_BIZ = #{contBiz}
+            </if>
+            <if test="partnerId != null and partnerId != ''">
+                AND CONT_PARTNER_ID = #{partnerId}
+            </if>
+            <if test="contMsgNo != null and contMsgNo != ''">
+                AND CONT_MSGNO LIKE '%' + #{contMsgNo} + '%'
+            </if>
+            <if test="contSts != null and contSts != ''">
+                AND CONT_STS LIKE '%' + #{contSts} + '%'
+            </if>
+            <if test="contKind != null and contKind != ''">
+                AND CONT_KIND LIKE '%' + #{contKind} + '%'
+            </if>
+            <if test="contFromDay != null and contToDay != null and contFromDay != '' and contToDay != ''">
+                AND (
+                    (CONT_FROM_DAY <![CDATA[ <= ]]> #{contFromDay} AND CONT_TO_DAY <![CDATA[ >= ]]> #{contToDay})
+                    OR (CONT_FROM_DAY <![CDATA[ >= ]]> #{contFromDay} AND CONT_FROM_DAY <![CDATA[ <= ]]> #{contToDay})
+                    OR (CONT_TO_DAY <![CDATA[ >= ]]> #{contFromDay} AND CONT_TO_DAY <![CDATA[ <= ]]> #{contToDay})
+                    OR (CONT_FROM_DAY <![CDATA[ >= ]]> #{contFromDay} AND CONT_TO_DAY <![CDATA[ <= ]]> #{contToDay})
+                )
+            </if>
+        </where>
+    </sql>
+
+    <!-- 계약서 검토이력 - 리스트 CNT -->
+    <select id="selectContRevHistCnt" resultType="int">
+        /*ContractMapper.selectContRevHistCnt */
+        SELECT
+            COUNT(DISTINCT C.REQ_DOCNO) AS totalCnt
+        FROM EC_CONTRACT C WITH(NOLOCK)
+        LEFT JOIN T_COM_DEPT D ON C.REQ_DEPT = D.DEPTNM
+        LEFT JOIN T_COM_EMP E1 ON C.REQ_NAME = E1.NAME
+        LEFT JOIN T_COM_EMP E2 ON C.MNG_NAME = E2.NAME
+        <include refid="contHistWhere"/>
+    </select>
+
+    <!-- 계약서 검토이력 - 리스트 조회 -->
+    <select id="selectContRevHistList" resultType="ContRevHistDto">
+        /*ContractMapper.selectContRevHistList */
+        SELECT DISTINCT
+            C.REQ_DOCNO        AS reqDocNo,
+            C.REQ_DOCNAME      AS reqDocName,
+            C.REQ_DOCURL       AS reqDocUrl,
+            C.CON_NAME         AS conName,
+            C.LICENSE_NAME     AS licenseName,
+            C.REQ_COMP         AS reqComp,
+            C.REQ_DEPT         AS reqDept,
+            C.REQ_NAME         AS reqName,
+            C.REQ_DATE         AS reqDate,
+            CASE
+                WHEN C.LICENSE_TYPE = '0' THEN '법인사업자'
+                ELSE '개인사업자'
+            END                AS licenseType,
+            C.MNG_NAME         AS mngName,
+            C.MNG_DATE         AS mngDate,
+            C.REPLY_DATE       AS replyDate,
+            C.REPLY_DOCNO      AS replyDocNo,
+            C.REPLY_DOCURL     AS replyDocUrl,
+            CASE
+                WHEN C.CON_STATUS = '0' THEN '의뢰서상신'
+                WHEN C.CON_STATUS = '1' THEN '의뢰서완료'
+                ELSE '회신서완료'
+            END                AS conStatus,
+            C.REMARK           AS remark
+        FROM EC_CONTRACT C WITH(NOLOCK)
+        LEFT JOIN T_COM_DEPT D ON C.REQ_DEPT = D.DEPTNM
+        LEFT JOIN T_COM_EMP E1 ON C.REQ_NAME = E1.NAME
+        LEFT JOIN T_COM_EMP E2 ON C.MNG_NAME = E2.NAME
+        <include refid="contHistWhere"/>
+        ORDER BY C.REQ_DATE DESC
+
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{pageSize} ROWS ONLY
+    </select>
+
+    <sql id="contHistWhere">
+        <where>
+            <if test="contStatus != null and contStatus != ''">
+               AND C.CON_STATUS = #{contStatus}
+            </if>
+            <if test="reqDept != null and reqDept != ''">
+                AND D.DEPTCD = #{reqDept}
+            </if>
+            <if test="licenseName != null and licenseName != ''">
+                AND C.LICENSE_NAME LIKE '%' + #{licenseName} + '%'
+            </if>
+            <if test="reqName != null and reqName != ''">
+                AND E1.ID = #{reqName}
+            </if>
+            <if test="mngName != null and mngName != ''">
+                AND E2.ID = #{mngName}
+            </if>
+            <if test="(reqFromDate != null and reqFromDate != '') and (reqToDate != null and reqToDate != '')">
+                AND C.REQ_DATE BETWEEN #{reqFromDate} AND #{reqToDate}
+            </if>
+            <if test="(mngFromDate != null and mngFromDate != '') and (mngToDate != null and mngToDate != '')">
+                AND C.MNG_DATE BETWEEN #{mngFromDate} AND #{mngToDate}
+            </if>
+            <if test="(replyFromDate != null and replyFromDate != '') and (replyToDate != null and replyToDate != '')">
+                AND C.REPLY_DATE BETWEEN #{replyFromDate} AND #{replyToDate}
+            </if>
+        </where>
+    </sql>
+    
+    <!-- 계약서 검토이력 - 법무팀 조회 -->
+    <select id="selectLegalEmpList" resultType="EmployeeDto">
+    /* ContractMapper.selectLegalEmpList */
+        SELECT
+            ID AS id,
+            NAME AS name
+        FROM T_COM_EMP
+        WHERE DEPTCD = '50007318'
+    </select>
+
+    <!-- 계약서 검토이력 - 리스트 조회 -->
+    <select id="selectContRevHistListForExcel" resultType="ContRevHistDto">
+        /*ContractMapper.selectContRevHistListForExcel */
+        SELECT
+            C.REQ_DOCNO        AS reqDocNo,
+            C.REQ_DOCNAME      AS reqDocName,
+            C.REQ_DOCURL       AS reqDocUrl,
+            C.CON_NAME         AS conName,
+            C.LICENSE_NAME     AS licenseName,
+            C.REQ_COMP         AS reqComp,
+            C.REQ_DEPT         AS reqDept,
+            C.REQ_NAME         AS reqName,
+            C.REQ_DATE         AS reqDate,
+            CASE
+                WHEN C.LICENSE_TYPE = '0' THEN '법인사업자'
+                ELSE '개인사업자'
+            END                AS licenseType,
+            C.MNG_NAME         AS mngName,
+            C.MNG_DATE         AS mngDate,
+            C.REPLY_DATE       AS replyDate,
+            C.REPLY_DOCNO      AS replyDocNo,
+            C.REPLY_DOCURL     AS replyDocUrl,
+            CASE
+                WHEN C.CON_STATUS = '0' THEN '의뢰서상신'
+                WHEN C.CON_STATUS = '1' THEN '의뢰서완료'
+                ELSE '회신서완료'
+            END                AS conStatus,
+            C.REMARK           AS remark
+        FROM EC_CONTRACT C WITH(NOLOCK)
+        LEFT JOIN T_COM_DEPT D ON C.REQ_DEPT = D.DEPTNM
+        LEFT JOIN T_COM_EMP E1 ON C.REQ_NAME = E1.NAME
+        LEFT JOIN T_COM_EMP E2 ON C.MNG_NAME = E2.NAME
+        <include refid="contHistWhere"/>
+        ORDER BY C.REQ_DATE DESC
+    </select>
+
+    <!--전자계약 체결 및 등록 - 일괄등록 사업장 리스트 조회 -->
+    <select id="selectVkburList" resultType="VkburDto">
+        SELECT DISTINCT
+            TC.CDNAME AS vkburNm,
+            EV.VKBUR AS vkbur
+        FROM EC_EMP_VKBUR EV
+        LEFT JOIN T_COM_COMCODE TC ON TC.CD = EV.VKBUR
+        WHERE 1=1
+        <if test='searchDiv == null or searchDiv != "ALL"'>
+            AND EV.EMP_ID = #{empNo}
+        </if>
+        ORDER BY EV.VKBUR ASC
+    </select>
+
+    <!-- 전자계약 체결 및 등록 - 일괄등록 리스트 조회 -->
+    <select id="selectCopyPartnerList" resultType="ContPartnerCopyDto">
+        SELECT DISTINCT
+            A.PARTNER_ID AS contPartnerId,
+            CASE
+                WHEN A.PARTNER_ID LIKE '0000%'
+                THEN SUBSTRING(A.PARTNER_ID, 5, LEN(A.PARTNER_ID))
+                ELSE A.PARTNER_ID
+            END AS formatedPartnerId,
+            A.PARTNER_CLASS AS contPartnerClass,
+            A.PARTNER_NM AS contPartnerNm,
+            A.PARTNER_NM2 AS contPartnerNm2,
+            A.PARTNER_ADDR AS contPartnerAddr,
+            A.PARTNER_ZIP AS contPartnerZip,
+            A.PARTNER_REP AS contPartnerRep,
+            A.PARTNER_BIZNO AS contPartnerBizNo,
+            A.PARTNER_BIZNM AS contPartnerBizNm,
+            A.PARTNER_TEL AS contPartnerTel,
+            A.PARTNER_HP AS contPartnerHp,
+            A.PARTNER_FAX AS contPartnerFax,
+            A.PARTNER_EMAIL AS contPartnerEmail,
+            A.PARTNER_KDGRP AS contPartnerKdGrp,
+            A.PARTNER_VKGRP AS contPartnerVkGrp,
+            A.SPERR AS sperr,
+            A.SPERM AS sperm,
+            A.USEYN AS useYn,
+            A.MODEMPNO AS modEmpNo,
+            A.CREATEDATE AS createDate
+        FROM T_COM_PARTNERINFO AS A WITH(NOLOCK)
+        INNER JOIN  ZCRM_CUST ZC ON ZC.KUNNR = A.PARTNER_ID
+        LEFT JOIN EC_EMP_VKBUR EV ON EV.VKBUR = ZC.VKBUR
+        WHERE A.PARTNER_CLASS = #{contBiz}
+            AND ZC.MANDT = '210'
+            AND ZC.AUFSD_SD != 'Z8'
+            AND ZC.AUFSD != 'Z8'
+            AND ZC.SORTL NOT LIKE '(종료점)%'
+        <if test='searchDiv == null or searchDiv != "ALL"'>
+            AND EV.EMP_ID = #{empNo}
+        </if>
+        <if test="contCenterId != null and contCenterId != ''">
+            AND ZC.VKBUR = #{contCenterId}
+        </if>
+        <if test="contPartnerId != null and contPartnerId != ''">
+            AND A.PARTNER_ID LIKE '%' + #{contPartnerId} + '%'
+        </if>
+        <!-- 콤마로 구분된 파트너명들을 AND 조건으로 처리 -->
+        <if test="contPartnerNmList != null and contPartnerNmList.size() > 0">
+            <foreach collection="contPartnerNmList" item="partnerName" separator="OR" open="AND (" close=")">
+                (A.PARTNER_NM LIKE '%' + #{partnerName} + '%' OR A.PARTNER_NM2 LIKE '%' + #{partnerName} + '%')
+            </foreach>
+        </if>
+        ORDER BY A.PARTNER_ID ASC
+    </select>
+
+    <!-- 계약서검토이력 그룹웨어 API -->
+    <insert id="insertKesContract">
+        /*ContractMapper.insertKesContract */
+        INSERT INTO EC_CONTRACT (
+            REQ_DOCNO,
+            REQ_DOCNAME,
+            REQ_DOCURL,
+            CON_NAME,
+            LICENSE_NAME,
+            REQ_COMP,
+            REQ_DEPT,
+            REQ_NAME,
+            REQ_DATE,
+            LICENSE_TYPE,
+            CON_STATUS
+        ) VALUES (
+            #{reqDocNo},
+            #{reqDocName},
+            #{reqDocUrl},
+            #{conName},
+            #{licenseName},
+            #{reqComp},
+            #{reqDept},
+            #{reqName},
+            #{reqDate},
+            #{licenseType},
+            #{conStatus}
+        )
+    </insert>
+
+    <!-- 계약서검토중 그룹웨어 API  -->
+    <update id="updateKesContract">
+        /*ContractMapper.updateKesContract */
+        UPDATE EC_CONTRACT
+        SET
+            MNG_NAME = #{mngName},
+            MNG_DATE = #{mngDate},
+            CON_STATUS = '1',
+            REMARK = #{remark}
+        WHERE REQ_DOCNO = #{reqDocNo}
+    </update>
+
+    <!-- 계약서검토회신서 완료시 그룹웨어 API -->
+    <update id="updateKesContractReply">
+        /*ContractMapper.updateKesContractReply */
+        UPDATE EC_CONTRACT
+        SET
+            REPLY_DATE = #{replyDate},
+            REPLY_DOCNO = #{replyDocNo},
+            REPLY_DOCURL = #{replyDocUrl},
+            CON_STATUS = '2',
+            REMARK = #{remark}
+        WHERE REQ_DOCNO = #{reqDocNo}
+    </update>
+
+    <!-- 계약서 조회 -->
+    <select id="selectKesContract" resultType="KesContractDto">
+        SELECT
+            CON_NAME AS conName,
+            LICENSE_NAME AS licenseName,
+            LICENSE_TYPE AS licenseType,
+            REQ_DOCURL AS reqDocUrl
+        FROM EC_CONTRACT
+        WHERE REQ_DOCNO = #{reqDocNo}
+    </select>
+</mapper>

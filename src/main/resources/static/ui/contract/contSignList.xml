@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="677 244">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="dlt_contractSign" baseNode="list" saveRemovedData="true" repeatNode="map" ev:oncelldatachange="">
+					<w2:columnInfo>
+						<w2:column id="partnerId" name="협력사코드" dataType="text" ignoreStatus="true"></w2:column>
+						<w2:column id="formatPartnerId" name="협력사코드" dataType="text" ignoreStatus="true"></w2:column>
+						<w2:column id="partnerNm" name="협력사명1" dataType="text" ignoreStatus="true"></w2:column>
+						<w2:column id="partnerNm2" name="협력사명2" dataType="text"></w2:column>
+						<w2:column id="partnerAddr" name="주소" dataType="text"></w2:column>
+						<w2:column id="partnerBizNo" name="사업자번호" dataType="text"></w2:column>
+						<w2:column id="partnerTel" name="전화번호" dataType="text"></w2:column>
+						<w2:column id="sperr" name="" dataType="text"></w2:column>
+						<w2:column id="sperm" name="" dataType="text"></w2:column>
+
+						<w2:column id="dealClsfct1100" name="거래상태(나비엔)" dataType="text"></w2:column>
+						<w2:column id="dealClsfct1300" name="거래상태(경동원)" dataType="text"></w2:column>
+						<w2:column id="dealClsfct1400" name="거래상태(에버런)" dataType="text"></w2:column>
+						<w2:column id="dealClsfct1250" name="거래상태(경동전자)" dataType="text"></w2:column>
+						<w2:column id="dealOrg1300" name="구매조직(경동원)" dataType="text"></w2:column>
+
+						<w2:column id="vend1100" name="나비엔" dataType="text"></w2:column>
+						<w2:column id="vend1300" name="경동원" dataType="text"></w2:column>
+						<w2:column id="vend1400" name="에버런" dataType="text"></w2:column>
+						<w2:column id="vend1250" name="경동전자" dataType="text"></w2:column>
+						<w2:column id="contPersonNm" name="계약담당" dataType="text"></w2:column>
+
+						<w2:column id="cont1100" name="나비엔계약" dataType="text"></w2:column>
+						<w2:column id="cont1100Sts" name="나비엔 상태" dataType="text"></w2:column>
+						<w2:column id="docu1100" name="서면계약" dataType="text"></w2:column>
+
+						<w2:column id="cont1250" name="경동전자계약" dataType="text"></w2:column>
+						<w2:column id="cont1250Sts" name="경동전자 상태" dataType="text"></w2:column>
+						<w2:column id="docu1250" name="서면계약" dataType="text"></w2:column>
+
+						<w2:column id="cont1300" name="경동원계약" dataType="text"></w2:column>
+						<w2:column id="cont1300Sts" name="경동원 상태" dataType="text"></w2:column>
+						<w2:column id="docu1300" name="서면계약" dataType="text"></w2:column>
+
+						<w2:column id="cont1400" name="에버런계약" dataType="text"></w2:column>
+						<w2:column id="cont1400Sts" name="에버런 상태" dataType="text"></w2:column>
+						<w2:column id="docu1400" name="서면계약" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="map" id="dma_search">
+					<w2:keyInfo>
+						<w2:key id="partnerId" name="협력사" dataType="text"></w2:key>
+						<w2:key id="partnerNm" name="협력사" dataType="text"></w2:key>
+						<w2:key id="contBiz" name="계약업무" dataType="text"></w2:key>
+
+						<w2:key id="currentPage" name="현재페이지" dataType="text" defaultValue="1" />
+						<w2:key id="pageSize" name="페이지출력개수" dataType="text" defaultValue="20" />
+					</w2:keyInfo>
+				</w2:dataMap>
+
+				<w2:dataMap baseNode="map" id="dma_totalCnt">
+					<w2:keyInfo>
+						<w2:key id="totalCnt" name="총개수" dataType="number"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" ev:oncelldatachange="" id="dlt_excelContractSign" repeatNode="map" saveRemovedData="true" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="partnerId" ignoreStatus="true" name="협력사코드"></w2:column>
+						<w2:column dataType="text" id="formatPartnerId" ignoreStatus="true" name="협력사코드"></w2:column>
+						<w2:column dataType="text" id="partnerNm" ignoreStatus="true" name="협력사명1"></w2:column>
+						<w2:column dataType="text" id="partnerNm2" name="협력사명2"></w2:column>
+						<w2:column dataType="text" id="partnerAddr" name="주소"></w2:column>
+						<w2:column dataType="text" id="partnerBizNo" name="사업자번호"></w2:column>
+						<w2:column dataType="text" id="partnerTel" name="전화번호"></w2:column>
+						<w2:column dataType="text" id="sperr" name=""></w2:column>
+						<w2:column dataType="text" id="sperm" name=""></w2:column>
+						<w2:column dataType="text" id="dealClsfct1100" name="거래상태(나비엔)"></w2:column>
+						<w2:column dataType="text" id="dealClsfct1300" name="거래상태(경동원)"></w2:column>
+						<w2:column dataType="text" id="dealClsfct1400" name="거래상태(에버런)"></w2:column>
+						<w2:column dataType="text" id="dealClsfct1250" name="거래상태(경동전자)"></w2:column>
+						<w2:column dataType="text" id="dealOrg1300" name="구매조직(경동원)"></w2:column>
+						<w2:column dataType="text" id="vend1100" name="나비엔"></w2:column>
+						<w2:column dataType="text" id="vend1300" name="경동원"></w2:column>
+						<w2:column dataType="text" id="vend1400" name="에버런"></w2:column>
+						<w2:column dataType="text" id="vend1250" name="경동전자"></w2:column>
+						<w2:column dataType="text" id="contPersonNm" name="계약담당"></w2:column>
+						<w2:column dataType="text" id="cont1100" name="나비엔계약"></w2:column>
+						<w2:column dataType="text" id="cont1100Sts" name="나비엔 상태"></w2:column>
+						<w2:column dataType="text" id="docu1100" name="서면계약"></w2:column>
+						<w2:column dataType="text" id="cont1250" name="경동전자계약"></w2:column>
+						<w2:column dataType="text" id="cont1250Sts" name="경동전자 상태"></w2:column>
+						<w2:column dataType="text" id="docu1250" name="서면계약"></w2:column>
+						<w2:column dataType="text" id="cont1300" name="경동원계약"></w2:column>
+						<w2:column dataType="text" id="cont1300Sts" name="경동원 상태"></w2:column>
+						<w2:column dataType="text" id="docu1300" name="서면계약"></w2:column>
+						<w2:column dataType="text" id="cont1400" name="에버런계약"></w2:column>
+						<w2:column dataType="text" id="cont1400Sts" name="에버런 상태"></w2:column>
+						<w2:column dataType="text" id="docu1400" name="서면계약"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getContractSignList" ref="data:json,dma_search" target='data:json,["dlt_contractSign", "dma_totalCnt"]' action="/api/contract/getContSignList"
+				method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+				processMsg="조회중..." ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getContractSignList_submitdone">
+			</xf:submission>
+			<xf:submission id="sbm_getContractSignListForExcel" ref="data:json,dma_search" target='data:json,dlt_excelContractSign' action="/api/contract/getContSignListForExcel"
+				method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+				processMsg="조회중..." ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getContractSignListForExcel_submitdone" abortTrigger="">
+			</xf:submission>			
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.search = true;
+
+/**
+ * 초기 스크립트 수행 함수 정의
+ * sbm_menuSearchItem은 검색박스에 검색어들을 나열한다.
+ */
+scwin.onpageload = function () {
+    var codeOptions = [{ "code": "AABIZC", "compID": "sbx_contBizc" }];
+	com.data.setElecContCommonCode(codeOptions);
+	
+	// com.win.setEnterKeyEvent(tbl_search, scwin.btn_search_onclick);
+	com.win.setEnterKeyEvent(div_partner, scwin.btn_pop_onclick);
+};
+
+/**
+ * 화면 초기화 데이터가 모두 로딩되면 발생하는 이벤트
+ */
+scwin.ondataload = function () {
+	//scwin.btn_search_onclick();
+};
+
+// 조회 버튼 클릭 이벤트
+scwin.btn_search_onclick = function () {
+	scwin.search = true;
+	com.sbm.execute(sbm_getContractSignList);
+};
+
+scwin.sbm_getContractSignList_submitdone = function(e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		spn_totalCnt.setValue(dma_totalCnt.get("totalCnt"));
+        if (scwin.search) {
+            scwin.setPageList();
+            scwin.search = false;
+        }
+
+		if(com.num.isNumber(dma_search.get("pageSize"))) {
+			grd_contractSign.setStartRowNumber(Number(dma_search.get("pageSize"))*(Number(dma_search.get("currentPage"))-1));
+		}
+	}
+};
+
+scwin.setPageList = function () {
+	let pageSize = dma_search.get("pageSize");
+	let totalCnt = dma_totalCnt.get("totalCnt");
+	let finalPageNo = parseInt(totalCnt / pageSize);
+	if (totalCnt % pageSize > 0) {
+		finalPageNo++;
+	}
+	page_list.setCount(finalPageNo);
+}
+
+scwin.sbx_pageSize_onviewchange = function(info) {
+    scwin.search = true;
+    dma_search.set("currentPage", 1);
+    dma_search.set("pageSize", info.newValue);
+    com.sbm.execute(sbm_getContractSignList);
+};
+
+scwin.page_list_onchange = function(current,before) {
+    dma_search.set("currentPage", current);
+    com.sbm.execute(sbm_getContractSignList);
+};
+
+scwin.btn_pop_onclick = function(type) {
+	let url = "/ui/contPop/partnerInfoPopup.xml";
+
+	let inputJSON = {partnerNm : ipt_partner.getValue(),
+					partnerClass : dma_search.get("contBiz")};	
+	let data = { data: inputJSON, 
+				callbackFn: "scwin.searchPartnerInfoCallBack" };
+
+	let options = {
+		id: "PartnerInfoPopup",
+		popupName: "협력사 조회",
+		width: 1400, height: 630
+	};
+	com.win.openPopup(url, options, data);
+};
+
+scwin.searchPartnerInfoCallBack = function(retJSON) {
+	dma_search.set("partnerId", retJSON.partnerId);
+	dma_search.set("partnerNm", retJSON.partnerNm);
+	dma_search.set("contBiz", retJSON.partnerClass);
+};
+
+scwin.btn_excel_onclick = function(e) {
+	com.sbm.execute(sbm_getContractSignListForExcel);
+};
+
+scwin.sbm_getContractSignListForExcel_submitdone = function(e) {
+	var options = {
+		common: {
+			fileName : "전자계약체결현황.xlsx",
+			showProcess : true,
+			autoSizeColumn: true
+		},
+		excelInfo: [
+			{
+				dataListId : "dlt_excelContractSign",
+				headerColor : "#DBEEF3"
+			}
+		]
+	};
+
+	com.data.downloadMultipleDataList(options);  
+};
+]]></script>
+		<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style="">
+			<xf:group class="shbox" id="" style="">
+				<xf:group class="" id="tbl_search" style="">
+					<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="colgroup">
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="" tagname="col"></xf:group>
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="계약업무" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 allOption="" appearance="minimal" class="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="sbx_contBizc" ref="data:dma_search.contBiz" renderType="native" style="width:150px;"
+									submenuSize="auto" chooseOption="true" chooseOptionLabel="-전체-">
+									<xf:choices></xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_th" style="" tagname="th">
+								<w2:textbox class="" id="" label="협력사" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td" id="">
+								<xf:group class="search-inp" id="div_partner" style="">
+		    						<xf:input class="" id="ipt_partner" ref="data:dma_search.partnerNm" style="width:100%;"></xf:input>
+		    						<xf:trigger class="btn-srch" id="btn_pop" style="" type="button" ev:onclick="scwin.btn_pop_onclick('PTNR')">
+		    						</xf:trigger>
+		    					</xf:group>								
+							</xf:group>
+							
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:trigger class="btn_cm sch" disabled="" ev:onclick="scwin.btn_search_onclick" id="trigger1" style=""
+									type="button">
+									<xf:label><![CDATA[조회]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+
+				
+			</xf:group>
+			<xf:group style="" id="" class="dfbox">
+				<xf:group style="" id="" class="fr">
+					<w2:textbox class="sum" id="spn_totalCnt" label="0" style="" dataType="number" displayFormat="#,###"></w2:textbox>
+					<w2:textbox class="" id="" label="건" style=""></w2:textbox>
+					
+					<xf:trigger class="btn_cm ico-excel" id="btn_excel" style="" type="button" disabled="" ev:onclick="scwin.btn_excel_onclick">
+						<xf:label><![CDATA[엑셀다운로드]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+			<xf:group id="" class="gvwbox wq_flx type-small " style="margin-bottom:0;">
+				<w2:gridView autoFit="none" class="wq_gvw" dataList="data:dlt_contractSign" ev:oncellclick="" ev:oneditkeyup=""
+					fixedColumnWithHidden="true" id="grd_contractSign" ignoreCellClick="false" rowNumVisible="true" rowStatusWidth=""
+					scrollByColumn="false" style="height:243px;" useShiftKey="true" keepDefaultColumnWidth="true" autoFitMinWidth="1024" sortable="false"
+					defaultCellHeight="26" rowNumHeaderValue="No." tooltipDisplay="true" overflowX="scroll" copyType="native" readOnly="true">
+					<w2:header id="header1" style="">
+						<w2:row id="row2" style="">
+							<w2:column width="70" blockSelect="false" displayMode="label" id="partnerId" inputType="text" value="협력사코드" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="partnerNm" inputType="text" value="협력사명1" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="partnerNm2" inputType="text" value="협력사명2" dataType="text"></w2:column>
+							<w2:column width="250" blockSelect="false" displayMode="label" id="partnerAddr" inputType="text" value="주소" dataType="text"></w2:column>
+							<w2:column width="100" blockSelect="false" displayMode="label" id="partnerBizNo" inputType="text" value="사업자번호" dataType="text"></w2:column>
+							<w2:column width="120" blockSelect="false" displayMode="label" id="partnerTel" inputType="text" value="전화번호" dataType="text"></w2:column>
+							
+							<w2:column width="120" blockSelect="false" displayMode="label" id="dealClsfct1100" inputType="text" value="거래상태(나비엔)" dataType="text"></w2:column>
+							<w2:column width="120" blockSelect="false" displayMode="label" id="dealClsfct1300" inputType="text" value="거래상태(경동원)" dataType="text"></w2:column>
+							<w2:column width="120" blockSelect="false" displayMode="label" id="dealClsfct1400" inputType="text" value="거래상태(에버런)" dataType="text"></w2:column>
+							<w2:column width="120" blockSelect="false" displayMode="label" id="dealClsfct1250" inputType="text" value="거래상태(경동전자)" dataType="text"></w2:column>
+							<w2:column width="120" blockSelect="false" displayMode="label" id="dealOrg1300" inputType="text" value="구매조직(경동원)" dataType="text"></w2:column>
+							
+							<w2:column width="150" blockSelect="false" displayMode="label" id="vend1100" inputType="text" value="나비엔" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="vend1300" inputType="text" value="경동원" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="vend1400" inputType="text" value="에버런" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="vend1250" inputType="text" value="경동전자" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="contPersonNm" inputType="text" value="계약담당" dataType="text"></w2:column>
+							
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1100" inputType="text" value="나비엔계약" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1100Sts" inputType="text" value="나비엔 상태" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="docu1100" inputType="text" value="서면계약" dataType="text"></w2:column>
+							
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1250" inputType="text" value="경동전자계약" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1250Sts" inputType="text" value="경동전자 상태" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="docu1250" inputType="text" value="서면계약" dataType="text"></w2:column>
+							
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1300" inputType="text" value="경동원계약" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1300Sts" inputType="text" value="경동원 상태" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="docu1300" inputType="text" value="서면계약" dataType="text"></w2:column>
+							
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1400" inputType="text" value="에버런계약" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="cont1400Sts" inputType="text" value="에버런 상태" dataType="text"></w2:column>
+							<w2:column width="150" blockSelect="false" displayMode="label" id="docu1400" inputType="text" value="서면계약" dataType="text"></w2:column>							
+						</w2:row>
+					</w2:header>
+					<w2:gBody id="gBody4" style="">
+						<w2:row id="row5" style="">
+							<w2:column blockSelect="false" id="formatPartnerId" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="partnerNm" inputType="text" width="171" style="" textAlign="left"></w2:column>
+							<w2:column blockSelect="false" id="partnerNm2" inputType="text" width="171" style="" textAlign="left"></w2:column>
+							<w2:column blockSelect="false" id="partnerAddr" inputType="text" width="171" style="" textAlign="left"></w2:column>
+							<w2:column blockSelect="false" id="partnerBizNo" inputType="text" width="171" style="" ></w2:column>
+							<w2:column blockSelect="false" id="partnerTel" inputType="text" width="171" style=""></w2:column>
+							
+							<w2:column blockSelect="false" id="dealClsfct1100" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="dealClsfct1300" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="dealClsfct1400" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="dealClsfct1250" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="dealOrg1300" inputType="text" width="171" style=""></w2:column>
+							
+							<w2:column blockSelect="false" id="vend1100" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="vend1300" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="vend1400" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="vend1250" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="contPersonNm" inputType="text" width="171" style=""></w2:column>
+							
+							<w2:column blockSelect="false" id="cont1100" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cont1100Sts" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="docu1100" inputType="text" width="171" style=""></w2:column>
+							
+							<w2:column blockSelect="false" id="cont1250" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cont1250Sts" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="docu1250" inputType="text" width="171" style=""></w2:column>
+							
+							<w2:column blockSelect="false" id="cont1300" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cont1300Sts" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="docu1300" inputType="text" width="171" style=""></w2:column>
+							
+							<w2:column blockSelect="false" id="cont1400" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cont1400Sts" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="docu1400" inputType="text" width="171" style=""></w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+				
+			</xf:group>
+			<xf:group class="paging" id="" style="">
+				<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_pageSize_onviewchange" id="sbx_pageSize" ref="data:dma_search.pageSize" style="width:90px;"
+					submenuSize="auto">
+					<xf:choices>
+						<xf:item>
+							<xf:label><![CDATA[10]]></xf:label>
+							<xf:value><![CDATA[10]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[20]]></xf:label>
+							<xf:value><![CDATA[20]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[30]]></xf:label>
+							<xf:value><![CDATA[30]]></xf:value>
+						</xf:item>
+					</xf:choices>
+				</xf:select1>
+				<w2:pageList class="wq_pglist" displayButtonType="display" displayFormat="#" ev:onchange="scwin.page_list_onchange"
+					id="page_list" renderType="" style="">
+				</w2:pageList>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+	<meta charset="UTF-8"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+	<link rel="shortcut icon" sizes="64x64"  href="/favicon_64x64.ico">
+	<link rel="shortcut icon" sizes="48x48" href="/favicon_48x48.ico">
+	<link rel="shortcut icon" sizes="32x32" href="/favicon_32x32.ico">
+	<link rel="shortcut icon" sizes="16x16" href="/favicon_16x16.ico">
+	<title>전자계약/입찰</title>
+
+	<script type="text/javascript">
+		// var contextPath = "[[${contextPath}]]";
+		var contextPath = "";
+		var movePage = "[[${movePage}]]";
+
+		console.log("contextPath =",contextPath);
+		console.log("movePage =",movePage);
+
+		var WebSquareExternal = {
+			"baseURI" : contextPath + "/websquare/",
+			"w2xPath" : contextPath + movePage,
+		};
+		// Your additional JavaScript goes here...
+	</script>
+	<script th:src="@{/websquare/_websquare_/javascriptLoader.wq}"></script>
+	<script th:src="@{${#httpServletRequest.contextPath} + '/websquare/app.js'}"></script>
+</head>
+
+<body>
+</body>
+</html>

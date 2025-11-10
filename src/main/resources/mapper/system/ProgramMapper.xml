@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.system.mapper.ProgramMapper">
+
+
+    <select id="selectProgram" resultType="ProgramDto">
+        SELECT P.PROGRAM_CD as programCd,
+        P.PROGRAM_NM as programNm,
+        P.PROGRAM_GROUP_CD as programGroupCd,
+        C.CDNAME AS programGroupNm,
+        P.SRC_PATH as srcPath,
+        P.USE_YN as useYn,
+        P.NOTE as note
+        FROM EC_PROGRAM P
+        INNER JOIN T_COM_COMCODE C ON C.CD = P.PROGRAM_GROUP_CD AND C.CD_IND = 'PROG'
+        <where>
+            <if test="programGroupCd != null and programGroupCd != '' and programGroupCd != 'all'">
+                AND P.PROGRAM_GROUP_CD = #{programGroupCd}
+            </if>
+            <if test="program != null and program != ''">
+                AND (P.PROGRAM_CD LIKE CONCAT('%', #{program}, '%') OR P.PROGRAM_NM LIKE CONCAT('%', #{program}, '%'))
+            </if>
+            <if test="useYn != null and useYn != '' and useYn != 'all'">
+                AND P.USE_YN = #{useYn}
+            </if>
+        </where>
+        ORDER BY P.PROGRAM_CD
+    </select>
+
+    <insert id="insertProgram">
+        INSERT INTO EC_PROGRAM(PROGRAM_CD, PROGRAM_NM, PROGRAM_GROUP_CD, SRC_PATH, USE_YN, NOTE)
+        VALUES (#{programCd}, #{programNm}, #{programGroupCd}, #{srcPath}, #{useYn}, #{note})
+    </insert>
+
+    <update id="updateProgram">
+        UPDATE EC_PROGRAM
+        SET PROGRAM_NM = #{programNm}, PROGRAM_GROUP_CD = #{programGroupCd}
+          , SRC_PATH = #{srcPath}, USE_YN = #{useYn}, NOTE = #{note}
+        WHERE PROGRAM_CD = #{programCd}
+    </update>
+
+    <select id="selectProgramAuthority" resultType="ProgramAuthorityDto" >
+        SELECT p.PROGRAM_CD AS programCd,
+               p.AUTHORITY_CD AS authorityCd,
+               a.AUTHORITY_NM AS authorityNm,
+               p.AUTH_SELECT_YN AS authSelectYn,
+               p.AUTH_SAVE_YN AS authSaveYn,
+               p.AUTH_EXCEL_YN AS authExcelYn
+        FROM EC_PROGRAM_AUTHORITY P, EC_AUTHORITY A
+        WHERE P.AUTHORITY_CD = A.AUTHORITY_CD
+          AND P.PROGRAM_CD = #{programCd}
+          AND A.USE_YN = 'Y'
+        ORDER BY p.AUTHORITY_CD
+    </select>
+
+    <insert id="insertProgramAuthority">
+        INSERT INTO EC_PROGRAM_AUTHORITY(AUTHORITY_CD, PROGRAM_CD, AUTH_SELECT_YN, AUTH_SAVE_YN, AUTH_EXCEL_YN)
+        VALUES (#{authorityCd}, #{programCd}, 'Y', 'Y', 'Y')
+    </insert>
+
+    <!--
+    <update id="updateProgramAuthority">
+        UPDATE EC_PROGRAM_AUTHORITY
+        SET AUTH_SELECT_YN = #{authSelectYn}
+          , AUTH_SAVE_YN = #{authSaveYn}
+          , AUTH_EXCEL_YN = #{authExcelYn}
+        WHERE PROGRAM_CD = #{programCd}
+          AND AUTHORITY_CD = #{authorityCd}
+    </update>
+    -->
+
+    <delete id="deleteProgramAuthority">
+        DELETE FROM EC_PROGRAM_AUTHORITY
+        WHERE PROGRAM_CD = #{programCd}
+          AND AUTHORITY_CD = #{authorityCd}
+    </delete>
+
+    <select id="selectExcludeProgramAuthority" resultType="AuthorityDto">
+        SELECT
+        AUTHORITY_CD AS authorityCd,
+        AUTHORITY_NM AS authorityNm,
+        NOTE AS note
+        FROM EC_AUTHORITY
+        WHERE AUTHORITY_CD NOT IN (SELECT AUTHORITY_CD
+        FROM EC_PROGRAM_AUTHORITY
+        WHERE PROGRAM_CD = #{programCd})
+        AND USE_YN = 'Y'
+        <if test="searchWord != null and searchWord != ''">
+            AND (AUTHORITY_CD LIKE CONCAT('%', #{searchWord}, '%') OR AUTHORITY_NM LIKE CONCAT('%', #{searchWord}, '%'))
+        </if>
+        ORDER BY AUTHORITY_CD
+    </select>
+
+    <!-- 사용자별 프로그램 권한 리스트 -->
+    <select id="selectProgramAuthorityList" resultType="Map">
+        SELECT DISTINCT PA.PROGRAM_CD, PA.AUTH_SELECT_YN, PA.AUTH_SAVE_YN, PA.AUTH_EXCEL_YN
+        FROM EC_MEMBER_AUTHORITY MA INNER JOIN EC_PROGRAM_AUTHORITY PA ON MA.AUTHORITY_CD = PA.AUTHORITY_CD
+        WHERE MA.MEMBER_ID = #{username}
+    </select>
+
+</mapper>

@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="현장주소" dataType="text"></w2:column>
+						<w2:column id="col4" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col5" name="적용시작일" dataType="text"></w2:column>
+						<w2:column id="col6" name="적용종료일" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList11" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="name1" dataType="text"></w2:column>
+						<w2:column id="col2" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col3" name="품목" dataType="text"></w2:column>
+						<w2:column id="col4" name="자제" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제내역" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="할인총수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="기출교수량" dataType="text"></w2:column>
+						<w2:column id="col9" name="출고잔량" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList12" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="납품문서" dataType="text"></w2:column>
+						<w2:column id="col4" name="품목" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="기출고수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="출고잔량" dataType="text"></w2:column>
+						<w2:column id="col9" name="삭제" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[001300]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[0237361]]></col3>
+							<col4><![CDATA[01030]]></col4>
+							<col5><![CDATA[0138938PWNA]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[0]]></col8>
+							<col9><![CDATA[1]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+scwin.mainSetPop = "";
+
+scwin.btn_cancel_onclick = function () {
+	com.win.closePopup();
+};
+]]></script>
+		<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents">
+    	<xf:group id="" class="popup-head">
+    		<xf:group style="" id="" class="title">
+    			<xf:group id="" class="tit">
+    				<w2:textbox tagname="strong" style="" id="" label="검색폼"></w2:textbox>
+    			</xf:group>
+
+    		</xf:group>
+
+    	</xf:group>
+    	<w2:textbox id="" label="검색폼" style="margin-bottom:15px;" tagname="div" class="title1 "></w2:textbox>
+    	<xf:group id="" class="" style="margin-bottom:40px;">
+    		<xf:group adaptiveThreshold="" class="form-box" id="" style="">
+    			<xf:group class="box" id="">
+    				<w2:textbox class="tit" id="" label="기간선택" style=""></w2:textbox>
+    				<xf:group class="date-box" id="">
+    					<w2:inputCalendar calendarValueType="yearMonthDate" class="" focusOnDateSelect="false" footerDiv="true" id=""
+    						renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" style="" useButton="false">
+    					</w2:inputCalendar>
+    					<w2:span class="" id="" label="~" style="width:23px;"></w2:span>
+    					<w2:inputCalendar calendarValueType="yearMonthDate" class="" focusOnDateSelect="false" footerDiv="true" id=""
+    						renderDiv="true" renderType="" rightAlign="false" setCurrentDate="true" style="">
+    					</w2:inputCalendar>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group class="box" id="" style="">
+    				<w2:textbox class="tit" id="" label="선택" style=""></w2:textbox>
+    				<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+    					disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:140px"
+    					submenuSize="auto">
+    					<xf:choices>
+    						<xf:item>
+    							<xf:label><![CDATA[전체]]></xf:label>
+    							<xf:value></xf:value>
+    						</xf:item>
+    						<xf:item>
+    							<xf:label><![CDATA[제목]]></xf:label>
+    							<xf:value></xf:value>
+    						</xf:item>
+    						<xf:item>
+    							<xf:label><![CDATA[내용]]></xf:label>
+    							<xf:value></xf:value>
+    						</xf:item>
+    						<xf:item>
+    							<xf:label><![CDATA[작성자]]></xf:label>
+    							<xf:value></xf:value>
+    						</xf:item>
+    					</xf:choices>
+    				</xf:select1>
+    				<xf:input id="" style="width: 240px;"></xf:input>
+    				<xf:trigger class="btn-search" disabled="" ev:onclick="scwin.btn_search_onclick" id="" style="width:90px;"
+    					type="button">
+    					<xf:label><![CDATA[검색]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    	<w2:textbox class="title1 " id="" label="작은검색폼" style="margin-bottom:15px;" tagname="div"></w2:textbox>
+    	<xf:group class="shbox" id="" style="">
+    		<xf:group class="" id="" style="">
+    			<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+    				<w2:attributes>
+    					<w2:summary></w2:summary>
+    				</w2:attributes>
+    				<xf:group tagname="colgroup">
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="" tagname="col"></xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="대리점" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    						</w2:attributes>
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur=""
+    							ev:onchange="" id="" ref="" style="width:360px;" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[10009-경동보일러관악서부대리점(관악서부대리점)]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[10009-경동보일러관악서부대리점(관악서부대리점)]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[10009-경동보일러관악서부대리점(관악서부대리점)]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[10009-경동보일러관악서부대리점(관악서부대리점)]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="문서상태" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur=""
+    							ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value><![CDATA[]]></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="설치방법" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur=""
+    							ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td"></xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="생성일" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<w2:udc_fromToCalendar id="" refDataMap="" refEdDt="" refStDt="" style=""></w2:udc_fromToCalendar>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="주문예정일" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<w2:udc_fromToCalendar id="" refDataMap="" refEdDt="" refStDt="" style=""></w2:udc_fromToCalendar>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="설치제품" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur=""
+    							ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="진행상태" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur=""
+    							ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td"></xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="확정일" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<w2:udc_fromToCalendar id="" refDataMap="" refEdDt="" refStDt="" style=""></w2:udc_fromToCalendar>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="현장명" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style="width:100%;"></xf:input>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="현장주소" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<w2:attributes>
+    							<w2:colspan>3</w2:colspan>
+    						</w2:attributes>
+    						<xf:input id="" style="width:100%;"></xf:input>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:trigger class="btn_cm sch" disabled="" id="" style="" type="button">
+    							<xf:label><![CDATA[조회]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="btn_shbox" id="" style=""></xf:group>
+    	</xf:group>
+    	<xf:group class="shbox" id="" style="">
+    		<xf:group class="" id="" style="">
+    			<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+    				<w2:attributes>
+    					<w2:summary></w2:summary>
+    				</w2:attributes>
+    				<xf:group tagname="colgroup">
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="" tagname="col"></xf:group>
+    				</xf:group>
+    				
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style="width:100%;"></xf:input>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style="width:100%;"></xf:input>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur="" ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur="" ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    					</xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style="width:100%;"></xf:input>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style="width:100%;"></xf:input>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur="" ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" ev:onblur="" ev:onchange="" id="" ref="" style="" submenuSize="auto">
+    							<xf:choices>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    								<xf:item>
+    									<xf:label><![CDATA[선택]]></xf:label>
+    									<xf:value></xf:value>
+    								</xf:item>
+    							</xf:choices>
+    						</xf:select1>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:trigger class="btn_cm sch" disabled="" id="" style="" type="button">
+    							<xf:label><![CDATA[조회]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    				
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="btn_shbox" id="" style=""></xf:group>
+    	</xf:group><xf:group class="shbox" id="" style="">
+    		<xf:group class="" id="" style="">
+    			<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+    				<w2:attributes>
+    					<w2:summary></w2:summary>
+    				</w2:attributes>
+    				<xf:group tagname="colgroup">
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:210px;" tagname="col"></xf:group>
+    					<xf:group style="" tagname="col"></xf:group>
+    				</xf:group>
+
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style=""></xf:input>
+    					</xf:group>
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style="width:100%;"></xf:input>
+    					</xf:group>
+
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:trigger class="btn_cm sch" disabled="" id="" style="" type="button">
+    							<xf:label><![CDATA[조회]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="btn_shbox" id="" style=""></xf:group>
+    	</xf:group>
+    	<xf:group class="shbox" id="" style="">
+    		<xf:group class="" id="" style="">
+    			<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+    				<w2:attributes>
+    					<w2:summary></w2:summary>
+    				</w2:attributes>
+    				<xf:group tagname="colgroup">
+    					<xf:group style="width:100px;" tagname="col"></xf:group>
+    					<xf:group style="width:260px;" tagname="col"></xf:group>
+    					<xf:group style="" tagname="col"></xf:group>
+    				</xf:group>
+    				<xf:group style="" tagname="tr">
+    					<xf:group class="w2tb_th " style="" tagname="th">
+    						<w2:textbox class="" id="" label="제목" style=""></w2:textbox>
+    					</xf:group>
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:input id="" style="width:120px;"></xf:input>
+    						<xf:input id="" style="width:120px;"></xf:input>
+    					</xf:group>
+
+    					<xf:group class="w2tb_td" style="" tagname="td">
+    						<xf:trigger class="btn_cm sch" disabled="" id="" style="" type="button">
+    							<xf:label><![CDATA[조회]]></xf:label>
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    		<xf:group class="btn_shbox" id="" style=""></xf:group>
+    	</xf:group>
+
+    	
+    </xf:group>
+	</body>
+</html>

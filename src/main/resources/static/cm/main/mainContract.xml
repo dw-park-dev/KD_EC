@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="677 244">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_contNotice" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="fileCnt" name="파일CNT" dataType="text"></w2:column>
+						<w2:column id="boardTitle" name="제목" dataType="text"></w2:column>
+						<w2:column id="boardIdx" name="idx" dataType="text"></w2:column>
+						<w2:column id="boardContent" name="내용" dataType="text"></w2:column>
+						<w2:column id="boardRegDate" name="등록일" dataType="text"></w2:column>
+					</w2:columnInfo>					
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_bidNotice" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="fileCnt" name="파일CNT" dataType="text"></w2:column>
+						<w2:column id="boardTitle" name="제목" dataType="text"></w2:column>
+						<w2:column id="boardIdx" name="idx" dataType="text"></w2:column>
+						<w2:column id="boardContent" name="내용" dataType="text"></w2:column>
+						<w2:column id="boardRegDate" name="등록일" dataType="text"></w2:column>
+					</w2:columnInfo>					
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_contMyDoc" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="contMsgNo" name="관리번호" dataType="text"></w2:column>
+						<w2:column id="contStsNm" name="계약상태" dataType="text"></w2:column>
+						<w2:column id="contPartnerNm" name="협력사명" dataType="text"></w2:column>
+						<w2:column id="contSubject" name="제목" dataType="text"></w2:column>
+					</w2:columnInfo>					
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_contRefMyDoc" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="contMsgNo" name="관리번호" dataType="text"></w2:column>
+						<w2:column id="contStsNm" name="계약상태" dataType="text"></w2:column>
+						<w2:column id="contPartnerNm" name="협력사명" dataType="text"></w2:column>
+						<w2:column id="contSubject" name="제목" dataType="text"></w2:column>
+					</w2:columnInfo>					
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_bidMyDoc" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="bidMsgNo" name="관리번호" dataType="text"></w2:column>
+						<w2:column id="bidStsNm" name="입찰상태" dataType="text"></w2:column>
+						<w2:column id="bidSubject" name="제목" dataType="text"></w2:column>
+					</w2:columnInfo>					
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_bidRefMyDoc" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="bidMsgNo" name="관리번호" dataType="text"></w2:column>
+						<w2:column id="bidStsNm" name="입찰상태" dataType="text"></w2:column>
+						<w2:column id="bidSubject" name="제목" dataType="text"></w2:column>
+					</w2:columnInfo>					
+				</w2:dataList>
+				
+				<w2:dataMap baseNode="map" id="dma_search">
+					<w2:keyInfo>
+						<w2:key id="loginType" name="loginType" dataType="text"></w2:key>
+						<w2:key id="type" name="type" dataType="text"></w2:key>
+						<w2:key id="empNo" name="empNo" dataType="text"></w2:key>
+						<w2:key id="deptCd" name="deptCd" dataType="text"></w2:key>
+						<w2:key id="boardType" name="boardType" dataType="text"></w2:key>					
+					</w2:keyInfo>
+				</w2:dataMap>
+				
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getTop11Notice" ref="" target='data:json,["dlt_contNotice", "dlt_bidNotice"]'
+				action="/api/common/getTop11Notice" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getTop11Notice_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getContMyDocs" ref="" target='data:json,["dlt_contMyDoc", "dlt_contRefMyDoc"]'
+				action="/api/common/getContMyDocs" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getContMyDocs_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getBidMyDocs" ref="" target='data:json,["dlt_bidMyDoc", "dlt_bidRefMyDoc"]'
+				action="/api/common/getBidMyDocs" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getBidMyDocs_submitdone" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[// TODO: grd_bidMst 더블 클릭 시 FrmBidMasterA 파일 오픈
+
+scwin.onpageload = function () {
+	scwin.contNotice();
+    scwin.bidNotice();
+    scwin.contMyDocs();
+    scwin.contRefDocs();
+    scwin.bidMyDocs();
+    scwin.bidRefDocs();
+
+};
+
+scwin.contNotice = function(){
+     let requestData = {
+        "dma_search": {
+            "boardType": "AA"
+        }
+    }
+    com.sbm.execute(sbm_getTop11Notice, requestData);	
+}
+
+scwin.bidNotice = function(){
+     let requestData = {
+        "dma_search": {
+            "boardType": "BB"
+        }
+    }
+    com.sbm.execute(sbm_getTop11Notice, requestData);	
+}
+
+scwin.contMyDocs = function(){
+     let requestData = {
+        "dma_search": {
+            "empNo": "10220073",
+            "loginType" : "",
+            "type" : "A",
+            "deptCd" : "50016964" //gcm.user.deptCd
+        }
+    }
+    com.sbm.execute(sbm_getContMyDocs, requestData);	
+}
+
+scwin.contRefDocs = function(){
+     let requestData = {
+        "dma_search": {
+            "empNo": "10220073",
+            "loginType" : "",
+            "type" : "B",
+            "deptCd" : "50016964" //gcm.user.deptCd
+        }
+    }
+    com.sbm.execute(sbm_getContMyDocs, requestData);	
+}
+
+scwin.bidMyDocs = function(){
+    let requestData = {
+        "dma_search": {
+            "empNo": "10220073",
+            "loginType" : "",
+            "type" : "A",
+            "deptCd" : "50016964" //gcm.user.deptCd
+        }
+    }
+    com.sbm.execute(sbm_getBidMyDocs, requestData);	
+}
+
+scwin.bidRefDocs = function(){
+     let requestData = {
+        "dma_search": {
+            "empNo": "10220073",
+            "loginType" : "",
+            "type" : "B",
+            "deptCd" : "50016964" //gcm.user.deptCd
+        }
+    }
+    com.sbm.execute(sbm_getBidMyDocs, requestData);	
+}
+
+scwin.setContFile = function(data, formattedData, rowIndex, colIndex) {
+	let fileCnt = dlt_contNotice.getCellData(rowIndex, "fileCnt");
+	let imgUrl = gcm.CONTEXT_PATH +  "/cm/images/common/ico_file.svg";
+	if (fileCnt > 0) {
+		return "<img src='" + imgUrl + "'>";
+	} 
+	return "";
+};
+
+scwin.setBidFile = function(data, formattedData, rowIndex, colIndex) {
+	let fileCnt = dlt_bidNotice.getCellData(rowIndex, "fileCnt");
+	let imgUrl = gcm.CONTEXT_PATH +  "/cm/images/common/ico_file.svg";
+	if (fileCnt > 0) {
+		return "<img src='" + imgUrl + "'>";
+	} 
+	return "";
+};
+
+
+scwin.grd_contNotice_oncelldblclick = function(row,col,colId) {
+	let rowObject = this.getRowJSON(row);	
+	let url = "/ui/common/noticeDtl.xml";
+
+    let options = {
+            id: "NoticeInfoPopup",
+            popupName: "공지사항 상세",
+			width : 1040
+        };
+
+    com.win.openPopup(url, options, rowObject);
+};
+
+scwin.grd_contMyDoc_oncelldblclick = function(row,col,colId) {
+    let rowObject = this.getRowJSON(row);	
+	let pageJsonArr = gcm.menuComp.getMatchedJSON("SRC_PATH", "/ui/contract/contReg.xml");
+	let pageData = pageJsonArr[0];
+	
+	com.win.openMenu(pageData.MENU_NM, pageData.SRC_PATH, pageData.MENU_CD, rowObject, null);
+};
+
+scwin.grd_contRefDoc_oncelldblclick = function(row,col,colId) {
+    let rowObject = this.getRowJSON(row);	
+	let pageJsonArr = gcm.menuComp.getMatchedJSON("SRC_PATH", "/ui/contract/contReg.xml");
+	let pageData = pageJsonArr[0];
+	
+	com.win.openMenu(pageData.MENU_NM, pageData.SRC_PATH, pageData.MENU_CD, rowObject, null);
+
+};
+
+scwin.grd_bidNotice_oncelldblclick = function(row,col,colId) {
+    let rowObject = this.getRowJSON(row);	
+	let url = "/ui/common/noticeDtl.xml";
+
+    let options = {
+            id: "NoticeInfoPopup",
+            popupName: "공지사항 상세",
+			width : 1040
+        };
+
+    com.win.openPopup(url, options, rowObject);
+};
+
+scwin.grd_bidMyDoc_oncelldblclick = function(row,col,colId) {
+     let rowObject = this.getRowJSON(row);	
+	let pageJsonArr = gcm.menuComp.getMatchedJSON("SRC_PATH", "/ui/bidding/bidReg.xml");
+	let pageData = pageJsonArr[0];
+	
+	com.win.openMenu(pageData.MENU_NM, pageData.SRC_PATH, pageData.MENU_CD, rowObject, null);
+};
+
+scwin.grd_bidRefDoc_oncelldblclick = function(row,col,colId) {
+     let rowObject = this.getRowJSON(row);	
+	let pageJsonArr = gcm.menuComp.getMatchedJSON("SRC_PATH", "/ui/bidding/bidReg.xml");
+	let pageData = pageJsonArr[0];
+	
+	com.win.openMenu(pageData.MENU_NM, pageData.SRC_PATH, pageData.MENU_CD, rowObject, null);
+};
+
+]]></script>
+		<!-- <w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require> -->
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style="">
+		<xf:group id="" class="main-contract">
+			<xf:group id="" class="ct-box">
+				<xf:group id="" class="left">
+					<w2:textbox tagname="div" style="" id="" label="전자계약 공지사항" class="title2"></w2:textbox>
+					<xf:group id="" class="grid-box type-small">
+						<w2:gridView oddEvenColorDisplay="false" scrollXNative="true" rowStatusWidth="" rowNumVisible="false"
+							checkReadOnlyOnCut="" keepDefaultColumnWidth="true" scrollByColumn="true" adaptive="" focusMode="none" filterFocusMode="" 
+							id="grd_contNotice" autoFit="allColumn" class="" captionTitle=""  scrollByColumnAdaptive="true"
+							hideHeader="true" useCtrlOnMultisort="true" readOnly="true" fixedRow="0" rowStatusVisible="false" tooltipDisplay="true"
+							dataList="data:dlt_contNotice" style="min-height:140px;" useCtrlKey="false" ev:oncelldblclick="scwin.grd_contNotice_oncelldblclick">
+							<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+							<w2:header style="" id="header1">
+								<w2:row style="" id="row1">
+									<w2:column width="700" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+									<w2:column width="70" inputType="text" style="" minWidth="70" id="column2" value="첨부파일"
+										displayMode="label" fixColumnWidth="true">
+									</w2:column>
+									<w2:column width="120" inputType="text" style="" minWidth="120" id="column1" value="등록일"
+										displayMode="label" fixColumnWidth="true">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody style="" id="gBody1">
+								<w2:row style="" id="row2">
+									<w2:column textAlign="left" width="70" inputType="text" style="" id="boardTitle" value=""
+										displayMode="label">
+									</w2:column>
+									<w2:column width="70" inputType="text" style="" id="fileYn" value="" displayMode="label" customFormatter="scwin.setContFile"></w2:column>
+									<w2:column width="70" inputType="text" style="" id="boardRegDate" value="" displayMode="label"></w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</xf:group>
+				</xf:group>
+				<xf:group class="right" id="" style="">
+					<xf:group id="">
+						<w2:textbox tagname="div" style="" id="" label="내 처리문서" class="title2"></w2:textbox>
+						<xf:group id="" class="grid-box type-small">
+							<w2:gridView oddEvenColorDisplay="false" scrollXNative="true" rowNumVisible="false" rowStatusWidth=""
+								checkReadOnlyOnCut="" keepDefaultColumnWidth="true" scrollByColumn="true" adaptive="" focusMode="none" filterFocusMode=""
+								autoFit="allColumn" id="grd_contMyDoc" class="" captionTitle="" hideHeader="true"
+								scrollByColumnAdaptive="true" useCtrlOnMultisort="true" readOnly="true" fixedRow="0" rowStatusVisible="false" tooltipDisplay="true"
+								dataList="data:dlt_contMyDoc" style="min-height:140px;" useCtrlKey="false" ev:oncelldblclick="scwin.grd_contMyDoc_oncelldblclick">
+								<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+								<w2:header style="" id="header1">
+									<w2:row style="" id="row1">
+										<w2:column width="120" inputType="text" style="" id="column3" value="계약상태" displayMode="label"></w2:column>
+										<w2:column width="700" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+										<w2:column width="200" inputType="text" minWidth="120" style="" id="column1" value="협력사명"
+											displayMode="label" fixColumnWidth="true">
+										</w2:column>
+									</w2:row>
+								</w2:header>
+								<w2:gBody style="" id="gBody1">
+									<w2:row style="" id="row2">
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="contStsNm" value=""
+											displayMode="label">
+										</w2:column>
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="contSubject" value=""
+											displayMode="label">
+										</w2:column>
+										<w2:column width="70" inputType="text" style="" id="contPartnerNm" value="" displayMode="label"></w2:column>
+									</w2:row>
+								</w2:gBody>
+							</w2:gridView>
+						</xf:group>
+					</xf:group>
+					<xf:group id="" style="">
+						<w2:textbox class="title2" id="" label="내 참조문서" style="" tagname="div"></w2:textbox>
+						<xf:group id="" class="grid-box type-small">
+							<w2:gridView oddEvenColorDisplay="false" scrollXNative="true" rowNumVisible="false" rowStatusWidth=""
+								checkReadOnlyOnCut="" keepDefaultColumnWidth="true" scrollByColumn="true" adaptive="" focusMode="none" filterFocusMode=""
+								autoFit="allColumn" id="grd_contRefDoc" class="" captionTitle="" hideHeader="true"
+								scrollByColumnAdaptive="true" useCtrlOnMultisort="true" readOnly="true" fixedRow="0" rowStatusVisible="false" tooltipDisplay="true"
+								dataList="data:dlt_contRefMyDoc" style="min-height:140px;" useCtrlKey="false" ev:oncelldblclick="scwin.grd_contRefDoc_oncelldblclick">
+								<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+								<w2:header style="" id="header1">
+									<w2:row style="" id="row1">
+										<w2:column width="120" inputType="text" style="" id="column3" value="계약상태" displayMode="label"></w2:column>
+										<w2:column width="700" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+										<w2:column width="200" inputType="text" minWidth="120" style="" id="column1" value="협력사명"
+											displayMode="label" fixColumnWidth="true">
+										</w2:column>
+									</w2:row>
+								</w2:header>
+								<w2:gBody style="" id="gBody1">
+									<w2:row style="" id="row2">
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="contStsNm" value=""
+											displayMode="label">
+										</w2:column>
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="contSubject" value=""
+											displayMode="label">
+										</w2:column>
+										<w2:column width="70" inputType="text" style="" id="contPartnerNm" value="" displayMode="label"></w2:column>
+									</w2:row>
+								</w2:gBody>
+							</w2:gridView>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="ct-box" id="" style="">
+				<xf:group class="left" id="">
+					<w2:textbox class="title2" id="" label="전자입찰 공지사항" style="" tagname="div"></w2:textbox>
+					<xf:group class="grid-box type-small" id="">
+						<w2:gridView adaptive="" autoFit="allColumn" captionTitle="" checkReadOnlyOnCut="" class=""
+							dataList="data:dlt_bidNotice" filterFocusMode="" fixedRow="0" focusMode="none"
+							hideHeader="true" id="grd_bidNotice" keepDefaultColumnWidth="true" oddEvenColorDisplay="false" readOnly="true" rowNumVisible="false"
+							rowStatusVisible="false" rowStatusWidth="" scrollByColumn="true" scrollByColumnAdaptive="true" scrollXNative="true"
+							style="min-height:140px;" tooltipDisplay="true" useCtrlKey="false" useCtrlOnMultisort="true" ev:oncelldblclick="scwin.grd_bidNotice_oncelldblclick">
+							<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+							<w2:header style="" id="header1">
+								<w2:row style="" id="row1">
+									<w2:column width="700" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+									<w2:column width="70" inputType="text" style="" minWidth="70" id="column2" value="첨부파일"
+										displayMode="label" fixColumnWidth="true">
+									</w2:column>
+									<w2:column width="120" inputType="text" style="" minWidth="120" id="column1" value="등록일"
+										displayMode="label" fixColumnWidth="true">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody style="" id="gBody1">
+								<w2:row style="" id="row2">
+									<w2:column textAlign="left" width="70" inputType="text" style="" id="boardTitle" value=""
+										displayMode="label">
+									</w2:column>
+									<w2:column width="70" inputType="text" style="" id="fileYn" value="" displayMode="label" customFormatter="scwin.setBidFile"></w2:column>
+									<w2:column width="70" inputType="text" style="" id="boardRegDate" value="" displayMode="label"></w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</xf:group>
+				</xf:group>
+				<xf:group class="right" id="" style="">
+					<xf:group id="">
+						<w2:textbox class="title2" id="" label="내 처리문서" style="" tagname="div"></w2:textbox>
+						<xf:group class="grid-box type-small" id="">
+							<w2:gridView adaptive="" autoFit="allColumn" captionTitle="" checkReadOnlyOnCut="" class=""
+								dataList="data:dlt_bidMyDoc" filterFocusMode="" fixedRow="0" focusMode="none"
+								hideHeader="true" id="grd_bidMyDoc" keepDefaultColumnWidth="true" oddEvenColorDisplay="false" readOnly="true" rowNumVisible="false"
+								rowStatusVisible="false" rowStatusWidth="" scrollByColumn="true" scrollByColumnAdaptive="true" scrollXNative="true"
+								style="min-height:140px;" tooltipDisplay="true" useCtrlKey="false" useCtrlOnMultisort="true" ev:oncelldblclick="scwin.grd_bidMyDoc_oncelldblclick">
+								<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+								<w2:header style="" id="header1">
+									<w2:row style="" id="row1">
+										<w2:column width="120" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+										<w2:column width="500" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+									</w2:row>
+								</w2:header>
+								<w2:gBody style="" id="gBody1">
+									<w2:row style="" id="row2">
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="bidStsNm" value=""
+											displayMode="label">
+										</w2:column>
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="bidSubject" value=""
+											displayMode="label">
+										</w2:column>
+									</w2:row>
+								</w2:gBody>
+							</w2:gridView>
+						</xf:group>
+					</xf:group>
+					<xf:group id="" style="">
+						<w2:textbox class="title2" id="" label="내 참조문서" style="" tagname="div"></w2:textbox>
+						<xf:group class="grid-box type-small" id="">
+							<w2:gridView adaptive="" autoFit="allColumn" captionTitle="" checkReadOnlyOnCut="" class=""
+								dataList="data:dlt_bidRefMyDoc" filterFocusMode="" fixedRow="0" focusMode="none"
+								hideHeader="true" id="grd_bidRefDoc" keepDefaultColumnWidth="true" oddEvenColorDisplay="false" readOnly="true" rowNumVisible="false"
+								rowStatusVisible="false" rowStatusWidth="" scrollByColumn="true" scrollByColumnAdaptive="true" scrollXNative="true"
+								style="min-height:140px;" tooltipDisplay="true" useCtrlKey="false" useCtrlOnMultisort="true" ev:oncelldblclick="scwin.grd_bidRefDoc_oncelldblclick">
+								<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+								<w2:header style="" id="header1">
+									<w2:row style="" id="row1">
+										<w2:column width="120" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+										<w2:column width="500" inputType="text" style="" id="column3" value="제목" displayMode="label"></w2:column>
+									</w2:row>
+								</w2:header>
+								<w2:gBody style="" id="gBody1">
+									<w2:row style="" id="row2">
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="bidStsNm" value=""
+											displayMode="label">
+										</w2:column>
+										<w2:column textAlign="left" width="70" inputType="text" style="" id="bidSubject" value=""
+											displayMode="label">
+										</w2:column>
+									</w2:row>
+								</w2:gBody>
+							</w2:gridView>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group></xf:group>
+	</body>
+</html>

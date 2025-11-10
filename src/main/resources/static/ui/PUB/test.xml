@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.onpageload = function () {
+	var swiper = new Swiper('.mySwiper', {
+		loop: true,
+		pagination: {
+			el: '.swiper-pagination',
+			clickable: true
+		},
+		navigation: {
+			nextEl: '.swiper-button-next',
+			prevEl: '.swiper-button-prev'
+		},
+		autoplay: {
+			delay: 3000,
+			disableOnInteraction: false
+		}
+	});
+};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="swiper mySwiper" style="width:100%; height:300px;">
+    <xf:group class="swiper-wrapper">
+        <xf:group class="swiper-slide">슬라이드 1</xf:group>
+        <xf:group class="swiper-slide">슬라이드 2</xf:group>
+        <xf:group class="swiper-slide">슬라이드 3</xf:group>
+    </xf:group>
+
+    <!-- 페이지네이션 및 내비게이션 -->
+    <xf:group class="swiper-pagination"/>
+    <xf:group class="swiper-button-next"/>
+    <xf:group class="swiper-button-prev"/>
+</xf:group>
+	</body>
+</html>

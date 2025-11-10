@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="dma_search" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="companyNm" name="회사명"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="dlt_contInfoList" repeatNode="map" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="companyId" name="회사코드"></w2:column>
+						<w2:column dataType="text" id="companyNm" name="회사명"></w2:column>
+						<w2:column dataType="text" id="companyAddr" name="회사주소"></w2:column>
+						<w2:column dataType="text" id="companyBizNo" name="사업자번호"></w2:column>
+						<w2:column dataType="text" id="companyRep" name="대표자"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getContInfoList" ref="data:json,dma_search" target="data:json,dlt_contInfoList"
+				action="/api/common/getContInfoList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.param = com.data.getParameter();
+
+/**
+  * 초기 스크립트 수행 함수 정의
+  */
+scwin.onpageload = function () {
+  if (scwin.param.data != null) {
+    dma_search.setJSON(scwin.param.data);    
+  }
+	scwin.btn_search_onclick();
+
+  com.win.setEnterKeyEvent(tbl_search, scwin.btn_search_onclick);
+};
+
+
+scwin.btn_search_onclick = function(e) {
+  com.sbm.execute(sbm_getContInfoList);
+};
+
+
+scwin.grd_contInfoList_oncelldblclick = function (row, col, colId) {
+	com.win.closePopup(this.getRowJSON(row));
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents title-on">
+    	<xf:group id="tbl_search" style="" tagname="div" class="search-box1">
+
+    		<xf:group id="" class="box">
+    			<w2:textbox id="" label="회사명" style=""></w2:textbox>
+    			<xf:group tagname="div" style="flex:1;" class="">
+    				<w2:attributes>
+    					<w2:colspan>3</w2:colspan>
+    				</w2:attributes>
+    				<xf:input style="width:100%;" id="ipt_companyNm" ref="data:dma_search.companyNm"></xf:input>
+    			</xf:group>
+    			<xf:group tagname="div" style="" class="">
+    				<xf:trigger disabled="" style="" id="btn_search" type="button" class="btn_cm sch" ev:onclick="scwin.btn_search_onclick">
+    					<xf:label><![CDATA[검색]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+    		
+    	</xf:group>
+    	<xf:group class="" id="" style="">
+    			<w2:gridView autoFit="allColumn" checkAllType="false" class="wq_gvw" dataList="data:dlt_contInfoList" defaultCellHeight="46"
+    				id="grd_contInfoList" oddEvenColorDisplay="false" rowMouseOver="false" style="min-height:100px;" visibleRowNum="10" readOnly="true"
+    				focusMode="none" ev:oncelldblclick="scwin.grd_contInfoList_oncelldblclick">
+    				<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    				<w2:header style="" id="header1">
+    					<w2:row style="" id="row1">
+    						<w2:column width="70" inputType="text" style="" id="column5" value="회사코드" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column4" value="회사명" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column3" value="회사주소" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column2" value="사업자번호" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column1" value="대표자" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:header>
+    				<w2:gBody style="" id="gBody1">
+    					<w2:row style="" id="row2">
+    						<w2:column width="70" inputType="text" style="" id="companyId" value="" displayMode="label" readOnly="true"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="companyNm" value="" displayMode="label" readOnly="true"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="companyAddr" value="" displayMode="label" readOnly="true"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="companyBizNo" value="" displayMode="label" readOnly="true"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="companyRep" value="" displayMode="label" readOnly="true"></w2:column>
+    					</w2:row>
+    				</w2:gBody>
+    			</w2:gridView>
+    	</xf:group>
+
+    	
+    </xf:group>
+	</body>
+</html>

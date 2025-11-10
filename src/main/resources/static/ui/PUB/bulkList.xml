@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="677 244">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dataList4" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="상태" dataType="text"></w2:column>
+						<w2:column id="col2" name="등록번호" dataType="text"></w2:column>
+						<w2:column id="col3" name="지사명" dataType="text"></w2:column>
+						<w2:column id="col4" name="대리점명" dataType="text"></w2:column>
+						<w2:column id="col5" name="납품처" dataType="text"></w2:column>
+						<w2:column id="col6" name="요청일" dataType="text"></w2:column>
+						<w2:column id="col7" name="일정시작일" dataType="text"></w2:column>
+						<w2:column id="col8" name="일정종료일" dataType="text"></w2:column>
+						<w2:column id="col9" name="영엽사원" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[결제완료]]></col1>
+							<col2><![CDATA[230230230]]></col2>
+							<col3><![CDATA[서울지사]]></col3>
+							<col4><![CDATA[서울유통(중랑대리점)]]></col4>
+							<col5><![CDATA[우주설비]]></col5>
+							<col6><![CDATA[2025-02-02]]></col6>
+							<col7><![CDATA[2025-11-22]]></col7>
+							<col8><![CDATA[2025-12-12]]></col8>
+							<col9><![CDATA[김경동]]></col9>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[결제완료]]></col1>
+							<col2><![CDATA[230230230]]></col2>
+							<col3><![CDATA[서울지사]]></col3>
+							<col4><![CDATA[서울유통(중랑대리점)]]></col4>
+							<col5><![CDATA[우주설비]]></col5>
+							<col6><![CDATA[2025-02-02]]></col6>
+							<col7><![CDATA[2025-11-22]]></col7>
+							<col8><![CDATA[2025-12-12]]></col8>
+							<col9><![CDATA[김경동]]></col9>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[결제완료]]></col1>
+							<col2><![CDATA[230230230]]></col2>
+							<col3><![CDATA[서울지사]]></col3>
+							<col4><![CDATA[서울유통(중랑대리점)]]></col4>
+							<col5><![CDATA[우주설비]]></col5>
+							<col6><![CDATA[2025-02-02]]></col6>
+							<col7><![CDATA[2025-11-22]]></col7>
+							<col8><![CDATA[2025-12-12]]></col8>
+							<col9><![CDATA[김경동]]></col9>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[결제완료]]></col1>
+							<col2><![CDATA[230230230]]></col2>
+							<col3><![CDATA[서울지사]]></col3>
+							<col4><![CDATA[서울유통(중랑대리점)]]></col4>
+							<col5><![CDATA[우주설비]]></col5>
+							<col6><![CDATA[2025-02-02]]></col6>
+							<col7><![CDATA[2025-11-22]]></col7>
+							<col8><![CDATA[2025-12-12]]></col8>
+							<col9><![CDATA[김경동]]></col9>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[결제완료]]></col1>
+							<col2><![CDATA[230230230]]></col2>
+							<col3><![CDATA[서울지사]]></col3>
+							<col4><![CDATA[서울유통(중랑대리점)]]></col4>
+							<col5><![CDATA[우주설비]]></col5>
+							<col6><![CDATA[2025-02-02]]></col6>
+							<col7><![CDATA[2025-11-22]]></col7>
+							<col8><![CDATA[2025-12-12]]></col8>
+							<col9><![CDATA[김경동]]></col9>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[결제완료]]></col1>
+							<col2><![CDATA[230230230]]></col2>
+							<col3><![CDATA[서울지사]]></col3>
+							<col4><![CDATA[서울유통(중랑대리점)]]></col4>
+							<col5><![CDATA[우주설비]]></col5>
+							<col6><![CDATA[2025-02-02]]></col6>
+							<col7><![CDATA[2025-11-22]]></col7>
+							<col8><![CDATA[2025-12-12]]></col8>
+							<col9><![CDATA[김경동]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getBidMstList" ref="data:json,dma_search" target="data:json,dlt_bidMstList"
+				action="/bidding/getBidMstList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getBidMstList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getBidDtlList" ref="data:json,dma_dtlSearch" target="data:json,dlt_bidDtlList"
+				action="/bidding/getBidDtlList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="scwin.sbm_getBidDtlList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getBidChartList" ref="data:json,dma_dtlSearch" target="data:json,dlt_bidChartList"
+				action="/bidding/getBidChartList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[// TODO: grd_bidMst 더블 클릭 시 FrmBidMasterA 파일 오픈
+
+scwin.onpageload = function () {
+	pgl_exam1.setCount(14);
+	pgl_exam1.setSelectedIndex(1);
+};
+
+scwin.fn_displayLabels = function(rowIndex){
+	if(rowIndex == "0"){
+		return "<div class='label1-1'>결재완료</div>"
+	}else if(rowIndex == "1"){
+		return "<div class='label1-2'>결재진행</div>"
+	} else if(rowIndex == "2"){
+		return "<div class='label1-3'>작성중</div>"
+	} else if(rowIndex == "3"){
+		return "<div class='label1-4'>지사검토중</div>"
+	} else {
+		return "<div class='label1-5'>결재반려</div>"
+	} 
+}
+
+
+
+
+
+scwin.trigger3_onclick = function(e) {
+var options = {
+			"id" : "ooo",
+			'popupName' : "단납지원요청서",
+			'width' : 1040
+		};
+	var popupUrl = "/ui/PUB/bulkReg.xml";
+
+	com.win.openPopup(popupUrl, options);
+};
+]]></script>
+		<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style=""><xf:group class="shbox" id="" style="">
+				<xf:group class="" id="tbl_search" style="">
+					<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="colgroup">
+							<xf:group style="width:60px;" tagname="col"></xf:group>
+							<xf:group style="width:160px;" tagname="col"></xf:group>
+							<xf:group style="width:60px;" tagname="col"></xf:group>
+							<xf:group style="width:200px;" tagname="col"></xf:group>
+							<xf:group style="width:60px;" tagname="col"></xf:group><xf:group style="width:350px;" tagname="col"></xf:group><xf:group style="" tagname="col"></xf:group>
+
+
+
+
+							
+							
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="req" id="" label="사업장" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 allOption="" appearance="minimal" chooseOption="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="" ref="" style="" submenuSize="auto">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[서울지사]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_th" style="" tagname="th">
+								<w2:textbox class="" id="" label="대리점" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" id="" style="" tagname="td">
+								<xf:select1 allOption="" appearance="minimal" chooseOption="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="" ref="" style="" submenuSize="auto">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[11923-세움유통(중랑대리점)]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+							</xf:group>
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="req" id="" label="상태" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 id="" chooseOption="" style="" submenuSize="auto" allOption="" disabled="false" direction="auto"
+									appearance="minimal" disabledClass="w2selectbox_disabled" ref="">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[전체]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[작성중]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[대리점 확정]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[지사 검토중]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[결재진행]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[결재완료]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[결재반려]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_th" style="" tagname="th">
+								<w2:textbox class="" id="" label="요청일" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td" id="">
+								<w2:udc_fromToCalendar refStDt="" style="" id="" refEdDt="" refDataMap=""></w2:udc_fromToCalendar>
+							</xf:group>
+
+							<xf:group class="w2tb_th" style="" tagname="th">
+								<w2:textbox class="" id="" label="검색" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" id="" style="" tagname="td">
+								<xf:select1 allOption="" appearance="minimal" chooseOption="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="" ref="" style="width:100px;margin-right:10px;" submenuSize="auto">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[제목]]></xf:label>
+											<xf:value><![CDATA[]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select1>
+								<xf:input id="" style="width:200px;"></xf:input>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:trigger class="btn_cm sch" disabled="" ev:onclick="scwin.btn_search_onclick" id="trigger1" style=""
+									type="button">
+									<xf:label><![CDATA[조회]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+							
+							
+						</xf:group>
+						
+					</xf:group>
+				</xf:group>
+
+				
+			</xf:group>
+			<xf:group class="table-head" id="" style="">
+					<xf:group class="left" id="" style="">
+						<xf:group class="total" id="">
+							<w2:textbox class="" id="" label="총" style="" tagname="span"></w2:textbox>
+							<w2:textbox class="total" id="" label="12" style="" tagname="strong"></w2:textbox>
+							<w2:textbox class="" id="" label="개" style="" tagname="span"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group class="right" id="" style="">
+						<xf:trigger class="btn_cm btn-blue" id="trigger3" style="width:80px;" type="button" ev:onclick="scwin.trigger3_onclick">
+							<xf:label><![CDATA[등록]]></xf:label>
+						</xf:trigger>
+					</xf:group>
+				</xf:group><xf:group id="" class="" style="margin-bottom:0;">
+				<w2:gridView rowStatusWidth="" checkReadOnlyOnCut="" keepDefaultColumnWidth="true" adaptive="" focusMode="none"
+					filterFocusMode="" id="" class="wq_gvw" captionTitle="" useCtrlOnMultisort="true" fixedRow="0" rowStatusVisible="false"
+					tooltipDisplay="true" dataList="data:dataList4" style="min-height:100px;" useCtrlKey="false" fixedRightColumn="0" autoFitMinWidth="800"
+					oddEvenColorDisplay="false" scrollByColumn="true" scrollByColumnAdaptive="true" autoFit="allColumn"
+					rowNumVisible="false" rowNumHeaderValue="번호" readOnly="true" visibleRowNum="15">
+					<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header style="" id="header1">
+						<w2:row style="" id="row1">
+							<w2:column width="90" inputType="text" style="" id="column9" value="상태" displayMode="label" minWidth="90" fixColumnWidth="true"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column8" value="등록번호" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column7" value="지사명" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column6" value="대리점명" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column5" value="납품처" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column4" value="요청일" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column3" value="일정시작일" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column2" value="일정종료일" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="column1" value="영엽사원" displayMode="label"></w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody style="" id="gBody1">
+						<w2:row style="" id="row2">
+							<w2:column expression="scwin.fn_displayLabels(rowIndex())" width="70" inputType="expression" readOnly="true"
+									style="" id="col1" value="" displayMode="label">
+							</w2:column>
+							<w2:column width="70" inputType="text" style="" id="col2" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="col3" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="col4" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="col5" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="col6" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="col7" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="col8" value="" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" style="" id="col9" value="" displayMode="label"></w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+
+</xf:group><xf:group class="paging" id="" style="">
+					<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false" disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_choiceBox_onviewchange" id="" ref="" style="width:90px;" submenuSize="auto">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[10]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[20]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[30]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[40]]></xf:label>
+								<xf:value><![CDATA[]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+					<w2:pageList class="wq_pglist" displayButtonType="display" displayFormat="#" ev:onchange="" ev:onclick="scwin.pgl_list_onclick" id="pgl_exam1" pageSize="10" pagingType="2" renderType="" style="">
+					</w2:pageList>
+				</xf:group>
+		</xf:group>
+	</body>
+</html>

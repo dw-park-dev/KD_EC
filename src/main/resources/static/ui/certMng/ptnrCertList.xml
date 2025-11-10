@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_author="Inswave Systems"
+		meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="677 244">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_certPartner" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="partnerId" name="협력사ID" dataType="text"></w2:column>
+						<w2:column id="formatPartnerId" name="협력사ID" dataType="text"></w2:column>
+						<w2:column id="partnerClass" name="협력사구분" dataType="text"></w2:column>
+						<w2:column id="partnerClassNm" name="협력사구분" dataType="text"></w2:column>
+						<w2:column id="partnerNm" name="협력사명1" dataType="text"></w2:column>
+						<w2:column id="partnerNm2" name="협력사명2" dataType="text"></w2:column>
+						<w2:column id="partnerAddr" name="주소" dataType="text"></w2:column>
+						<w2:column id="partnerZip" name="우편번호" dataType="text"></w2:column>
+						<w2:column id="partnerRep" name="대표자" dataType="text"></w2:column>
+						<w2:column id="partnerBizNo" name="사업자번호" dataType="text"></w2:column>
+						<w2:column id="partnerBizNm" name="업종" dataType="text"></w2:column>
+						<w2:column id="partnerTel" name="전화번호" dataType="text"></w2:column>
+						<w2:column id="partnerHp" name="휴대폰" dataType="text"></w2:column>
+						<w2:column id="partnerFax" name="FAX" dataType="text"></w2:column>
+						<w2:column id="partnerEmail" name="E-Mail" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_certPartnerDtl" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="psnr" name="일련번호" dataType="text"></w2:column>
+						<w2:column id="signkeyKd" name="공인인증번호" dataType="text"></w2:column>
+						<w2:column id="createDate" name="공인인증 등록일" dataType="text"></w2:column>
+						<w2:column id="useYn" name="사용여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+
+				<w2:dataMap baseNode="map" id="dma_totalCnt">
+					<w2:keyInfo>
+						<w2:key id="totalCnt" name="총개수" dataType="number"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+
+				<w2:dataMap baseNode="map" id="dma_search">
+					<w2:keyInfo>
+						<w2:key id="partnerId" name="partnerId" dataType="text" />
+						<w2:key id="partnerNm" name="partnerNm" dataType="text" />
+						<w2:key id="partnerNm2" name="partnerNm2" dataType="text" />
+						<w2:key id="partnerClass" name="partnerClass" dataType="text" />
+						<w2:key id="contBiz" name="contBiz" dataType="text" />
+						<w2:key id="regYn" name="regYn" dataType="text" />
+
+						<w2:key id="currentPage" name="현재페이지" dataType="text" defaultValue="1" />
+						<w2:key id="pageSize" name="페이지출력개수" dataType="text" defaultValue="15" />
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap baseNode="map" id="dma_dtlSearch" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="partnerId" name="partnerId"></w2:key>
+						<w2:key dataType="text" id="partnerClass" name="partnerClass"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="dlt_excelCertPartner" repeatNode="map" saveRemovedData="true" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="partnerId" name="협력사ID"></w2:column>
+						<w2:column dataType="text" id="formatPartnerId" name="협력사ID"></w2:column>
+						<w2:column dataType="text" id="partnerClass" name="협력사구분"></w2:column>
+						<w2:column dataType="text" id="partnerClassNm" name="협력사구분"></w2:column>
+						<w2:column dataType="text" id="partnerNm" name="협력사명1"></w2:column>
+						<w2:column dataType="text" id="partnerNm2" name="협력사명2"></w2:column>
+						<w2:column dataType="text" id="partnerAddr" name="주소"></w2:column>
+						<w2:column dataType="text" id="partnerZip" name="우편번호"></w2:column>
+						<w2:column dataType="text" id="partnerRep" name="대표자"></w2:column>
+						<w2:column dataType="text" id="partnerBizNo" name="사업자번호"></w2:column>
+						<w2:column dataType="text" id="partnerBizNm" name="업종"></w2:column>
+						<w2:column dataType="text" id="partnerTel" name="전화번호"></w2:column>
+						<w2:column dataType="text" id="partnerHp" name="휴대폰"></w2:column>
+						<w2:column dataType="text" id="partnerFax" name="FAX"></w2:column>
+						<w2:column dataType="text" id="partnerEmail" name="E-Mail"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getCertPartnerList" ref="data:json,dma_search" target='data:json,["dlt_certPartner", "dma_totalCnt"]'
+				action="/api/cert/getCertPartnerList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중.." ev:submit="" ev:submitdone="scwin.sbm_getCertPartnerList_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getCertPartnerDtl" ref="data:json,dma_dtlSearch" target="data:json,dlt_certPartnerDtl"
+				action="/api/cert/getCertPartnerDtl" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중.." ev:submit="" ev:submitdone="scwin.sbm_getCertPartnerDtl_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getCertPartnerListForExcel" ref="data:json,dma_search" target='data:json,dlt_excelCertPartner'
+				action="/api/cert/getCertPartnerListForExcel" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+				customHandler="" mode="asynchronous" processMsg="조회중.." ev:submit="" ev:submitdone="scwin.sbm_getCertPartnerListForExcel_submitdone" ev:submiterror=""
+				abortTrigger="">
+			</xf:submission>			
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.search = true;
+
+scwin.onpageload = function () {
+	var codeOptions = [
+		{ "code": "AAPCLS", "compID": "sbx_partnerClass" }
+	];
+	com.data.setElecContCommonCode(codeOptions);
+
+	 com.win.setEnterKeyEvent(tbl_search, scwin.btn_search_onclick);
+};
+
+scwin.ondataload = function () {
+};
+
+scwin.btn_search_onclick = function () {
+	scwin.search = true;
+	com.sbm.execute(sbm_getCertPartnerList);
+};
+
+scwin.sbm_getCertPartnerList_submitdone = function(e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		spn_totalCnt.setValue(dma_totalCnt.get("totalCnt"));
+        if (scwin.search) {
+            scwin.setPageList();
+            scwin.search = false;
+        }
+
+        if(com.num.isNumber(dma_search.get("pageSize"))) {
+			grd_certPartner.setStartRowNumber(Number(dma_search.get("pageSize"))*(Number(dma_search.get("currentPage"))-1));
+		}
+	}
+};
+
+scwin.grd_certPartner_oncellclick = function(row,col,colId) {
+	let rowObject = this.getRowJSON(row);
+	dma_dtlSearch.set("partnerId", rowObject.partnerId);
+	dma_dtlSearch.set("partnerClass", rowObject.partnerClass);
+	com.sbm.execute(sbm_getCertPartnerDtl);
+};
+
+scwin.setPageList = function () {
+	let pageSize = dma_search.get("pageSize");
+	let totalCnt = dma_totalCnt.get("totalCnt");
+	let finalPageNo = parseInt(totalCnt / pageSize);
+	if (totalCnt % pageSize > 0) {
+		finalPageNo++;
+	}
+	page_list.setCount(finalPageNo);
+};
+
+scwin.sbx_pageSize_onviewchange = function(info) {
+    scwin.search = true;
+    dma_search.set("currentPage", 1);
+    dma_search.set("pageSize", info.newValue);
+    com.sbm.execute(sbm_getCertPartnerList);
+};
+
+scwin.page_list_onchange = function(current,before) {
+    dma_search.set("currentPage", current);
+    com.sbm.execute(sbm_getCertPartnerList);
+};
+
+scwin.btn_excel_onclick = function(e) {
+	com.sbm.execute(sbm_getCertPartnerListForExcel);
+};
+
+scwin.sbm_getCertPartnerListForExcel_submitdone = function(e) {
+	var options = {
+		common: {
+			fileName : "공인인증등록현황.xlsx",
+			showProcess : true,
+			autoSizeColumn: true
+		},
+		excelInfo: [
+			{
+				dataListId : "dlt_excelCertPartner",
+				headerColor : "#DBEEF3"
+			}
+		]
+	};
+
+	com.data.downloadMultipleDataList(options);
+};
+]]></script>
+		<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style="">
+			<!-- <w2:textbox class="title2" id="" label="협력사 공인인증등록현황" style="" tagname="div"></w2:textbox> -->
+			<xf:group class="shbox" id="" style="">
+				<xf:group class="" id="tbl_search" style="">
+					<xf:group adaptive="layout" adaptiveThreshold="900" class="w2tb tb" id="" style="width:100%;" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="colgroup">
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="width:120px;" tagname="col"></xf:group>
+							<xf:group style="width:230px;" tagname="col"></xf:group>
+							<xf:group style="" tagname="col"></xf:group>
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="협력사구분" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 allOption="" appearance="minimal" chooseOption="" class="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="" ref="" renderType="native" style="width:150px;display: none;"
+									submenuSize="auto">
+								</xf:select1>
+								<xf:select1 id="sbx_partnerClass" chooseOption="true" style="" submenuSize="auto" allOption="" disabled="false" direction="auto"
+									appearance="minimal" disabledClass="w2selectbox_disabled" ref="data:dma_search.partnerClass" chooseOptionLabel="선택하세요.">
+									<xf:choices></xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_th" style="" tagname="th">
+								<w2:textbox class="" id="" label="협력사명" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td" id="">
+								<xf:input class="" id="ipt_partnerNm" placeholder="" ref="data:dma_search.partnerNm" style="width:100%;"></xf:input>
+							</xf:group>
+							<xf:group class="w2tb_th" tagname="th" style="">
+								<w2:textbox class="" id="" label="등록여부" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" id="" tagname="td" style="">
+								<w2:attributes></w2:attributes>
+								<xf:select selectedindex="-1" id="" appearance="full" style="" renderType="checkboxgroup" cols="" rows=""
+									ref="data:dma_search.regYn">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[]]></xf:label>
+											<xf:value><![CDATA[Y]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select>
+							</xf:group>
+							
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:trigger class="btn_cm sch" disabled="" ev:onclick="scwin.btn_search_onclick" id="trigger1" style=""
+									type="button">
+									<xf:label><![CDATA[조회]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+
+				
+			</xf:group>
+			<xf:group style="" id="" class="dfbox">
+				<xf:group style="" id="" class="fr">
+					<w2:textbox class="sum" id="spn_totalCnt" label="0" style="" dataType="number" displayFormat="#,###"></w2:textbox>
+					<w2:textbox class="" id="" label="건" style=""></w2:textbox>
+					<xf:trigger class="btn_cm ico-excel" ev:onclick="scwin.btn_excel_onclick" id="btn_excel" style="" type="button">
+						<xf:label><![CDATA[엑셀다운로드]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+			<xf:group id="" class="gvwbox wq_flx type-small" style="margin-bottom:0;">
+				<w2:gridView rowStatusWidth="" rowNumVisible="true" checkReadOnlyOnCut="" keepDefaultColumnWidth="true" adaptive=""
+					filterFocusMode="" id="grd_certPartner" class="wq_gvw" captionTitle="" ev:oncellclick="scwin.grd_certPartner_oncellclick"
+					useCtrlOnMultisort="true" rowStatusHeaderValue="상태" fixedRow="0" rowStatusVisible="false" tooltipDisplay="true" copyType="native"
+					dataList="data:dlt_certPartner" style="min-height:342px;" useCtrlKey="false" fixedRightColumn="0" autoFitMinWidth="800"
+					oddEvenColorDisplay="false" scrollXNative="true" scrollByColumn="true" scrollByColumnAdaptive="true" autoFit="none"
+					rowNumHeaderValue="순번" readOnly="true">
+					<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header style="" id="header1">
+						<w2:row style="" id="row1">
+							<w2:column width="90" inputType="text" id="column10" value="협력사ID" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" id="column9" value="협력사구분" displayMode="label"></w2:column>
+							<w2:column width="150" inputType="text" id="column8" value="협력사명1" displayMode="label"></w2:column>
+							<w2:column width="220" inputType="text" id="column7" value="협력사명2" displayMode="label"></w2:column>
+							<w2:column width="250" inputType="text" id="column3" value="주소" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" id="column2" value="우편번호" displayMode="label"></w2:column>
+							<w2:column width="70" inputType="text" id="column1" value="대표자" displayMode="label"></w2:column>
+							<w2:column width="100" inputType="text" id="column1" value="사업자번호" displayMode="label"></w2:column>
+							<w2:column width="150" inputType="text" id="column1" value="업종" displayMode="label"></w2:column>
+							<w2:column width="120" inputType="text" id="column1" value="전화번호" displayMode="label"></w2:column>
+							<w2:column width="120" inputType="text" id="column1" value="휴대폰" displayMode="label"></w2:column>
+							<w2:column width="120" inputType="text" id="column1" value="FAX" displayMode="label"></w2:column>
+							<w2:column width="150" inputType="text" id="column1" value="E-Mail" displayMode="label"></w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody style="" id="gBody1">
+						<w2:row style="" id="row2">
+							<w2:column width="90" inputType="text" id="formatPartnerId" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="70" inputType="text" id="partnerClassNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerNm2" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerAddr" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="70" inputType="text" id="partnerZip" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="70" inputType="text" id="partnerRep" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column width="70" inputType="text" id="partnerBizNo" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerBizNm" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerTel" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerHp" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerFax" displayMode="label" style=";cursor:pointer;"></w2:column>
+							<w2:column textAlign="left" width="70" inputType="text" id="partnerEmail" displayMode="label" style=";cursor:pointer;"></w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+
+			</xf:group>
+			<xf:group class="paging" id="" style="">
+				<xf:select1 allOption="" appearance="minimal" chooseOption="" class="medium" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbx_pageSize_onviewchange" id="sbx_pageSize" ref="data:dma_search.pageSize" style="width:90px;"
+					submenuSize="auto">
+					<xf:choices>
+						<xf:item>
+							<xf:label><![CDATA[10]]></xf:label>
+							<xf:value><![CDATA[10]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[20]]></xf:label>
+							<xf:value><![CDATA[20]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[30]]></xf:label>
+							<xf:value><![CDATA[30]]></xf:value>
+						</xf:item>
+					</xf:choices>
+				</xf:select1>
+				<w2:pageList class="wq_pglist" displayButtonType="display" displayFormat="#" ev:onchange="scwin.page_list_onchange"
+					id="page_list" pageSize="10" renderType="" style="">
+				</w2:pageList>
+			</xf:group>		
+				
+			
+				<xf:group class="gvwbox wq_flx type-small" id="" style="margin-bottom:0;">
+					<w2:gridView adaptive="" autoFit="allColumn" autoFitMinWidth="800" captionTitle="" checkReadOnlyOnCut="" class="wq_gvw"
+						dataList="data:dlt_certPartnerDtl" ev:oncellclick="scwin.grd_partnerDtl_oncellclick" filterFocusMode="" fixedRightColumn="0"
+						fixedRow="0" id="grd_partnerDtl" keepDefaultColumnWidth="true" oddEvenColorDisplay="false" rowNumHeaderValue="순번" rowNumVisible="true"
+						rowStatusHeaderValue="상태" rowStatusVisible="false" rowStatusWidth="" scrollByColumn="true" scrollByColumnAdaptive="true"
+						scrollXNative="true" style="min-height:250px;" tooltipDisplay="true" useCtrlKey="false" useCtrlOnMultisort="true" readOnly="true">
+						<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header style="" id="header1">
+							<w2:row style="" id="row1">
+								<w2:column width="70" inputType="text" style="" id="column3" value="일련번호" displayMode="label"></w2:column>
+								<w2:column textAlign="left" width="400" inputType="text" style="" id="column2" value="공인인증번호"
+									displayMode="label">
+								</w2:column>
+								<w2:column width="70" inputType="text" style="" id="column1" value="공인인증 등록일" displayMode="label"></w2:column>
+								<w2:column width="70" inputType="text" style="" id="column6" value="사용여부" displayMode="label"></w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody style="" id="gBody1">
+							<w2:row style="" id="row2">
+								<w2:column width="70" inputType="text" style="" id="psnr" value="" displayMode="label"></w2:column>
+								<w2:column textAlign="left" width="70" inputType="text" style="" id="signkeyKd" value=""
+									displayMode="label">
+								</w2:column>
+								<w2:column width="70" inputType="text" style="" id="createDate" value="" displayMode="label"></w2:column>
+								<w2:column width="70" inputType="checkbox" style="" id="useYn" value="" displayMode="label" checkboxLabel="선택" falseValue="N" trueValue="Y" valueType="other"></w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.batch.contract.status.mapper.ContractStatusMapper">
+
+    <!-- 계약완료 처리 대상 조회 -->
+    <select id="selectCompletionTargetList" resultType="ContMstDto">
+        SELECT
+            CONT_MSGNO as contMsgNo,
+            CONT_BIZ as contBiz,
+            CONT_KIND as contKind,
+            CONT_STS as contSts
+        FROM T_CONT_CONTMST
+        WHERE CONT_STS = 'C'
+    </select>
+
+    <!-- 계약 코드 조회 -->
+    <select id="selectContractCode" parameterType="string" resultType="ContCodeDto">
+        SELECT
+            CD2 as cd2,
+            CD3 as cd3
+        FROM T_COM_COMCODE
+        WHERE BSPCD = 'AA'
+            AND CD_IND != CD
+            AND CD_IND = 'KIND'
+            AND CD = #{contKind}
+    </select>
+
+    <!-- 전자계약 상태 변경 Batch - 계약 상태를 완료로 변경 -->
+    <update id="updateContractStatusToComplete" parameterType="String">
+        UPDATE T_CONT_CONTMST
+        SET CONT_STS = 'D'
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+
+    <!-- 계약 상태 변경 이력 저장 -->
+    <insert id="insertContractStatusHistory">
+        INSERT INTO EC_CONT_STATUS_HISTORY (
+            CONT_MSGNO,
+            BEFORE_STATUS,
+            AFTER_STATUS,
+            PROCESS_TYPE,
+            BATCH_JOB_NAME,
+            PROCESS_RESULT,
+            ERROR_MESSAGE,
+            PROCESS_DATE
+        ) VALUES (
+            #{contMsgNo},
+            #{beforeStatus},
+            #{afterStatus},
+            #{processType},
+            #{batchJobName},
+            #{processResult},
+            #{errorMessage},
+            GETDATE()
+        )
+    </insert>
+
+    <!-- 전자계약 상태 변경 Batch - 자동연장 처리 대상 조회 -->
+    <select id="selectRenewalTargetList" resultType="ContMstDto">
+        SELECT CONT_MSGNO as contMsgNo,
+            CONT_FROM_DAY as contFromDay,
+            CONT_TO_DAY as contToDay
+        FROM T_CONT_CONTMST
+        WHERE CONT_STS = 'D'
+            AND AUTO_RENEW_YN = 'Y'
+            AND CONT_TO_DAY = CONVERT(VARCHAR, GETDATE()-1, 112)
+    </select>
+
+    <!-- 전자계약 상태 변경 Batch - 계약 연장 이력 개수 조회 -->
+    <select id="countContractExtension" parameterType="String" resultType="int">
+        SELECT COUNT(*)
+        FROM T_CONT_CONTEXTENT
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </select>
+
+    <!-- 전자계약 상태 변경 Batch - 다음 PSNR 조회 (기존 함수 사용) -->
+    <select id="selectNextPsnr" parameterType="String" resultType="String">
+        SELECT
+            dbo.ufn_lpad(convert(varchar,convert(numeric,MAX(PSNR)) + 1), 5, '0')
+        FROM T_CONT_CONTEXTENT
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </select>
+
+    <!-- 전자계약 상태 변경 Batch - 계약 연장 이력 생성 -->
+    <insert id="insertContractExtension">
+        INSERT INTO T_CONT_CONTEXTENT (
+            CONT_MSGNO,
+            PSNR,
+            CONT_FROM_DAY,
+            CONT_TO_DAY,
+            CREATEDATE
+        ) VALUES (
+            #{contMsgNo},
+            #{psnr},
+            #{contFromDay},
+            #{contToDay},
+            GETDATE()
+        )
+    </insert>
+
+    <!-- 전자계약 상태 변경 Batch - 계약 기간 업데이트 -->
+    <update id="updateContractPeriod">
+        UPDATE T_CONT_CONTMST
+        SET CONT_FROM_DAY = #{newFromDay},
+        CONT_TO_DAY = #{newToDay}
+        WHERE CONT_MSGNO = #{contMsgNo}
+    </update>
+</mapper>

@@ -1,0 +1,1555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+    	<w2:type>COMPONENT</w2:type>
+    	<w2:buildDate />
+    	<w2:MSA />
+    	<xf:model>
+    		<w2:dataCollection baseNode="map">
+    			<w2:dataMap baseNode="map" id="dma_bidRegForm" style="">
+    				<w2:keyInfo>
+    					<w2:key dataType="text" id="bidMsgNo" name="입찰관리번호"></w2:key>
+    					<w2:key dataType="text" id="bidNo" name="관련문서번호"></w2:key>
+    					<w2:key dataType="text" id="bidKind" name="입찰유형"></w2:key>
+    					<w2:key dataType="text" id="bidWay" name="입찰방식"></w2:key>
+    					<w2:key dataType="text" id="bidSts" name="입찰상태"></w2:key>
+    					<w2:key dataType="text" id="bidAuctInfo" name="낙찰통보"></w2:key>
+    					<w2:key dataType="text" id="bidIdNm" name="경동(이름)"></w2:key>
+    					<w2:key dataType="text" id="bidId" name="경동(ID)"></w2:key>
+    					<w2:key dataType="text" id="bidAddress" name="주소"></w2:key>
+    					<w2:key dataType="text" id="bidBizNo" name="사업자번호"></w2:key>
+    					<w2:key dataType="text" id="dlvCon" name="납품조건"></w2:key>
+    					<w2:key dataType="text" id="dlvTerms" name="인도조건"></w2:key>
+    					<w2:key dataType="text" id="bidDoc" name="제출서류"></w2:key>
+    					<w2:key dataType="text" id="bidDay" name="공고일"></w2:key>
+    					<w2:key dataType="text" id="bidOpenDay" name="개찰예정일"></w2:key>
+    					<w2:key dataType="text" id="bidFromDay" name="입찰기간(From)"></w2:key>
+    					<w2:key dataType="text" id="bidToDay" name="입찰기간(To)"></w2:key>
+    					<w2:key dataType="text" id="bidTime" name="마감시간" defaultValue="000000"></w2:key>
+    					<w2:key dataType="text" id="bidPerson" name="입찰담당"></w2:key>
+    					<w2:key id="bidPersonNm" name="입찰담당자명" dataType="text"></w2:key>
+    					<w2:key dataType="text" id="bidDept" name="입찰부서"></w2:key>
+    					<w2:key id="bidDeptNm" name="입찰부서명" dataType="text"></w2:key>
+    					<w2:key dataType="text" id="bidCurntPerson" name="현재담당"></w2:key>
+    					<w2:key id="bidCurntPersonNm" name="현재담당자명" dataType="text"></w2:key>
+    					<w2:key dataType="text" id="bidDeptTel" name="전화"></w2:key>
+    					<w2:key dataType="text" id="bidPersonHp" name="HP"></w2:key>
+    					<w2:key dataType="text" id="bidSubject" name="입찰명"></w2:key>
+    					<w2:key dataType="text" id="remark" name="비고"></w2:key>
+    					<w2:key id="signkeyKd" name="공인인증키" dataType="text"></w2:key>
+    					<w2:key id="signKdDate" name="공인인증일자" dataType="text"></w2:key>
+    				</w2:keyInfo>
+    			</w2:dataMap>
+    			<w2:dataList baseNode="list" repeatNode="map" id="dlt_bidItemList" saveRemovedData="true">
+    				<w2:columnInfo>
+    					<w2:column id="bidMsgNo" name="입찰관리번호" dataType="text"></w2:column>
+    					<w2:column id="psnr" name="순번" dataType="text"></w2:column>
+    					<w2:column id="bidPart" name="품목" dataType="text"></w2:column>
+    					<w2:column id="bidPartSpec" name="품목내역" dataType="text"></w2:column>
+    					<w2:column id="unit" name="단위" dataType="text"></w2:column>
+    					<w2:column id="qty" name="예상수량" dataType="text"></w2:column>
+    					<w2:column id="curr" name="통화" dataType="text"></w2:column>
+    					<w2:column id="basicPrice" name="기준단가" dataType="text"></w2:column>
+
+    					<w2:column id="dokar" name="dokar" dataType="text"></w2:column>
+    					<w2:column id="fileNm" name="PDF" dataType="text"></w2:column>
+
+    					<w2:column id="draw" name="도면" dataType="text"></w2:column>
+    					<w2:column id="rmk" name="비고" dataType="text"></w2:column>
+    				</w2:columnInfo>
+    			</w2:dataList>
+    			<w2:dataMap baseNode="map" id="dma_bidItemDesc">
+    				<w2:keyInfo>
+    					<w2:key id="bidPart" name="품목" dataType="text"></w2:key>
+    					<w2:key id="bidPartSpec" name="품목내역" dataType="text"></w2:key>
+    					<w2:key id="basicPrice" name="기준단가" dataType="text"></w2:key>
+    					<w2:key id="dokar" name="dokar" dataType="text"></w2:key>
+    					<w2:key id="fileNm" name="파일명" dataType="text"></w2:key>
+    				</w2:keyInfo>
+    			</w2:dataMap>
+    			<w2:dataList baseNode="list" id="dlt_bidPartnerList" repeatNode="map" style="">
+    				<w2:columnInfo>
+    					<w2:column dataType="text" id="partnerId" name="거래처코드"></w2:column>
+    					<w2:column dataType="text" id="partnerNm" name="거래처명"></w2:column>
+    				</w2:columnInfo>
+    			</w2:dataList>
+    			<w2:dataList baseNode="list" repeatNode="map" id="dlt_refEmpList" saveRemovedData="true">
+    				<w2:columnInfo>
+    					<w2:column id="id" name="사번" dataType="text"></w2:column>
+    					<w2:column id="name" name="성명" dataType="text"></w2:column>
+    					<w2:column id="deptCd" name="부서코드" dataType="text"></w2:column>
+    					<w2:column id="deptNm" name="부서명" dataType="text"></w2:column>
+    					<w2:column id="delYn" name="삭제여부" dataType="text"></w2:column>
+    				</w2:columnInfo>
+    			</w2:dataList>
+
+
+    			<w2:dataList baseNode="list" repeatNode="map" id="dlt_bidFileList" saveRemovedData="true">
+    				<w2:columnInfo>
+    					<w2:column id="clsfct1" name="name1" dataType="text"></w2:column>
+    					<w2:column id="clsfct2" name="name2" dataType="text"></w2:column>
+    					<w2:column id="clsfct3" name="name3" dataType="text"></w2:column>
+    					<w2:column id="classType" name="name4" dataType="text"></w2:column>
+    					<w2:column id="fname" name="파일명" dataType="text"></w2:column>
+    					<w2:column id="createDate" name="생성일자" dataType="text"></w2:column>
+    					<w2:column id="psnr" name="name7" dataType="text"></w2:column>
+    					<w2:column id="floc" name="name8" dataType="text"></w2:column>
+    				</w2:columnInfo>
+    			</w2:dataList>
+
+    		</w2:dataCollection>
+    		<w2:workflowCollection />
+    		<xf:submission id="sbm_getBidInfo" ref="data:json,dma_bidRegForm"
+    			target='data:json,["dma_bidRegForm","dlt_bidItemList","dlt_bidPartnerList","dlt_refEmpList","dlt_bidFileList"]'
+    			action="/api/bidding/getBidInfo" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler=""
+    			customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submitdone="scwin.sbm_getBidInfo_submitdone"
+    			ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+    		<xf:submission id="sbm_getNextBidMsgNo" ref="" target="data:json,dma_bidRegForm" action="/api/bidding/getNextBidMsgNo"
+    			method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+    			mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submitdone="scwin.sbm_getNextBidMsgNo_submitdone" ev:submiterror=""
+    			abortTrigger="">
+    		</xf:submission>
+    		<xf:submission id="sbm_saveBidDeleteOrCancel" ref="data:json,dma_bidRegForm" target=""
+    			action="/api/bidding/saveBidDeleteOrCancel" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+    			errorHandler="" customHandler="" mode="asynchronous" processMsg="저장중..." ev:submit=""
+    			ev:submitdone="scwin.sbm_saveBidDeleteOrCancel_submitdone" ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+    		<xf:submission id="sbm_saveCertBidMst" ref="data:json,dma_bidRegForm" target="" action="/api/bidding/saveCertBidMst"
+    			method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+    			mode="asynchronous" processMsg="저장중..." ev:submit="" ev:submitdone="scwin.sbm_saveCertBidMst_submitdone" ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+
+    		<xf:submission id="sbm_saveBidCurntPersonAndDates" ref="data:json,dma_bidRegForm" target=""
+    			action="/api/bidding/saveBidCurntPersonAndDates" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+    			errorHandler="" customHandler="" mode="asynchronous" processMsg="저장중..." ev:submit="" ev:submitdone="scwin.sbm_saveBidCurntPersonAndDates_submitdone" ev:submiterror=""
+    			abortTrigger="">
+    		</xf:submission>
+
+    		<xf:submission id="sbm_saveReBid" ref="data:json,dma_bidRegForm" target="" action="/api/bidding/saveReBid" method="post"
+    			mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+    			processMsg="저장중..." ev:submit="" ev:submitdone="scwin.sbm_saveReBid_submitdone" ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+    		<xf:submission id="sbm_getBidItemDesc" ref='data:json,["dma_bidRegForm","dma_bidItemDesc"]' target="data:json,dma_bidItemDesc"
+    			action="/api/bidding/getBidItemDesc" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+    			errorHandler="" customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit=""
+    			ev:submitdone="scwin.sbm_getBidItemDesc_submitdone" ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+    		<xf:submission id="sbm_getBidItemDtlList" ref="data:json,dma_bidRegForm" target="data:json,dlt_bidItemList"
+    			action="/api/bidding/getBidItemDtlList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+    			errorHandler="" customHandler="" mode="asynchronous" processMsg="조회중..." ev:submit="" ev:submitdone="" ev:submiterror=""
+    			abortTrigger="">
+    		</xf:submission>
+
+
+
+    		<xf:submission id="sbm_saveRefEmpList" ref='data:json,["dma_bidRegForm",{"action":"modified","id":"dlt_refEmpList"}]' target=""
+    			action="/api/bidding/saveRefEmpList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+    			errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+    		<xf:submission id="sbm_saveBidPartnerList" ref='data:json,["dma_bidRegForm",{"action":"modified","id":"dlt_bidPartnerList"}]'
+    			target="" action="/api/bidding/saveBidPartnerList" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+    			errorHandler="" customHandler="" mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+    		<xf:submission id="sbm_saveBidReg"
+    			ref='data:json,["dma_bidRegForm",{"action":"modified","id":"dlt_bidItemList"}]'
+    			target="" action="/api/bidding/saveBidReg" method="post" mediatype="application/json" encoding="UTF-8" instance="" replace=""
+    			errorHandler="" customHandler="" mode="asynchronous" processMsg="저장중..." ev:submit="" ev:submitdone="scwin.sbm_saveBidReg_submitdone"
+    			ev:submiterror="" abortTrigger="">
+    		</xf:submission>
+
+
+
+
+    		
+    	</xf:model>
+    	<w2:layoutInfo />
+    	<w2:publicInfo method="" />
+    	<script lazy="false" type="text/javascript"><![CDATA[
+let isNewDoc = false;
+scwin.authenticationResolve = null;
+
+/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+	let codeOptions = [
+		{ "code": "BBKIND", "compID": "sbx_bidKind" },
+		{ "code": "BBBWAY", "compID": "sbx_bidWay" },
+		{ "code": "BBSTSS", "compID": "sbx_bidSts" },
+		{ "code": "BBAUCT", "compID": "sbx_bidAuctInfo" },
+		{ "code": "BBDLVC", "compID": "sbx_dlvCon" },
+		{ "code": "BBTERM", "compID": "sbx_dlvTerms" },
+		{ "code": "BBBDOC", "compID": "sbx_bidDoc" },
+	];
+	com.data.setElecContCommonCode(codeOptions);
+
+	// 다른 화면에서 입찰등록관리 조회 시
+	var param = $p.getParameter("paramData");
+	if (param.bidMsgNo) {
+		dma_bidRegForm.set("bidMsgNo", param.bidMsgNo);
+		com.sbm.execute(sbm_getBidInfo);
+		isNewDoc = false;
+	}
+
+	// 페이지로드시 파일업로드 옵션 셋팅
+	scwin.setFileUploadOptions();
+};
+
+scwin.sbm_getBidInfo_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		// 첨부파일 목록 추가
+		udc_fileMultiUpload.setFileList(dlt_bidFileList.getAllJSON());
+	}
+};
+
+/**
+ * 파일 업로드 옵션을 동적으로 설정하는 함수
+ */
+scwin.setFileUploadOptions = function () {
+	var options = {
+		maxFileCount: 10,
+		maxFileSize: 536870912,
+		totalFileSize: 2009715200,
+		subDir: "BID",
+		filter: "gif, jpg, bmp, png, zip, txt, ppt, pptx, xls, xlsx, doc, docx, xml, csv, pdf",
+		dataKey: dma_bidRegForm.get("bidMsgNo"),
+		clsfct2: 'KD',
+		classType: "BB"
+	};
+
+	// UDC에 옵션 설정
+	udc_fileMultiUpload.setFileUpload(options);
+};
+
+/**
+ * 경동 onclick
+ */
+scwin.btn_bidIdPop_onclick = function(e) {
+	let rowJSON = {};
+	let data = { data: rowJSON, callbackFn: "scwin.searchContInfoCallback" };
+	let options = {
+		id: "ContInfoPopup",
+		popupName: "계약사(갑) 정보",
+		modal: true,
+		width: 680, height: 430
+	};
+	com.win.openPopup("/ui/contPop/contInfoPopup.xml", options, data);
+};
+
+scwin.ipt_bidIdNm_onclick = function(e) {
+	scwin.btn_bidIdPop_onclick();
+};
+
+/**
+ * 경동 팝업 callback
+ */
+scwin.searchContInfoCallback = function (returnValue) {
+	let selectedContInfo = returnValue;
+	ipt_bidIdNm.setValue(selectedContInfo.companyNm);
+	ipt_bidId.setValue(selectedContInfo.companyId);
+	ipt_bidBizNo.setValue(selectedContInfo.companyBizNo);
+	ipt_bidAddress.setValue(selectedContInfo.companyAddr);
+}
+
+/**
+ * 현재 담당자 onclick
+ */
+scwin.btn_curntPersonPop_onclick = function(e) {
+	let rowJSON = {};
+	let data = { data: rowJSON, callbackFn: "scwin.searchEmpInfoCallback" };
+	let options = {
+		id: "EmpInfoPopup",
+		popupName: "사원 정보",
+		modal: true,
+		width: 680, height: 430
+	};
+	com.win.openPopup("/ui/contPop/empInfoPopup.xml", options, data);
+};
+
+scwin.ipt_bidCurntPersonNm_onclick = function(e) {
+	scwin.btn_curntPersonPop_onclick();
+};
+
+
+/**
+ * 현재 담당자 팝업 callback
+ */
+scwin.searchEmpInfoCallback = function (returnValue) {
+	let selectedEmpInfo = returnValue;
+	dma_bidRegForm.set("bidDept", selectedEmpInfo.deptCd);
+	ipt_bidDeptNm.setValue(selectedEmpInfo.deptNm);
+	dma_bidRegForm.set("bidCurntPerson", selectedEmpInfo.id);
+	ipt_bidCurntPersonNm.setValue(selectedEmpInfo.name);
+}
+
+/**
+ * 새문서 버튼 onclick
+ */
+scwin.btn_newDoc_onclick = function (e) {
+	com.sbm.execute(sbm_getNextBidMsgNo);
+};
+
+scwin.sbm_getNextBidMsgNo_submitdone = function (e) {
+	dma_bidRegForm.setEmptyValue();
+	dma_bidRegForm.set("bidMsgNo", e.responseJSON.dma_bidRegForm.bidMsgNo);
+	dma_bidRegForm.set("bidSts", 'A');
+	dma_bidRegForm.set("bidDay", $p.getCurrentServerDate('yyyyMMdd'));
+	dma_bidRegForm.set("bidOpenDay", $p.getCurrentServerDate('yyyyMMdd'));
+	dma_bidRegForm.set("bidFromDay", $p.getCurrentServerDate('yyyyMMdd'));
+	dma_bidRegForm.set("bidToDay", $p.getCurrentServerDate('yyyyMMdd'));
+	dma_bidRegForm.set("bidPerson", gcm.user.memberId);
+	dma_bidRegForm.set("bidPersonNm", gcm.user.memberNm);
+	dma_bidRegForm.set("bidCurntPerson", gcm.user.memberId);
+	dma_bidRegForm.set("bidCurntPersonNm", gcm.user.memberNm);
+	dma_bidRegForm.set("bidDept", gcm.user.deptCd);
+	dma_bidRegForm.set("bidDeptNm", gcm.user.deptNm);
+	dlt_bidFileList.removeAll();
+	dlt_bidPartnerList.removeAll();
+	dlt_refEmpList.removeAll();
+	dlt_bidFileList.removeAll();
+	// 첨부파일 초기화 및 option셋팅
+	udc_fileMultiUpload.setFileList(dlt_bidFileList.getAllJSON());
+	scwin.setFileUploadOptions();
+
+	isNewDoc = true;
+};
+
+/**
+ * 삭제/취소 버튼 onclick
+ */
+scwin.btn_delete_onclick = function (e) {
+	com.win.confirm("삭제/취소하시겠습니까?", function (res) {
+		if (res.clickValue) {
+			if (!validateNewDoc()) {
+				return;
+			}
+
+			let valInfo1 = [
+				{ id: "bidMsgNo", mandatory: true },
+				{
+					id: "bidSts",
+					mandatory: true,
+					valFunc: function (value) {
+						if (!["A", "B", "E"].includes(value)) {
+							return "입찰상태가 작성중/(재)입찰진행중에만 삭제/취소 가능합니다."
+						}
+					}
+				}
+			];
+
+			if (!com.data.validateGroup(grp_form1, valInfo1)) {
+				return;
+			}
+
+			com.sbm.execute(sbm_saveBidDeleteOrCancel);
+		}
+	});
+};
+
+scwin.sbm_saveBidDeleteOrCancel_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		com.win.alert("삭제/취소 처리되었습니다.");
+		com.sbm.execute(sbm_getBidInfo);
+	}
+};
+
+/**
+ * 공인인증등록 버튼 onclick
+ */
+scwin.btn_cert_onclick = function (e) {
+	com.win.confirm("공인인증 하시겠습니까? (사업자공인인증 필수사용)", function (res) {
+		if (res.clickValue) {
+			if (!validateNewDoc()) {
+				return;
+			}
+
+			let valInfo1 = [
+				{ id: "bidMsgNo", mandatory: true },
+				{
+					id: "bidSts",
+					mandatory: true,
+					valFunc: function (value) {
+						if (!["A", "E"].includes(value)) {
+							return "입찰상태가 작성중/재입찰일때만 공인인증 가능합니다."
+						}
+					}
+				}
+			];
+
+			if (!com.data.validateGroup(grp_form1, valInfo1)) {
+				return;
+			}
+
+			scwin.authentication()
+				.then(async function (res) {
+					console.log("첫 번째 시도 res===== ", res);
+					if (!res || !res.signerDN) {
+						// 두 번째 시도
+						return scwin.authentication();
+					}
+					return res;
+				})
+				.then(function (res) {
+					if (!res || !res.signerDN) {
+						com.win.alert("공인인증에 실패했습니다.");
+						return;
+					}
+
+					// 성공 시 처리
+					dma_bidRegForm.set("signkeyKd", res.signerDN);
+					dma_bidRegForm.set("signKdDate", res.certi_dt);
+					com.sbm.execute(sbm_saveCertBidMst);
+				})
+				.catch(function (error) {
+					console.error("인증 처리 중 오류 발생:", error);
+					com.win.alert("인증 처리 중 오류가 발생했습니다.");
+				});
+		}
+	});
+};
+
+scwin.authentication = function (param) {
+	return new Promise(function (resolve) {
+		scwin.authenticationResolve = resolve;
+		let popup = window.open('', 'popupChk', 'width=500, height=700, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no');
+
+		try {
+			popup.focus();
+
+			let form = document.createElement('form');
+			form.method = 'post';
+			form.action = "https://auth2.kdiwin.com/MagicLine4Web/MagicLine4Web/Certification.jsp";
+			form.target = 'popupChk';
+
+			let inputs = [
+				{ name: 'vendorCD', value: dma_bidRegForm.get("bidId") }, // 회사코드 필수 (이게 없으면 폐기라고 나옴)
+				{ name: 'CONTENT_NO', value: dma_bidRegForm.get("bidMsgNo") }, // 입찰관리번호
+				{ name: 'CONTENT_TYPE', value: "" }, //
+				{ name: 'actionURL', value: `${location.origin}/chk_sdr_success` } // TODO: 운영서버 주소로 변경해야함
+			];
+
+			inputs.forEach((item) => {
+				const input = document.createElement('input');
+				input.type = 'hidden';
+				input.name = item.name;
+				input.value = item.value;
+				form.appendChild(input);
+			});
+
+			// 로깅
+			console.log('=== Form HTML ===');
+			console.log(form.outerHTML);
+
+
+			document.body.appendChild(form);
+			form.submit();
+			form.parentElement.removeChild(form);
+
+			window.removeEventListener('message', scwin.authenticationCallback);
+			window.addEventListener('message', scwin.authenticationCallback);
+
+		} catch (e) {
+			popup.close();
+			com.win.alert("팝업이 차단되었습니다.차단을 해제하고 다시 시도하시거나,직접 열기 버튼을 클릭하여 진행해 주세요." + e.message);
+			resolve(null);
+		}
+	});
+}
+
+scwin.authenticationCallback = function (res) {
+	console.log("just res ====", res);
+	scwin.authenticationResolve(res.data);
+};
+
+scwin.sbm_saveCertBidMst_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		com.win.alert("공인인증이 정상처리되었습니다.");
+		com.sbm.execute(sbm_getBidInfo);
+	}
+};
+
+/**
+ * 담당/마감 버튼 onclick
+ */
+scwin.btn_modify_onclick = function (e) {
+	com.win.confirm("현재담당 또는 마감일자를 수정하시겠습니까?", function (res) {
+		if (res.clickValue) {
+			if (!validateNewDoc()) {
+				return;
+			}
+
+			let valInfo1 = [
+				{ id: "bidMsgNo", mandatory: true },
+				{ id: "bidSts", mandatory: true }
+			];
+
+			var valInfo2 = [
+				{ id: "bidDay", mandatory: true },
+				{ id: "bidOpenDay", mandatory: true },
+				{ id: "bidFromDay", mandatory: true },
+				{ id: "bidToDay", mandatory: true },
+				{ id: "bidTime", mandatory: true }
+			];
+
+			if (!com.data.validateGroup(grp_form1, valInfo1)
+				|| !com.data.validateGroup(grp_form2, valInfo2)) {
+				return;
+			}
+
+			com.sbm.execute(sbm_saveBidCurntPersonAndDates);
+		}
+	});
+};
+
+scwin.sbm_saveBidCurntPersonAndDates_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		com.win.alert("담당/마감이 수정되었습니다.");
+	}
+};
+
+/**
+ * 재입찰 버튼 onclick
+ */
+scwin.btn_reBid_onclick = function (e) {
+	com.win.confirm("재입찰하시겠습니까?", function (res) {
+		if (res.clickValue) {
+			if (!validateNewDoc()) {
+				return;
+			}
+
+			let valInfo1 = [
+				{ id: "bidMsgNo", mandatory: true },
+				{
+					id: "bidSts",
+					mandatory: true,
+					valFunc: function (value) {
+						if (value !== "G") {
+							return "입찰상태가 유찰일때만 재입찰 가능합니다."
+						}
+					}
+				}
+			];
+
+			if (!com.data.validateGroup(grp_form1, valInfo1)) {
+				return false;
+			}
+
+			com.sbm.execute(sbm_saveReBid);
+		}
+	});
+};
+
+scwin.sbm_saveReBid_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		com.win.alert("재입찰 처리되었습니다.");
+		com.sbm.execute(sbm_getBidInfo);
+	}
+};
+
+/**
+ * 입찰방식 변경
+ */
+scwin.sbx_bidWay_onchange = function (info) {
+	if (info.newValue === 'D') {
+		ipt_remark.setValue(
+			"1. 입찰참가격 : 당사로부터 승인된 공급업체\n" +
+			"2. 입찰보증금 : 없음\n" +
+			"3. 입찰자 결정방법 : 입찰방식에 따름.\n" +
+			"- 입찰 기간 종료 시, 공고된 방식조건대로 낙찰됨.\n" +
+			"- 업체선정 입찰방식 : 입찰방식 중 [업체선정] 시 입찰/낙찰 단가가 확정단가가 아닌\n" +
+			"  예상단가로서 업체 선정 용도로 참고하기 위함.\n" +
+			"4. 입찰 무효 : 업체의 정보나 입찰 정보가 사실과 다를 시 입찰 무효처리 가능함.\n" +
+			"5. 낙찰과는 별개로 계약성립은 별도 계약서 체결 절차가 필요함.\n" +
+			"6. 재입찰 및 재공고입찰 : 입찰공고 참고\n" +
+			"7. 입찰 취소 : 낙찰자 선정 前 사업계획 변경 등 불가피한 사유가 있을 경우 입찰 취소할 수 있음.\n" +
+			"8. 입찰 안내 : 안내 미숙지로 인해 발생하는 모든 책임은 입찰자에게 있음."
+		);
+	} else {
+		ipt_remark.setValue('');
+	}
+
+};
+
+/**
+ * 입찰대상 품목 추가 버튼 onclick
+ */
+scwin.btn_addBidItem_onclick = function (e) {
+	if (!validateNewDoc() || !validateForPartnerAndRefEmp()) {
+		return;
+	}
+
+	var idx = com.data.insertRow(grd_bidItem);
+	dlt_bidItemList.setCellData(idx, "bidMsgNo", dma_bidRegForm.get("bidMsgNo"));
+	dlt_bidItemList.setCellData(idx, "unit", "EA");
+	dlt_bidItemList.setCellData(idx, "curr", "KRW");
+	grd_bidItem.setFocusedCell(idx, "bidPart", true);
+		
+};
+
+/**
+ * 입찰대상 품목 onafteredit
+ */
+scwin.grd_bidItem_onafteredit = function (row, col, value) {
+	let colId = grd_bidItem.getColumnID(col);
+	if (colId === "bidPart") {
+		if (value) {
+			dma_bidItemDesc.set("bidPart", value);
+			com.sbm.execute(sbm_getBidItemDesc);
+		}
+	}
+};
+
+scwin.sbm_getBidItemDesc_submitdone = function (e) {
+	let selectedRowIndex = grd_bidItem.getFocusedRowIndex();
+	dlt_bidItemList.setRowJSON(selectedRowIndex, dma_bidItemDesc.getJSON(), true);
+
+	// fileNm 유무에 따라 도면 버튼 활성 컨트롤
+	let fileNm = dma_bidItemDesc.get("fileNm");
+	if (fileNm == null || fileNm == '') {
+		grd_bidItem.setCellDisabled(selectedRowIndex, "draw", true);
+	} else {
+		grd_bidItem.setCellDisabled(selectedRowIndex, "draw", false);
+	}
+};
+
+/**
+ * 입찰대상 품목 삭제 버튼 onclick
+ */
+scwin.btn_deleteBidItem_onclick = function (e) {
+	com.win.confirm("삭제하시겠습니까?", function (res) {
+		if (res.clickValue) {
+			if (!validateNewDoc() || !validateForPartnerAndRefEmp()) {
+				return;
+			}
+
+			if (grd_bidItem.getDataLength() === 0) {
+				com.win.alert("삭제할 데이터가 없습니다.");
+				return;
+			}
+
+			let selectedRowIndex = grd_bidItem.getFocusedRowIndex();
+			dlt_bidItemList.removeRow(selectedRowIndex);
+		}
+	});
+};
+
+/**
+ * 입찰대상 도면 버튼 클릭 이벤트 (2025.07.08 제거요청)
+ */
+// scwin.grd_bidItem_oncellclick = function (row, col, colId) {
+// 	if (colId === "draw") {
+// 		let rowObj = this.getRowJSON(row);
+// 		let fileNm = rowObj.fileNm;
+
+// 		if (rowObj.fileNm) {
+// 			let downloadUrl = 'http://srm.kdiwin.com/sap_pdf/' + fileNm;
+// 			if (rowObj.dokar == 'S10') {
+// 				downloadUrl = 'http://srm.kdiwin.com/sap_pdf/HEX/' + fileNm;
+// 			}
+// 			// 새 창에서 다운로드
+// 			window.open(downloadUrl, '_blank');
+// 		} else {
+// 			com.win.alert("파일 정보가 올바르지 않습니다.");
+// 		}
+
+// 		// 파일 다운로드 추가
+
+// 		// query USP_GET_ITEMDESC ::List4.BID_PART, ::Form1.BID_ID DBID = 0;
+// 		// List4.DOKAR = DOKAR;
+// 		// List4.FILENM = FILENM;
+
+// 		// MsgBox STAY, '파일을 여는 중입니다';
+// 		// LV_DOWN_URL = 'http://srm.kdiwin.com/sap_pdf/' || List4.FILENM;
+
+// 		// if(List4.DOKAR = 'S10')
+// 		// {
+// 		// 	LV_DOWN_URL = 'http://srm.kdiwin.com/sap_pdf/HEX/' || List4.FILENM;
+// 		// 	LocalPath = FileFolder();
+// 		// 	Download LV_DOWN_URL, LocalPath || '/' || List4.FILENM;
+// 		// }else
+// 		// {
+// 		// 	ShellOpen LV_DOWN_URL Wait;
+// 		// }
+
+// 		// MsgBox CLOSE;
+
+// 		// if (List4.DOKAR = 'S10') {
+// 		// 	MsgBox OK, '[' || _DOWNLOADPATH_ || '] 경로에 다운로드 되었습니다';
+// 		// }
+// 	}
+
+// };
+
+/**
+ * 입찰대상 거래처 추가 버튼 onclick
+ */
+scwin.btn_addBidVendor_onclick = function (e) {
+	if (!validateNewDoc() || !validateForPartnerAndRefEmp()) {
+		return;
+	}
+
+	let rowsJSON = [];
+	let data = { data: rowsJSON, callbackFn: "scwin.searchBidPartnerCallback" };
+	let options = {
+		id: "bidPartnerPopup",
+		popupName: "거래처 정보",
+		modal: true,
+		width: 680, height: 430
+	};
+	com.win.openPopup("/ui/bidding/popup/bidPartnerPopup.xml", options, data);
+};
+
+/**
+ * 입찰대상 거래처 팝업 callback
+ */
+scwin.searchBidPartnerCallback = function (returnValue) {
+	let selectedBidPartnerList = returnValue;
+	for (var i = 0; i < selectedBidPartnerList.length; i++){
+		// 중복데이터 제거
+		let matchedData = dlt_bidPartnerList.getMatchedData('partnerId', selectedBidPartnerList[i].partnerId);
+		if (matchedData.length === 0) {
+			dlt_bidPartnerList.setRowJSON(dlt_bidPartnerList.getRowCount(), selectedBidPartnerList[i]);
+		}
+	}
+
+	// 250630 입찰대상거래처 추가/삭제 시 저장
+	com.sbm.execute(sbm_saveBidPartnerList);
+}
+
+/**
+ * 입찰대상 거래처 삭제 버튼 onclick
+ */
+scwin.btn_deleteBidVendor_onclick = function (e) {
+	com.win.confirm("삭제하시겠습니까?", function (res) {
+		if (res.clickValue) {
+			if (!validateNewDoc() || !validateForPartnerAndRefEmp()) {
+				return;
+			}
+
+			if (grd_bidPartner.getDataLength() === 0) {
+				com.win.alert("삭제할 데이터가 없습니다.");
+				return;
+			}
+
+			let selectedRowIndex = grd_bidPartner.getFocusedRowIndex();
+			dlt_bidPartnerList.removeRow(selectedRowIndex);
+		}
+	});
+
+	// 250630 입찰대상거래처 추가/삭제 시 저장
+	com.sbm.execute(sbm_saveBidPartnerList);
+};
+
+/**
+ * 참조사원 추가 버튼 onclick
+ */
+scwin.btn_addRefEmp_onclick = function (e) {
+	if (!validateNewDoc() || !validateForPartnerAndRefEmp()) {
+		return;
+	}
+
+	let rowsJSON = [];
+	let data = { data: rowsJSON, callbackFn: "scwin.searchRefEmpInfoCallback" };
+	let options = {
+		id: "refEmpInfoPopup",
+		popupName: "사원 정보",
+		modal: true,
+		width: 680, height: 430
+	};
+	com.win.openPopup("/ui/bidding/popup/refEmpInfoPopup.xml", options, data);
+};
+
+/**
+ * 참조사원 팝업 callback
+ */
+scwin.searchRefEmpInfoCallback = function (returnValue) {
+	let selectedRefEmpInfoList = returnValue;
+	
+	for (var i = 0; i < selectedRefEmpInfoList.length; i++){
+		// 중복데이터 제거
+		let matchedData = dlt_refEmpList.getMatchedData('id', selectedRefEmpInfoList[i].id);
+		if (matchedData.length === 0) {
+			dlt_refEmpList.setRowJSON(dlt_refEmpList.getRowCount(), selectedRefEmpInfoList[i]);
+		}
+	}
+	// 250630 참조사원 추가/삭제 시 저장
+	com.sbm.execute(sbm_saveRefEmpList);
+}
+
+/**
+ * 참조사원 삭제 버튼 onclick
+ */
+scwin.btn_deleteRefEmp_onclick = function (e) {
+	com.win.confirm("삭제하시겠습니까?", function (res) {
+		if (res.clickValue) {
+			if (!validateNewDoc() || !validateForPartnerAndRefEmp()) {
+				return;
+			}
+
+			if (grd_refEmp.getDataLength() === 0) {
+				com.win.alert("삭제할 데이터가 없습니다.");
+				return;
+			}
+
+			let selectedRowIndex = grd_refEmp.getFocusedRowIndex();
+			dlt_refEmpList.removeRow(selectedRowIndex);
+			
+			// 250630 참조사원 추가/삭제 시 저장
+			com.sbm.execute(sbm_saveRefEmpList);
+		}
+	});
+};
+
+/**
+ * 저장 버튼 onclick
+ */
+scwin.btn_save_onclick = function (e) {
+	com.win.confirm("저장하시겠습니까?", function (res) {
+		if (res.clickValue) {
+			let valInfo1 = [
+				{ id: "bidMsgNo", mandatory: true },
+				{ id: "bidKind", mandatory: true },
+				{ id: "bidWay", mandatory: true },
+				{
+					id: "bidSts", mandatory: true,
+					valFunc: function (value) {
+						if (!["A", "E"].includes(value)) {
+							return "입찰상태가 작성중/재입찰일때만 저장 가능합니다."
+						}
+					}
+				},
+				{ id: "bidAuctInfo", mandatory: true },
+				{ id: "bidId", mandatory: true }
+			];
+
+			var valInfo2 = [
+				{ id: "dlvCon", mandatory: true },
+				{ id: "dlvTerms", mandatory: true },
+				{ id: "bidDay", mandatory: true },
+				{ id: "bidOpenDay", mandatory: true, 
+					valFunc: function (value) {
+						// 개찰예정일이 입찰기간(TO)보다 이전이면 입찰기간(TO)으로 변경
+						let bidToDay = dma_bidRegForm.get("bidToDay");
+						if (value < bidToDay) {
+							dma_bidRegForm.set("bidOpenDay", bidToDay);
+						}
+					}
+				},
+				{ id: "bidFromDay", mandatory: true },
+				{ id: "bidToDay", mandatory: true },
+				{ id: "bidTime", mandatory: true, valFunc: scwin.validateTimeFormat }
+			];
+
+			var valInfo3 = [
+				{ id: "bidPersonNm", mandatory: true },
+				{ id: "bidCurntPersonNm", mandatory: true },
+				{ id: "bidSubject", mandatory: true }
+			];
+
+			if (!com.data.validateGroup(grp_form1, valInfo1)
+				|| !com.data.validateGroup(grp_form2, valInfo2)
+				|| !com.data.validateGroup(grp_form3, valInfo3)) {
+				return;
+			}
+
+			// 입찰대상 품목 저장 유효성 검사
+			if (!validateSaveBidItemList()) {
+				return;
+			}
+
+			com.sbm.execute(sbm_saveBidReg);
+		}
+	});
+};
+
+scwin.sbm_saveBidReg_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		isNewDoc = false;
+
+		const fileModifiedCount = udc_fileMultiUpload.getUpdatedFile().length;
+		if (fileModifiedCount > 0) {
+			const datakey = dma_bidRegForm.get("bidMsgNo");
+			udc_fileMultiUpload.startFileUpload(datakey);
+		}
+
+		com.win.alert("저장되었습니다.");
+		// com.sbm.execute(sbm_getBidInfo);
+	}
+};
+
+/**
+ * 파일 업로드 완료 후 호출되는 콜백 함수
+ * @param {String} isSuccess 파일 전송 성공 여부 (1개라도 업로드에 실패한 파일이 있으면 false를 반환함)
+ */
+scwin.udc_fileMultiUploadBasic_onFileUploadDone = function (isSuccess) {
+    console.log("isSuccess ==== ", isSuccess);
+    com.sbm.execute(sbm_getBidInfo);
+};
+
+function validateNewDoc() {
+	if (isNewDoc) {
+		com.win.alert("저장된 입찰관리번호가 아닙니다.");
+		return false;
+	}
+	return true;
+}
+
+function validateForPartnerAndRefEmp() {
+	let valInfo1 = [
+		{ id: "bidMsgNo", mandatory: true },
+		{
+			id: "bidSts",
+			mandatory: true,
+			valFunc: function (value) {
+				if (!["A", "E"].includes(value)) {
+					return "입찰상태가 작성중일때만 추가/삭제 가능합니다."
+				}
+			}
+		}
+	];
+
+	if (!com.data.validateGroup(grp_form1, valInfo1)) {
+		return false;
+	}
+
+	return true;
+}
+
+
+/**
+ * 입찰대상 품목 저장 유효성검사
+ */
+function validateSaveBidItemList() {
+	let bidKind = dlt_elecCommonCodeBBKIND.getAllJSON().find(obj => obj.COM_CD === dma_bidRegForm.get("bidKind"));
+	if (dlt_bidItemList.getRowCount() > 1 && bidKind.cd2 === 'S') {
+		com.win.alert("단일품목만 입력할 수 있는 입찰유형입니다.");
+		return false;
+	}
+
+	let valInfo = [
+		{ id: "bidPart", mandatory: true },
+		{ id: "bidPartSpec", mandatory: true },
+		{ id: "unit", mandatory: true },
+		{ id: "curr", mandatory: true },
+		{ id: "basicPrice", mandatory: true },
+	]
+	if (!com.data.validateGridView(grd_bidItem, valInfo)) {
+		return false;
+	}
+
+	return true;
+}
+
+scwin.inputFormat = function(data) {
+	if (!com.util.isEmpty(data) && data.length === 6) {
+		return data.substring(0, 2) + ":" + data.substring(2, 4) + ":" + data.substring(4, 6);
+	}
+	return data;
+};
+
+scwin.validateTimeFormat = function(data) {
+	if (!/^\d{6}$/.test(data)) {
+		return "시간 형식이 올바르지 않습니다. (예: 125000)";
+	}
+
+	const hh = parseInt(data.substring(0, 2), 10);
+	const mm = parseInt(data.substring(2, 4), 10);
+	const ss = parseInt(data.substring(4, 6), 10);
+
+	if (hh < 0 || hh > 23) return "시간(HH)은 00~23 사이여야 합니다.";
+	if (mm < 0 || mm > 59) return "분(MM)은 00~59 사이여야 합니다.";
+	if (ss < 0 || ss > 59) return "초(SS)는 00~59 사이여야 합니다.";
+};
+
+//달력 열기 이외의 영역을 클릭한 경우 달력 닫기
+scwin.div_body_onclick = function(e) {
+	var obj = e.composedPath()[0];
+	udc_cal.hideCalendar($(obj).prop("id"));
+};
+]]></script>
+    	<w2:require as="udc_fromToCalendar" type="page" variableClone="true" src="/cm/udc/fromToCalendar.xml"></w2:require>
+    	<w2:require as="udc_fileMultiUploadBasic4" type="page" variableClone="true" src="/cm/udc/fileMultiUploadBasic4.xml"></w2:require>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    <xf:group class="sub_contents flex_gvw" id="div_body" style="" ev:onclick="scwin.div_body_onclick">
+    	<xf:group style="" id="" class="table-head">
+    		<xf:group style="" id="" class="right">
+    			<xf:trigger style="" id="btn_newDoc" type="button" class="btn_cm ico-refresh" ev:onclick="scwin.btn_newDoc_onclick">
+    				<xf:label><![CDATA[새문서]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger style="" id="btn_delete" type="button" class="btn_cm ico-trash" ev:onclick="scwin.btn_delete_onclick">
+    				<xf:label><![CDATA[삭제/취소]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger style="" id="btn_cert" type="button" class="btn_cm ico-auth" ev:onclick="scwin.btn_cert_onclick">
+    				<xf:label><![CDATA[공인인증등록]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm ico-extend" id="btn_modify" style="" type="button" ev:onclick="scwin.btn_modify_onclick">
+    				<xf:label><![CDATA[담당/마감]]></xf:label>
+    			</xf:trigger>
+    			<xf:trigger class="btn_cm ico-end" ev:onclick="scwin.btn_reBid_onclick" id="btn_reBid" style="" type="button">
+    				<xf:label><![CDATA[재입찰]]></xf:label>
+    			</xf:trigger>
+
+
+
+    			<xf:trigger class="btn_cm btn-blue " ev:onclick="scwin.btn_save_onclick" id="btn_save" style="width:80px;" type="button">
+    				<xf:label><![CDATA[저장]]></xf:label>
+    			</xf:trigger>
+    		</xf:group>
+    	</xf:group>
+    	<xf:group style="margin-bottom:30px;" id="grp_form1" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="관리 번호"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:180px;" id="ipt_bidMsgNo" class="" readOnly="true" ref="data:dma_bidRegForm.bidMsgNo"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="관련문서번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:180px;" id="ipt_bidNo" class="" ref="data:dma_bidRegForm.bidNo"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="입찰유형"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 submenuSize="auto" ref="data:dma_bidRegForm.bidKind" appearance="minimal" disabledClass="w2selectbox_disabled" chooseOption="true"
+    						style="width:180px;" disabled="false" id="sbx_bidKind" allOption="" direction="auto" chooseOptionLabel="">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    			</xf:group>
+
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="입찰방식"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 ref="data:dma_bidRegForm.bidWay" submenuSize="auto" appearance="minimal" disabledClass="w2selectbox_disabled" chooseOption="true"
+    						disabled="false" style="width:180px;" allOption="" id="sbx_bidWay" direction="auto" chooseOptionLabel="" ev:onchange="scwin.sbx_bidWay_onchange">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="입찰상태"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="true" direction="auto" disabled="true"
+    						disabledClass="w2selectbox_disabled" id="sbx_bidSts" ref="data:dma_bidRegForm.bidSts" style="width:180px;" submenuSize="auto" chooseOptionLabel="$blank">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="낙찰통보"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 ref="data:dma_bidRegForm.bidAuctInfo" submenuSize="auto" appearance="minimal" disabledClass="w2selectbox_disabled" chooseOption="true"
+    						disabled="false" style="width:180px;" allOption="" id="sbx_bidAuctInfo" direction="auto" chooseOptionLabel="">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="경동"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="div_bidId" class="search-inp">
+    						<xf:trigger type="button" style="" id="btn_bidIdPop" class="btn-srch" ev:onclick="scwin.btn_bidIdPop_onclick">
+    						</xf:trigger><xf:input style="width:38%;" id="ipt_bidId" class="" readOnly="true" ref="data:dma_bidRegForm.bidId"></xf:input>
+    						<xf:input style="width:60%;margin-left:5px;" id="ipt_bidIdNm" class="" readOnly="true" ref="data:dma_bidRegForm.bidIdNm" ev:onclick="scwin.ipt_bidIdNm_onclick"></xf:input>
+    					</xf:group>    					
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="사업자번호"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="ipt_bidBizNo" class="" ref="data:dma_bidRegForm.bidBizNo"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="주소"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="ipt_bidAddress" class="" ref="data:dma_bidRegForm.bidAddress"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    	<xf:group style="margin-bottom:30px;" id="grp_form2" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="납품조건"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="true" chooseOptionLabel="" direction="auto"
+    						disabled="false" disabledClass="w2selectbox_disabled" id="sbx_dlvCon" ref="data:dma_bidRegForm.dlvCon" style="width:180px;" submenuSize="auto">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="인도조건"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="true" chooseOptionLabel="" direction="auto"
+    						disabled="false" disabledClass="w2selectbox_disabled" id="sbx_dlvTerms" ref="data:dma_bidRegForm.dlvTerms" style="width:180px;" submenuSize="auto">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="제출서류"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:select1 allOption="" appearance="minimal" chooseOption="true" chooseOptionLabel="" direction="auto"
+    						disabled="false" disabledClass="w2selectbox_disabled" id="sbx_bidDoc" ref="data:dma_bidRegForm.bidDoc" style="width:180px;" submenuSize="auto">
+    						<xf:choices></xf:choices>
+    					</xf:select1>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="공고일"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<w2:inputCalendar style="width:100%;" id="ipt_bidDay" calendarValueType="yearMonthDate" ref="data:dma_bidRegForm.bidDay"></w2:inputCalendar>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="개찰예정일"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<w2:inputCalendar style="width:130px;" id="ipt_bidOpenDay" calendarValueType="yearMonthDate" ref="data:dma_bidRegForm.bidOpenDay"></w2:inputCalendar>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="입찰기간"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<w2:udc_fromToCalendar refStDt="bidFromDay" refDataMap="dma_bidRegForm" style="" id="udc_cal" refEdDt="bidToDay"></w2:udc_fromToCalendar>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="마감시간"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="ipt_bidTime" placeholder="00:00:00" class="" ref="data:dma_bidRegForm.bidTime" dataType="time" displayFormatter="scwin.inputFormat" initValue="000000" maxlength="6"></xf:input>
+    				</xf:group>
+
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>2</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+
+    	</xf:group>
+    	<xf:group style="margin-bottom:5px;" id="grp_form3" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style="width:240px;"></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="입찰담당"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="ipt_bidPersonNm" class="" readOnly="true" ref="data:dma_bidRegForm.bidPersonNm"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="입찰부서"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="ipt_bidDeptNm" class="" readOnly="true" ref="data:dma_bidRegForm.bidDeptNm"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="현재담당"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:group id="div_bidCurntPerson" class="search-inp">
+    						<xf:input class="" id="ipt_bidCurntPersonNm" style="width:100%;" readOnly="true" ref="data:dma_bidRegForm.bidCurntPersonNm" ev:onclick="scwin.ipt_bidCurntPersonNm_onclick"></xf:input>
+    						<xf:trigger type="button" style="" id="btn_empInfoPop" class="btn-srch" ev:onclick="scwin.btn_curntPersonPop_onclick">
+    						</xf:trigger>
+    					</xf:group>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="전화"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="ipt_bidDeptTel" style="width:100%;" ref="data:dma_bidRegForm.bidDeptTel"></xf:input>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="HP"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input class="" id="ipt_bidHp" style="width:100%;" ref="data:dma_bidRegForm.bidPersonHp"></xf:input>
+    				</xf:group>
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="입찰명"></w2:textbox>
+    					<w2:textbox tagname="span" style="" id="" label="*" class="required"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>3</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:input style="width:100%;" id="ipt_bidSubject" class="" ref="data:dma_bidRegForm.bidSubject"></xf:input>
+    				</xf:group>
+
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>2</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    				</xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="비고"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>5</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<xf:textarea id="ipt_remark" style="width:794px;height:70px;" ref="data:dma_bidRegForm.remark"></xf:textarea>
+    				</xf:group>
+    				<xf:group class="" style="" tagname="td">
+    					<w2:attributes>
+    						<w2:colspan>2</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    	<w2:textbox style="" id="" label="" class="desc1"></w2:textbox>
+    	<xf:group class="table-head" id="">
+    			<w2:textbox class="title1" id="" label="입찰대상 품목" style="margin-bottom:0;"></w2:textbox>
+    			<xf:group class="right" id="" style="">
+    				<xf:trigger class="btn_cm  ico-plus" id="btn_addBidItem" style=""
+    					type="button" ev:onclick="scwin.btn_addBidItem_onclick">
+    					<xf:label><![CDATA[추가]]></xf:label>
+    				</xf:trigger>
+    				<xf:trigger class="btn_cm  ico-trash" id="btn_deleteBidItem" style="" type="button" ev:onclick="scwin.btn_deleteBidItem_onclick">
+    					<xf:label><![CDATA[삭제]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    	</xf:group>
+    	<xf:group class="table1 type-small" id="" style="">
+
+					<w2:gridView autoFit="allColumn" checkAllType="false" class="type-small" dataList="data:dlt_bidItemList" keepDefaultColumnWidth="true" 
+						rowNumVisible="false" ev:onafteredit="scwin.grd_bidItem_onafteredit" ev:oncellclick="scwin.grd_bidItem_oncellclick" copyType="default" 
+						visibleRowNum="3" rowStatusHeaderValue="상태" rowStatusVisible="false" hideDeletedRow="true" focusMode="cell" id="grd_bidItem" 
+						style="min-height:100px;margin-bottom:40px;" dataDragSelect="`" tooltipDisplay="true">
+						<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+						<w2:header id="header1" style="">
+							<w2:row id="row1" style="">
+								<w2:column width="70" inputType="text" id="column28" value="입찰관리번호" displayMode="label" hidden="true"></w2:column>
+								<w2:column width="70" inputType="text" id="column29" value="순번" displayMode="label" hidden="true"></w2:column>
+								<w2:column width="50" inputType="text" id="column8" value="품목" displayMode="label"></w2:column>
+								<w2:column width="70" inputType="text" id="column7" value="품목내역" displayMode="label"></w2:column>
+								<w2:column width="30" inputType="text" id="column6" value="단위" displayMode="label"></w2:column>
+								<w2:column width="40" inputType="text" id="column5" value="예상수량" displayMode="label"></w2:column>
+								<w2:column width="30" inputType="text" id="column4" value="통화" displayMode="label"></w2:column>
+								<w2:column width="50" inputType="text" id="column3" value="기준단가" displayMode="label"></w2:column>
+								<w2:column width="70" inputType="text" id="column36" value="dokar" displayMode="label" hidden="true"></w2:column>
+								<w2:column width="30" inputType="text" id="column2" value="PDF" displayMode="label" hidden="true"></w2:column>
+								<w2:column width="30" inputType="text" id="column18" value="도면" displayMode="label" hidden="true"></w2:column>
+								<w2:column width="70" inputType="text" id="column19" value="비고" displayMode="label"></w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody id="gBody1" style="">
+							<w2:row id="row2" style="">
+								<w2:column width="70" inputType="text" id="bidMsgNo" displayMode="label"></w2:column>
+								<w2:column width="70" inputType="text" id="psnr" displayMode="label"></w2:column>
+								<w2:column width="50" inputType="text" id="bidPart" displayMode="label" embeddedInput="true"></w2:column>
+								<w2:column width="70" inputType="text" id="bidPartSpec" displayMode="label" embeddedInput="true"></w2:column>
+								<w2:column width="30" inputType="select" id="unit" displayMode="label"  ref="" class="customEmbedded type-select">
+									<w2:choices>
+										<w2:item>
+											<w2:label><![CDATA[EA]]></w2:label>
+											<w2:value><![CDATA[EA]]></w2:value>
+										</w2:item>
+										<w2:item>
+											<w2:label><![CDATA[KG]]></w2:label>
+											<w2:value><![CDATA[KG]]></w2:value>
+										</w2:item>
+										<w2:item>
+											<w2:label><![CDATA[인]]></w2:label>
+											<w2:value><![CDATA[PER]]></w2:value>
+										</w2:item>
+									</w2:choices>
+								</w2:column>
+								<w2:column defaultValue="0" dataType="number" width="40" displayFormat="#,###" inputType="text" id="qty"
+									displayMode="label" embeddedInput="true">
+								</w2:column>
+								<w2:column width="30" inputType="select" id="curr" displayMode="label" ref="" class="customEmbedded type-select">
+									<w2:choices>
+										<w2:item>
+											<w2:label><![CDATA[KRW]]></w2:label>
+											<w2:value><![CDATA[KRW]]></w2:value>
+										</w2:item>
+										<w2:item>
+											<w2:label><![CDATA[USD]]></w2:label>
+											<w2:value><![CDATA[USD]]></w2:value>
+										</w2:item>
+										<w2:item>
+											<w2:label><![CDATA[EUR]]></w2:label>
+											<w2:value><![CDATA[EUR]]></w2:value>
+										</w2:item>
+									</w2:choices>
+								</w2:column>
+								<w2:column defaultValue="0" width="50" inputType="text" id="basicPrice" displayMode="label" dataType="number" displayFormat="#,###" cembeddedInput="true"></w2:column>
+								<w2:column width="70" inputType="text" id="dokar" displayMode="label"></w2:column>
+								<w2:column width="30" inputType="text" id="fileNm" displayMode="label"></w2:column>
+								<w2:column width="30" inputType="button" id="draw" value="열기" displayMode="label" disabled="true"></w2:column>
+								<w2:column width="70" inputType="text" id="rmk" displayMode="label" embeddedInput="true"></w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+    	<xf:group style="margin-bottom:40px;" id="" class="wrap-type1">
+    		<xf:group id="" class="type-small">
+    			<xf:group id="" class="title">
+    				<xf:group id="" class="tit">
+    					<w2:textbox style="" id="" label="입찰대상 거래처" class="title1"></w2:textbox>
+    				</xf:group>
+    				<xf:group style="" id="" class="right">
+    					<xf:trigger style="" id="btn_addBidVendor" type="button" class="btn_cm  ico-plus" ev:onclick="scwin.btn_addBidVendor_onclick">
+    						<xf:label><![CDATA[추가]]></xf:label>
+    					</xf:trigger>
+    					<xf:trigger style="" id="btn_deleteBidVendor" type="button" class="btn_cm  ico-trash" ev:onclick="scwin.btn_deleteBidVendor_onclick">
+    						<xf:label><![CDATA[삭제]]></xf:label>
+    					</xf:trigger>
+    				</xf:group>
+
+    			</xf:group>
+    			<w2:gridView captionTitle="" ev:oncellclick="scwin.grd_bidMst_oncellclick" scrollByColumnAdaptive="false"
+    				rowNumVisible="false" rowStatusWidth="" useCtrlOnMultisort="true" checkReadOnlyOnCut="" keepDefaultColumnWidth="true"
+    				scrollByColumn="false" rowStatusHeaderValue="상태" fixedRow="0" adaptive="" focusMode="row" rowStatusVisible="false"
+    				tooltipDisplay="true" dataList="data:dlt_bidPartnerList" filterFocusMode="" style="min-height:100px;" autoFit="allColumn"
+    				id="grd_bidPartner" visibleRowNum="3" useCtrlKey="false" class="wq_gvw" fixedRightColumn="0" readOnly="true" hideDeletedRow="true" copyType="native">
+    				<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    				<w2:header style="" id="header1">
+    					<w2:row style="" id="row1">
+    						<w2:column width="70" inputType="text" style="" id="column2" value="거래처코드" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column1" value="거래처명" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:header>
+    				<w2:gBody style="" id="gBody1">
+    					<w2:row style="" id="row2">
+    						<w2:column width="70" inputType="text" style="" readOnly="true" id="partnerId" value="" displayMode="label" displayFormatter="com.data.formatPartnerId"></w2:column>
+    						<w2:column width="70" inputType="text" style="" readOnly="true" id="partnerNm" value="" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:gBody>
+    			</w2:gridView>
+    		</xf:group>
+    		<xf:group style="" id="" class="type-small">
+    			<xf:group id="" class="title">
+    				<xf:group id="" class="tit">
+    					<w2:textbox style="" id="" label="참조사원" class="title1"></w2:textbox>
+    				</xf:group>
+    				<xf:group style="" id="" class="right">
+    					<xf:trigger style="" id="btn_addRefEmp" type="button" class="btn_cm  ico-plus" ev:onclick="scwin.btn_addRefEmp_onclick">
+    						<xf:label><![CDATA[추가]]></xf:label>
+    					</xf:trigger>
+    					<xf:trigger style="" id="btn_deleteRefEmp" type="button" class="btn_cm  ico-trash" ev:onclick="scwin.btn_deleteRefEmp_onclick">
+    						<xf:label><![CDATA[삭제]]></xf:label>
+    					</xf:trigger>
+    				</xf:group>
+    			</xf:group>
+    			<w2:gridView captionTitle="" ev:oncellclick="scwin.grd_bidMst_oncellclick" scrollByColumnAdaptive="false"
+    				rowNumVisible="false" rowStatusWidth="" useCtrlOnMultisort="true" checkReadOnlyOnCut="" keepDefaultColumnWidth="true"
+    				scrollByColumn="false" rowStatusHeaderValue="상태" fixedRow="0" adaptive="" focusMode="row" tooltipDisplay="true" dataList="data:dlt_refEmpList" filterFocusMode="" style="min-height:100px;" autoFit="allColumn"
+    				id="grd_refEmp" visibleRowNum="3" useCtrlKey="false" class="wq_gvw" fixedRightColumn="0" readOnly="true" hideDeletedRow="true" copyType="native">
+    				<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    				<w2:header style="" id="header1">
+    					<w2:row style="" id="row1">
+    						<w2:column width="70" inputType="text" style="" id="column9" value="사번" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column10" value="성명" displayMode="label"></w2:column>
+    						<w2:column hidden="true" width="70" inputType="text" style="" id="column2" value="부서코드" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column1" value="부서명" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:header>
+    				<w2:gBody style="" id="gBody1">
+    					<w2:row style="" id="row2">
+    						<w2:column width="70" inputType="text" style="" id="id" value="" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="name" value="" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="deptCd" value="" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="deptNm" value="" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:gBody>
+    			</w2:gridView>
+    		</xf:group>
+
+    	</xf:group>
+    	<w2:textbox style="" id="" label="파일첨부" class="title1"></w2:textbox>
+    	<xf:group style="margin-bottom:30px;" id="" class="table-write2">
+    		<xf:group adaptive="" adaptiveThreshold="" tagname="table" style="" tabIndex="" id="" class="">
+    			<w2:attributes>
+    				<w2:summary></w2:summary>
+    			</w2:attributes>
+    			<xf:group tagname="colgroup">
+    				<xf:group tagname="col" style="width:140px;"></xf:group>
+    				<xf:group tagname="col" style=""></xf:group>
+    			</xf:group>
+    			<xf:group tagname="tr" style="">
+    				<xf:group tagname="th" style="" class="">
+    					<w2:textbox tagname="span" style="" id="" label="파일첨부"></w2:textbox>
+    				</xf:group>
+    				<xf:group tagname="td" style="" class="">
+    					<w2:attributes>
+    						<w2:colspan>1</w2:colspan>
+    						<w2:rowspan>1</w2:rowspan>
+    					</w2:attributes>
+    					<w2:udc_fileMultiUploadBasic4 filter="gif, jpg, bmp, png, zip, txt, ppt, pptx, xls, xlsx, doc, docx, xml, csv, pdf"
+    						maxFileCount="10" style="width: 100%;height: 191px;" totalFileSize="2009715200" maxFileSize="536870912" fileGrpSeq="" id="udc_fileMultiUpload">
+    					</w2:udc_fileMultiUploadBasic4>
+    				</xf:group>
+    			</xf:group>
+    		</xf:group>
+
+    	</xf:group>
+    	
+    </xf:group></body>
+</html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.batch.contract.mail.mapper.ContractMailMapper">
+
+
+    <!-- 계약 만료 알림 메일 Batch - 알림 주기 설정 조회 -->
+    <select id="selectAlarmConfigs" resultType="AlarmConfigDto">
+        /*ContractMailMapper.selectAlarmConfigs */
+        SELECT
+            CD as cd,
+            CDNAME as cdName,
+            convert(NUMERIC, CD2) as diffDay
+            FROM T_COM_COMCODE WITH(NOLOCK)
+        WHERE BSPCD = 'AA'
+            AND CD_IND = 'EXTD'
+            AND CD_IND != CD
+            AND USEYN = 'Y'
+        ORDER BY convert(NUMERIC, CD2)
+    </select>
+
+    <!-- 계약 만료 알림 메일 Batch - 기존 데이터 삭제 -->
+    <delete id="deleteContSendMail">
+        /*ContractMailMapper.deleteContSendMail */
+        DELETE FROM T_CONT_SEND_MAIL
+    </delete>
+
+    <!-- 계약 만료 알림 메일 Batch - 부서별 알림 데이터 생성 -->
+    <insert id="insertDepartmentAlarmData">
+        /*ContractMailMapper.insertDepartmentAlarmData */
+        INSERT INTO T_CONT_SEND_MAIL(
+            CLSFCT, CNT, CONT_TO_DAY, CONT_DEPT, CONT_PERSON,
+            CONT_MSGNO, CONT_PARTNER_ID, CONT_PARTNER_NM
+        )
+        SELECT
+            'A' AS CLSFCT,
+            COUNT(CONT_MSGNO) AS CNT,
+            CONT_TO_DAY,
+            CONT_DEPT,
+            ' ' AS CONT_PERSON,
+            MAX(CONT_MSGNO) AS CONT_MSGNO,
+            MAX(CONT_PARTNER_ID) AS CONT_PARTNER_ID,
+            MAX(CONT_PARTNER_NM) AS CONT_PARTNER_NM
+        FROM T_CONT_CONTMST WITH(NOLOCK)
+        WHERE CONT_STS = 'D'
+            AND AUTO_ALARM_KIND = #{alarmKind}
+            AND CONT_SECRTY != 'C'
+            AND CONT_TO_DAY = #{targetDate}
+        GROUP BY CONT_DEPT, CONT_TO_DAY
+    </insert>
+
+    <!-- 계약 만료 알림 메일 Batch - 개인별 알림 데이터 생성 -->
+    <insert id="insertPersonalAlarmData">
+        /*ContractMailMapper.insertPersonalAlarmData */
+        INSERT INTO T_CONT_SEND_MAIL(
+            CLSFCT, CNT, CONT_TO_DAY, CONT_DEPT, CONT_PERSON,
+            CONT_PARTNER_ID, CONT_PARTNER_NM, CONT_MSGNO
+        )
+        SELECT
+            'B' AS CLSFCT,
+            COUNT(CONT_MSGNO) AS CNT,
+            CONT_TO_DAY,
+            CONT_DEPT,
+            CONT_CURNT_PERSON,
+            MAX(CONT_PARTNER_ID) AS CONT_PARTNER_ID,
+            MAX(CONT_PARTNER_NM) AS CONT_PARTNER_NM,
+            MAX(CONT_MSGNO) AS CONT_MSGNO
+        FROM T_CONT_CONTMST WITH(NOLOCK)
+        WHERE CONT_STS = 'D'
+            AND AUTO_ALARM_KIND = #{alarmKind}
+            AND CONT_SECRTY = 'C'
+            AND CONT_TO_DAY = #{targetDate}
+        GROUP BY CONT_CURNT_PERSON, CONT_DEPT, CONT_TO_DAY
+    </insert>
+
+    <!-- 계약 만료 알림 메일 Batch - 전체 메일 발송 대상 조회 -->
+    <select id="selectContractMailList" resultType="ContractMailDto">
+        /*ContractMailMapper.selectContractMailList */
+        SELECT
+            B.EMAIL as email,
+            SUBSTRING(A.CONT_TO_DAY, 1, 4) + '-' + SUBSTRING(A.CONT_TO_DAY, 5, 2) + '-' + SUBSTRING(A.CONT_TO_DAY, 7, 2) AS contToDay,
+            A.CNT as cnt,
+            A.CONT_MSGNO as contMsgNo,
+            A.CONT_PARTNER_ID as contPartnerId,
+            A.CONT_PARTNER_NM as contPartnerNm,
+            A.CONT_DEPT as contDept,
+            A.CONT_PERSON as contPerson,
+            A.CLSFCT as clsfct
+        FROM T_CONT_SEND_MAIL A WITH(NOLOCK)
+        INNER JOIN T_COM_EMP B WITH(NOLOCK) ON (
+            (A.CLSFCT = 'A' AND A.CONT_DEPT = B.DEPTCD) OR
+            (A.CLSFCT = 'B' AND A.CONT_PERSON = B.ID)
+        )
+        WHERE B.EMAIL IS NOT NULL
+            AND B.EMAIL != ''
+        ORDER BY A.CLSFCT, A.CONT_DEPT, A.CONT_PERSON
+    </select>
+</mapper>

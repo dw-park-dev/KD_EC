@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="현장주소" dataType="text"></w2:column>
+						<w2:column id="col4" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col5" name="적용시작일" dataType="text"></w2:column>
+						<w2:column id="col6" name="적용종료일" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[1001]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[서울 강남구 대치동 510]]></col3>
+							<col4><![CDATA[20203030]]></col4>
+							<col5><![CDATA[2025-02-20]]></col5>
+							<col6><![CDATA[2025-02-20]]></col6>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList11" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="name1" dataType="text"></w2:column>
+						<w2:column id="col2" name="단납문서" dataType="text"></w2:column>
+						<w2:column id="col3" name="품목" dataType="text"></w2:column>
+						<w2:column id="col4" name="자제" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제내역" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="할인총수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="기출교수량" dataType="text"></w2:column>
+						<w2:column id="col9" name="출고잔량" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+						<w2:row>
+							<col2><![CDATA[0230393]]></col2>
+							<col3><![CDATA[00010]]></col3>
+							<col4><![CDATA[PASDN13917]]></col4>
+							<col5><![CDATA[NPW-36KD,LN,FF,B,고효율]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[3]]></col8>
+							<col9><![CDATA[0]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList12" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="단납현장" dataType="text"></w2:column>
+						<w2:column id="col2" name="납품처/현장" dataType="text"></w2:column>
+						<w2:column id="col3" name="납품문서" dataType="text"></w2:column>
+						<w2:column id="col4" name="품목" dataType="text"></w2:column>
+						<w2:column id="col5" name="자제" dataType="text"></w2:column>
+						<w2:column id="col6" name="할인단가" dataType="text"></w2:column>
+						<w2:column id="col7" name="기출고수량" dataType="text"></w2:column>
+						<w2:column id="col8" name="출고잔량" dataType="text"></w2:column>
+						<w2:column id="col9" name="삭제" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[001300]]></col1>
+							<col2><![CDATA[대곡초등학교]]></col2>
+							<col3><![CDATA[0237361]]></col3>
+							<col4><![CDATA[01030]]></col4>
+							<col5><![CDATA[0138938PWNA]]></col5>
+							<col6><![CDATA[810,000]]></col6>
+							<col7><![CDATA[3]]></col7>
+							<col8><![CDATA[0]]></col8>
+							<col9><![CDATA[1]]></col9>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+
+scwin.btnNoticeRegPopup = function(e) {
+	var options = {
+			"id" : "Notice",
+			'popupName' : "공지사항등록",
+			'width' : 1000,	// 우측 팝업이라 width 값과 popupName 은 의미 없음
+		};
+	var popupUrl = "/ui/PUB/noticeRegPopup.xml";
+
+	com.win.openPopup(popupUrl, options);
+};
+
+
+scwin.btn_trigger2_onclick = function(e) {
+	com.win.confirm('삭제하시겠습니까?');
+
+};
+
+scwin.btn_trigger4_onclick = function(e) {
+	com.win.alert('경고입니다.');
+};
+
+scwin.btn_trigger12_onclick = function(e) {
+	var options = {
+			"id" : "ooo",
+			'popupName' : "부서 정보",
+			'width' : 520,
+			'height' : 640,
+		};
+	var popupUrl = "/ui/PUB/departInfoPopup_PUB.xml";
+
+	com.win.openPopup(popupUrl, options);
+};
+
+scwin.btn_trigger14_onclick = function(e) {
+var options = {
+			"id" : "ooo",
+			'popupName' : "사원 정보",
+			'width' : 520,
+			'height' : 640,
+		};
+	var popupUrl = "/ui/PUB/empInfoPopup_PUB.xml";
+
+	com.win.openPopup(popupUrl, options);
+};
+
+scwin.btn_trigger15_onclick = function(e) {
+	var options = {
+			"id" : "ooo",
+			'popupName' : "설문 참여",
+			'width' : 380,
+			'height' : 302,
+		};
+	var popupUrl = "/ui/PUB/survey_AlertPopup.xml";
+
+	com.win.openPopup(popupUrl, options);
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents">
+    	<xf:group id="" class="popup-head">
+    		<xf:group style="" id="" class="title">
+    			<xf:group id="" class="tit">
+    				<w2:textbox tagname="strong" style="" id="" label="팝업"></w2:textbox>
+    			</xf:group>
+
+    		</xf:group>
+
+    	</xf:group>
+    	<w2:textbox id="" label="팝업" style="margin-bottom:15px;" tagname="div" class="title1 "></w2:textbox>
+    	<xf:group id="" class="" style="margin-bottom:40px;">
+    		<xf:trigger class="btn_cm btn-blue" ev:onclick="scwin.btnNoticeRegPopup" id="btn_trigger9" style="" type="button">
+    			<xf:label><![CDATA[오른쪽팝업]]></xf:label>
+    		</xf:trigger>
+    		<xf:trigger class="btn_cm btn-blue" id="btn_trigger2" style="" type="button" ev:onclick="scwin.btn_trigger2_onclick">
+    			<xf:label><![CDATA[컨펌팝업]]></xf:label>
+    		</xf:trigger>
+    		<xf:trigger class="btn_cm btn-blue" id="btn_trigger4" style="" type="button" ev:onclick="scwin.btn_trigger4_onclick">
+    			<xf:label><![CDATA[알러트팝업]]></xf:label>
+    		</xf:trigger>
+    		<xf:trigger class="btn_cm btn-blue" id="btn_trigger12" style="" type="button" ev:onclick="scwin.btn_trigger12_onclick">
+    			<xf:label><![CDATA[부서정보]]></xf:label>
+    		</xf:trigger>
+    		<xf:trigger class="btn_cm btn-blue" id="btn_trigger14" style="" type="button" ev:onclick="scwin.btn_trigger14_onclick">
+    			<xf:label><![CDATA[사원정보]]></xf:label>
+    		</xf:trigger>
+    		<xf:trigger class="btn_cm btn-blue" ev:onclick="scwin.btn_trigger15_onclick" id="trigger1" style="" type="button">
+    			<xf:label><![CDATA[설문 참여]]></xf:label>
+    		</xf:trigger>
+    	</xf:group>
+    </xf:group>
+	</body>
+</html>

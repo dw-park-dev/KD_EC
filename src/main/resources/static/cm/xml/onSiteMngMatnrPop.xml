@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+        <w2:type>COMPONENT</w2:type>
+        <w2:buildDate/>
+        <w2:MSA/>
+        <xf:model>
+        	<w2:dataCollection baseNode="map">
+        		<w2:dataMap baseNode="map" id="dma_search">
+        			<w2:keyInfo>
+        				<w2:key id="memberId" name="로그인한 유저 아이디" dataType="text"></w2:key>
+        				<w2:key id="installProductGroupCode" name="설치제품코드" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        		<w2:dataList baseNode="list" repeatNode="map" id="dlt_matnr" saveRemovedData="true">
+        			<w2:columnInfo>
+        				<w2:column id="productCode" name="자재코드" dataType="text"></w2:column>
+        				<w2:column id="productName" name="자재내역" dataType="text"></w2:column>
+        			</w2:columnInfo>
+        		</w2:dataList>
+        		<w2:dataMap baseNode="map" id="dma_price">
+        			<w2:keyInfo>
+        				<w2:key id="key1" name="name1" dataType="text"></w2:key>
+        			</w2:keyInfo>
+        		</w2:dataMap>
+        	</w2:dataCollection>
+        	<w2:workflowCollection />
+        	<xf:submission id="sbm_matnr" ref='data:json,{"id":"dma_search","key":"search"}'
+        		target='data:json,{"id":"dlt_matnr","key":"result.productList"}' action="/api/v1/partner/getProductCodeByMemberId"
+        		method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler=""
+        		mode="asynchronous" processMsg="" ev:submit="" ev:submitdone="" ev:submiterror="" abortTrigger="">
+        	</xf:submission>
+        </xf:model>
+        <w2:layoutInfo/>
+        <w2:publicInfo method=""/>
+        <script lazy="false" type="text/javascript"><![CDATA[scwin.onpageload = function() {
+    var parameterData = com.data.getParameter();
+    dma_search.setJSON(parameterData);
+
+    com.sbm.execute(sbm_matnr);
+};
+scwin.gridView1_oncellclick = function(row,col,colId) {
+    var data = {
+        "productCode" : gridView1.getCellDisplayData(row, 0),
+        "productName" : gridView1.getCellDisplayData(row, 1)
+    }
+
+    com.win.closePopup(data, 'scwin.callBackMatnr');
+};
+]]></script>
+    </head>
+    <body ev:onpageload="scwin.onpageload">
+    	<xf:group class="sub_contents" id="" style="height:80.52%;">
+    		<xf:group class="titbox" id="" style="height:50%;">
+    			<w2:textbox class="" id="" label="자재조회" style="" tagname="h3"></w2:textbox>
+    			<xf:group adaptiveThreshold="" class="gvwbox" id="" style="">
+    				<w2:gridView autoFit="allColumn" checkReadOnlyOnPasteEnable="" class="table1" dataList="data:dlt_matnr"
+    					defaultCellHeight="26" focusMode="row" id="gridView1" scrollByColumn="false" scrollByColumnAdaptive="false"
+    					style = "height:896.99%;"
+    					visibleRowNum="10" ev:oncellclick="scwin.gridView1_oncellclick">
+    					<w2:caption id="caption2" style="" value="this is a grid caption."></w2:caption>
+    					<w2:header id="header2" style="">
+    						<w2:row id="row3" style="">
+    							<w2:column blockSelect="false" displayMode="label" id="column12" inputType="text" removeBorderStyle="false"
+    								value="자재코드" width="70">
+    							</w2:column>
+    							<w2:column blockSelect="false" displayMode="label" id="column11" inputType="text" removeBorderStyle="false"
+    								value="자재내역" width="70">
+    							</w2:column>
+    						</w2:row>
+    					</w2:header>
+    					<w2:gBody id="gBody2" style="">
+    						<w2:row id="row4" style="">
+    							<w2:column blockSelect="false" displayMode="label" id="productCode" inputType="text" removeBorderStyle="false"
+    								width="70" readOnly="true">
+    							</w2:column>
+    							<w2:column blockSelect="false" displayMode="label" id="productName" inputType="text" removeBorderStyle="false"
+    								width="70" readOnly="true">
+    							</w2:column>
+
+    						</w2:row>
+    					</w2:gBody>
+    				</w2:gridView>
+    			</xf:group>
+    		</xf:group>
+    	</xf:group>
+    </body>
+</html>

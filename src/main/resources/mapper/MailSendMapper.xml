@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kdiwin.kdpp.common.mapper.MailSendMapper">
+
+    <insert id="insertMailLog" parameterType="com.kdiwin.kdpp.common.dto.MailSendLogDto">
+        INSERT INTO T_COM_MAILSEND (
+            SUBJECT,
+            CONTENT,
+            SEND_DATE,
+            MAIL_SERVER,
+            USERNM,
+            URL,
+            TO_MAIL,
+            FROM_MAIL,
+            WDATE
+        ) VALUES (
+            #{subject},
+            #{content},
+            #{sendDate},
+            #{mailServer},
+            #{userNm},
+            #{url},
+            #{toMail},
+            #{fromMail},
+            GETDATE()
+        )
+    </insert>
+
+
+</mapper>

@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM004M01" meta_programName="메뉴 관리" meta_programDesc="메뉴를 관리하는 화면" meta_author="Inswave Systems" meta_date="2021.02.25" meta_vertical_guides="" meta_horizontal_guides="627">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="dlt_codeGrp" baseNode="list" saveRemovedData="true" repeatNode="map" ev:oncelldatachange="">
+					<w2:columnInfo>
+						<w2:column id="cdInd" name="대분류" dataType="text"></w2:column>
+						<w2:column id="cdName" name="대분류명" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="dlt_commonGrp" baseNode="list" saveRemovedData="true" repeatNode="map" ev:oncelldatachange=""
+					ev:onbeforerowpositionchange="scwin.dlt_commonGrp_onbeforerowpositionchange">
+					<w2:columnInfo>
+						<w2:column id="bspCd" name="시스템코드" dataType="text"></w2:column>
+						<w2:column id="cdInd" name="대분류" dataType="text"></w2:column>
+						<w2:column id="cdName" name="대분류명" dataType="text"></w2:column>
+						<w2:column id="querySeq" name="순서" dataType="text"></w2:column>
+						<w2:column id="rmk" name="비고" dataType="text"></w2:column>
+						<w2:column id="delYn" name="삭제" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="dlt_commonCode" baseNode="list" saveRemovedData="true" repeatNode="map" ev:oncelldatachange="">
+					<w2:columnInfo>
+						<w2:column id="bspCd" name="시스템코드" dataType="text"></w2:column>
+						<w2:column id="cdInd" name="대분류" dataType="text"></w2:column>
+						<w2:column id="cd" name="코드1" dataType="text"></w2:column>
+						<w2:column id="cdName" name="소분류명" dataType="text"></w2:column>
+						<w2:column id="querySeq" name="순서" dataType="text"></w2:column>
+						<w2:column id="cd2" name="CD2" dataType="text"></w2:column>
+						<w2:column id="cd2Name" name="CD2명" dataType="text"></w2:column>
+						<w2:column id="cd3" name="CD3" dataType="text"></w2:column>
+						<w2:column id="cd3Name" name="CD3명" dataType="text"></w2:column>
+						<w2:column id="cd4" name="CD4" dataType="text"></w2:column>
+						<w2:column id="cd4Name" name="CD4명" dataType="text"></w2:column>
+						<w2:column id="cd5" name="CD5" dataType="text"></w2:column>
+						<w2:column id="cd5Name" name="CD5명" dataType="text"></w2:column>
+						<w2:column id="cd6" name="CD6" dataType="text"></w2:column>
+						<w2:column id="cd6Name" name="CD6명" dataType="text"></w2:column>
+						<w2:column id="rmk" name="비고" dataType="text"></w2:column>
+						<w2:column id="useYn" name="사용여부" dataType="text"></w2:column>
+						<w2:column id="modEmpNo" name="모바일번호" dataType="text"></w2:column>
+						<w2:column id="delYn" name="삭제" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="map" id="dma_search">
+					<w2:keyInfo>
+						<w2:key id="bspCd" name="타입" dataType="text"></w2:key>
+						<w2:key id="cdInd" name="name1" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap baseNode="map" id="dma_dtlSearch" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="bspCd" name="타입"></w2:key>
+						<w2:key dataType="text" id="cdInd" name="name1"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="dlt_menuSearchItem" baseNode="list" saveRemovedData="true" repeatNode="map">
+					<w2:columnInfo>
+						<w2:column id="menuNm" name="name1" dataType="text"></w2:column>
+						<w2:column id="menuCd" name="name2" dataType="text"></w2:column>
+						<w2:column id="parentMenuNm" name="name3" dataType="text"></w2:column>
+						<w2:column id="menuLevel" name="name4" dataType="number"></w2:column>
+						<w2:column id="parentMenuCd" name="name5" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" ev:onremoverow="scwin.dlt_file_onremoverow" id="dlt_file" repeatNode="map"
+					saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="chk" name="선택" dataType="text" ignoreStatus="true"></w2:column>
+						<w2:column id="FILE_SEQ" name="파일순번" dataType="number"></w2:column>
+						<w2:column id="DATA_SEQ" name="데이터순번" dataType="number"></w2:column>
+						<w2:column id="FILE_GRP_SEQ" name="파일그룹순번" dataType="number"></w2:column>
+						<w2:column id="FILE_STORED_PATH" name="파일저장경로" dataType="text"></w2:column>
+						<w2:column id="STORED_FILE_NM" name="저장파일명" dataType="text"></w2:column>
+						<w2:column id="ORIGIN_FILE_NM" name="원본파일명" dataType="text"></w2:column>
+						<w2:column id="FILE_SIZE" name="파일크기" dataType="text"></w2:column>
+						<w2:column id="status" name="파일전송상태" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_getCodeGrpList" ref="data:json,dma_search" target="data:json,dlt_codeGrp" action="/api/common/getCodeGrpList"
+				method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+				processMsg="" ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getCodeGrpList_submitdone" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getCommonGroupList" ref="data:json,dma_search" target="data:json,dlt_commonGrp" action="/api/common/getCommonGroupList"
+				method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+				processMsg="" ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getCommonGroupList_submitdone" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_getContCommonCodeList" ref="data:json,dma_dtlSearch" target="data:json,dlt_commonCode" action="/api/common/getContCommonCodeList"
+				method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+				processMsg="" ev:submit="" ev:submiterror="" ev:submitdone="scwin.sbm_getContCommonCodeList_submitdone" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_saveGrp" ref='data:json,{"action":"modified","id":"dlt_commonGrp"}'
+				target='' action="/api/common/saveCommonGrpList" method="post" mediatype="application/json" encoding="UTF-8"
+				instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="저장중입니다..." ev:submit="" ev:submitdone="scwin.sbm_saveGrp_submitdone" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="sbm_saveGrpCodeAll" ref='data:json,[{"id":"dlt_commonGrp","action":"modified"},{"id":"dlt_commonCode","action":"modified"}]' target=""  action="/api/common/saveCommonGrpAll"
+				method="post" mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous"
+				processMsg="저장중 입니다..." ev:submit="" ev:submitdone="scwin.sbm_saveGrpCodeAll_submitdone" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[/**
+ * 마지막에 선택한 Code Group Row Index
+ */
+let selectedCodeGrpIdx = 0;
+
+/**
+ * 초기 스크립트 수행 함수 정의
+ * sbm_menuSearchItem은 검색박스에 검색어들을 나열한다.
+ */
+scwin.onpageload = function () {
+	var codeOptions = [{ "code": "AACTBD", "compID": "sbx_system" }];
+	com.data.setElecContCommonCode(codeOptions);
+
+	// com.win.setEnterKeyEvent(tbl_search, scwin.btn_search_onclick);
+};
+
+/**
+ * 화면 초기화 데이터가 모두 로딩되면 발생하는 이벤트
+ */
+scwin.ondataload = function () {
+	com.sbm.execute(sbm_getCodeGrpList);
+	scwin.btn_search_onclick();
+};
+
+/**
+ * sbx_system 변경 시 코드그룹 조회
+ */
+scwin.sbx_system_onviewchange = function (info) {
+	com.sbm.execute(sbm_getCodeGrpList);
+};
+
+scwin.btn_search_onclick = function () {
+	selectedCodeGrpIdx = 0;
+
+	if (com.data.isModified(dlt_commonCode)) {
+		com.win.confirm(com.data.getMessage("MSG_CM_00049"),
+			function (res) {
+				if (res.clickValue === true) {
+					com.data.undoAll(dlt_commonCode);
+					com.sbm.execute(sbm_getCommonGroupList);
+				}
+			}
+		);
+	} else {
+		com.sbm.execute(sbm_getCommonGroupList);
+	}
+
+};
+
+scwin.sbm_getCommonGroupList_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		dlt_commonCode.removeAll();
+		spn_grpCnt.setValue(dlt_commonGrp.getRowCount());
+	}
+};
+
+/**
+ * 공통그룹코드의 row 선택시 발생하며 하위 코드리스트에 변경사항 있는 경우에는 저장여부를 묻고, 아닌 경우에는 하위 리스트를 조회한다.
+ */
+scwin.dlt_commonGrp_onbeforerowpositionchange = function (info) {
+	selectedCodeGrpIdx = info.newRowIndex;
+	if (com.data.isModified(dlt_commonCode)) {
+		com.win.confirm(com.data.getMessage("MSG_CM_00048") + " " + com.data.getMessage("MSG_CM_00001"), scwin.saveGrpCodeAll);
+		return false;
+	} else {
+		var status_row = dlt_commonGrp.getRowStatus(info.newRowIndex);
+		if (status_row == "C") {
+			dlt_commonCode.removeAll();
+			dlt_commonCode.reform();
+			spn_codeCnt.setValue(dlt_commonCode.getRowCount());
+		} else {
+			var cdInd = dlt_commonGrp.getCellData(info.newRowIndex, "cdInd");
+			if (cdInd) {
+				dma_dtlSearch.set("bspCd", dma_search.get("bspCd"));
+				dma_dtlSearch.set("cdInd", cdInd);
+				com.sbm.execute(sbm_getContCommonCodeList);
+			}
+		}
+	}
+};
+
+scwin.sbm_getContCommonCodeList_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		spn_codeCnt.setValue(dlt_commonCode.getRowCount());
+	}
+};
+
+/**
+ * 공통코드 그룹의 추가 버튼 클릭시 하나의 row를 추가한다.
+ */
+scwin.btn_addGroup_onclick = function () {
+	if (com.data.isModified(dlt_commonGrp)) {
+		com.win.confirm(com.data.getMessage("MSG_CM_00050") + " " + com.data.getMessage("MSG_CM_00001"), scwin.saveGrp);
+	} else {
+		var idx = com.data.insertRow(grd_commonGroup);
+		dlt_commonGrp.setCellData(idx, "bspCd", dma_search.get("bspCd"));
+		dlt_commonGrp.setCellData(idx, "useYn", 'Y');
+		dlt_commonGrp.setCellData(idx, "delYn", 'N');
+		dlt_commonGrp.setCellData(idx, "querySeq", "0");
+		grd_commonGroup.setCellReadOnly(idx, "cdInd", false);
+		grd_commonGroup.setFocusedCell(idx, "cdInd", true);
+	}
+};
+
+/**
+ * 코드그룹 취소 버튼 클릭 시 데이타를 이전 상태로 바꾸고 추가된 것들은 삭제한다.
+ */
+scwin.btn_cancelGrp_onclick = function () {
+	com.data.undoGridView(grd_commonGroup);
+};
+
+
+scwin.btn_addCode_onclick = function (e) {
+	var focusRowIdx = grd_commonGroup.getFocusedRowIndex();
+	if (focusRowIdx == -1) {
+		com.win.alert(com.data.getMessage("MSG_CM_00014"));
+	} else {
+		var rowStatus = dlt_commonGrp.getRowStatus(focusRowIdx);
+		if (rowStatus == "C") {
+			com.win.alert(com.data.getMessage("MSG_CM_00015"));
+		} else {
+			var idx = com.data.insertRow(grd_commonCode);
+
+			var cdInd = dlt_commonGrp.getCellData(focusRowIdx, "cdInd");
+			dlt_commonCode.setCellData(idx, "bspCd", dma_search.get("bspCd"));
+			dlt_commonCode.setCellData(idx, "cdInd", cdInd);
+			dlt_commonCode.setCellData(idx, "useYn", 'Y');
+			dlt_commonCode.setCellData(idx, "delYn", 'N');
+			dlt_commonCode.setCellData(idx, "querySeq", "0");
+			grd_commonCode.setCellReadOnly(idx, "cd", false);
+			grd_commonCode.setFocusedCell(idx, "cd", true);
+		}
+	}
+};
+
+/**
+ * 코드 취소 버튼 클릭 시 수정된 데이타의 상태를 원본으로 돌리고 추가된 데이타는 지운다.
+ */
+scwin.btn_cancelCode_onclick = function () {
+	com.data.undoGridView(grd_commonCode);
+};
+
+scwin.btn_saveGrp_onclick = function (e) {
+	scwin.saveData();
+};
+
+
+scwin.saveData = function () {
+	if (com.data.isModified(dlt_commonGrp) && com.data.isModified(dlt_commonCode)) {
+		com.win.confirm(com.data.getMessage("MSG_CM_00011") + " " + com.data.getMessage("MSG_CM_00010"), scwin.saveGrpCodeAll);
+	} else if (com.data.isModified(dlt_commonGrp)) {
+		com.win.confirm(com.data.getMessage("MSG_CM_00012") + " " + com.data.getMessage("MSG_CM_00010"), scwin.saveGrp);
+	} else if (com.data.isModified(dlt_commonCode)) {
+		com.win.confirm(com.data.getMessage("MSG_CM_00013") + " " + com.data.getMessage("MSG_CM_00010"), scwin.saveGrpCodeAll);
+	} else {
+		com.win.alert(com.data.getMessage("MSG_CM_00005"));
+	}
+}
+
+/**
+ * 공통코드 그룹리스트에서 rowStatus C,U,D,E 상태(Modify)인 것만 저장한다.
+ */
+scwin.saveGrp = function (res) {
+	if (scwin.validateCodeGroup()) {
+		if (res.clickValue === true) {
+			com.sbm.execute(sbm_saveGrp);
+		}
+	}
+};
+
+scwin.sbm_saveGrp_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		com.win.alert("저장되었습니다.");
+		com.sbm.execute(sbm_getCommonGroupList);
+	}
+};
+
+scwin.saveGrpCodeAll = function (res) {
+	if (scwin.validateCode()) {
+		if (res.clickValue === true) {
+			com.sbm.execute(sbm_saveGrpCodeAll);
+		}
+	}
+};
+
+scwin.sbm_saveGrpCodeAll_submitdone = function (e) {
+	if (com.sbm.getResultCode(e) == gcm.MESSAGE_CODE.STATUS_SUCCESS) {
+		com.win.alert("저장되었습니다.");
+		com.sbm.execute(sbm_getContCommonCodeList);
+	}
+};
+
+/**
+ * 코드 그룹의 필수 입력 정보를 체크한다.
+ */
+scwin.validateCodeGroup = function () {
+	var valInfo = [
+		{ id: "cdInd", mandatory: true },
+		{ id: "cdName", mandatory: true },
+		{ id: "querySeq", mandatory: true }
+	];
+	return com.data.validateGridView(grd_commonGroup, valInfo);
+};
+
+/**
+ * 코드의 필수 입력 정보를 체크한다.
+ */
+scwin.validateCode = function () {
+	var valInfo = [
+		{ id: "cdInd", mandatory: true },
+		{ id: "cd", mandatory: true },
+		{ id: "cdName", mandatory: true },
+		{ id: "querySeq", mandatory: true }
+	];
+	return com.data.validateGridView(grd_commonCode, valInfo);
+};
+
+scwin.btn_excelCommonGroup_onclick = function(e) {
+	let options = {
+		fileName: "코드그룹"
+	}
+	com.data.downloadGridViewExcel(grd_commonGroup, options);
+};
+
+scwin.btn_excelCommonCode_onclick = function(e) {
+	let options = {
+		fileName: "공통코드"
+	}
+	com.data.downloadGridViewExcel(grd_commonCode, options);	
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group class="sub_contents flex_gvw" id="" style="">
+			<w2:wframe id="" src="../../cm/xml/contentHeader.xml" style="display:none;"></w2:wframe>
+			<!-- <w2:textbox id="" label="운영코드관리" style="" class="title2"></w2:textbox> -->
+			<xf:group class="shbox" id="tbl_search" style="">
+				<xf:group class="shbox_inner" id="" style="">
+					<xf:group adaptive="layout" adaptiveThreshold="768" class="w2tb tb" id="" style="width:100%;" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="colgroup">
+							<xf:group style="width:100px;" tagname="col"></xf:group>
+							<xf:group style="width:300px;" tagname="col"></xf:group>
+							<xf:group style="widt" tagname="col"></xf:group>
+						</xf:group>
+						<xf:group style="" tagname="tr">
+							<xf:group class="w2tb_th " style="" tagname="th">
+								<w2:textbox class="" id="" label="시스템" style=""></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:select1 ref="data:dma_search.bspCd" submenuSize="auto" appearance="minimal"
+									disabledClass="w2selectbox_disabled" chooseOption="" disabled="false" style="width:100px;margin-right:10px;" allOption=""
+									id="sbx_system" class="" direction="auto" ev:onviewchange="scwin.sbx_system_onviewchange">
+								</xf:select1>
+								<xf:select1 allOption="" appearance="minimal" class="" direction="auto" disabled="false"
+									disabledClass="w2selectbox_disabled" id="sbx_codeGroup" ref="data:dma_search.cdInd" renderType="native" style="width:150px;"
+									submenuSize="auto" chooseOption="true" chooseOptionLabel="선택하세요">
+									<xf:choices>
+										<xf:itemset nodeset="data:dlt_codeGrp">
+											<xf:label ref="cdName"></xf:label>
+											<xf:value ref="cdInd"></xf:value>
+										</xf:itemset>
+									</xf:choices>
+								</xf:select1>
+							</xf:group>
+							<xf:group class="w2tb_td" style="" tagname="td">
+								<xf:trigger class="btn_cm sch" disabled="" ev:onclick="scwin.btn_search_onclick" id="trigger1" style=""
+									type="button">
+									<xf:label><![CDATA[조회]]></xf:label>
+								</xf:trigger>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group class="btn_shbox" id="" style="">
+					
+				</xf:group>
+			</xf:group>
+			<xf:group style="" id="" class="dfbox">
+				<w2:textbox label="코드그룹" style="" id="" class="" tagname="h3"></w2:textbox>
+				<xf:group style="" id="" class="fr">
+					<w2:textbox class="sum" id="spn_grpCnt" label="0" style="" dataType="number" displayFormat="#,###"></w2:textbox>
+					<w2:textbox class="" id="" label="건" style=""></w2:textbox>
+
+					<xf:trigger type="button" style="" id="btn_addGroup" class="btn_cm row_add" ev:onclick="scwin.btn_addGroup_onclick">
+						<xf:label><![CDATA[추가]]></xf:label>
+					</xf:trigger>
+					<xf:trigger class="btn_cm" id="btn_cancelGrp" style="" type="button" ev:onclick="scwin.btn_cancelGrp_onclick">
+						<xf:label><![CDATA[취소]]></xf:label>
+					</xf:trigger>
+					<xf:trigger class="btn_cm ico-excel" id="btn_excelCommonGroup" style="" type="button" disabled="" ev:onclick="scwin.btn_excelCommonGroup_onclick">
+						<xf:label><![CDATA[엑셀다운로드]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+			<xf:group adaptiveThreshold="" class="gvwbox wq_flx type-small" id="" style="">
+				<w2:gridView autoFit="allColumn" class="wq_gvw" dataList="data:dlt_commonGrp" 
+					ev:onrowindexchange="" fixedColumnWithHidden="true"
+					id="grd_commonGroup" ignoreCellClick="false" rowNumVisible="true" rowStatusWidth=""
+					scrollByColumn="false" style="height:243px;" useShiftKey="true"  copyType="native"
+					keepDefaultColumnWidth="true" autoFitMinWidth="1024" sortable="false" defaultCellHeight="26" rowNumHeaderValue="No." oddEvenColorDisplay="false">
+					<w2:header id="header1" style="">
+						<w2:row id="row2" style="">
+							<!-- <w2:column blockSelect="false" displayMode="label" fixColumnWidth="true" id="chk" inputType="checkbox" style="" value="" width="40" checkboxLabel="선택"></w2:column> -->
+							<w2:column blockSelect="false" displayMode="label" id="H_CD_IND" inputType="text" style="" value="대분류"
+								width="79">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CDNAME" inputType="text" style="" value="대분류명"
+								width="214" class="req">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_QUERYSEQ" inputType="text" style="" value="순서"
+								width="113">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_RMK" inputType="text" style="" value="비고"
+								width="197">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column1" inputType="text" removeBorderStyle="false"
+								style="" value="삭제" width="70">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody id="gBody4" style="">
+						<w2:row id="row5" style="">
+							<!-- <w2:column blockSelect="false" displayMode="label" id="chk" inputType="checkbox" style="" width="40" checkboxLabel="선택"></w2:column> -->
+							<w2:column blockSelect="false" id="cdInd" inputType="text" width="171" style="" readOnly="true"></w2:column>
+							<w2:column blockSelect="false" id="cdName" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="querySeq" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="rmk" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" checkboxLabel="선택" displayMode="label" id="delYn" inputType="checkbox"
+								removeBorderStyle="false" style="" value="" width="50" valueType="other" trueValue="Y" escapeFormatter="" falseValue="N"
+								defaultValue="N">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group style="" id="" class="dfbox">
+				<w2:textbox label="코드" style="" id="" class="" tagname="h3"></w2:textbox>
+				<xf:group style="" id="" class="fr">
+					<w2:textbox class="sum" id="spn_codeCnt" label="0" style="" dataType="number" displayFormat="#,###"></w2:textbox>
+					<w2:textbox class="" id="" label="건" style=""></w2:textbox>
+
+					<xf:trigger type="button" style="" id="btn_addCode" class="btn_cm row_add" ev:onclick="scwin.btn_addCode_onclick">
+						<xf:label><![CDATA[추가]]></xf:label>
+					</xf:trigger>
+					<xf:trigger class="btn_cm" id="btn_cancelCode" style="" type="button" ev:onclick="scwin.btn_cancelCode_onclick">
+						<xf:label><![CDATA[취소]]></xf:label>
+					</xf:trigger>
+					<xf:trigger class="btn_cm ico-excel" id="btn_excelCommonCode" style="" type="button" disabled="" ev:onclick="scwin.btn_excelCommonCode_onclick">
+						<xf:label><![CDATA[엑셀다운로드]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+			<xf:group adaptiveThreshold="" class="gvwbox wq_flx type-small" id="" style="">
+				<w2:gridView autoFit="allColumn" class="wq_gvw" dataList="data:dlt_commonCode" ev:oncellclick="" copyType="native"
+					ev:oneditkeyup="scwin.grd_commonCode_oneditkeyup" fixedColumnWithHidden="true" id="grd_commonCode" ignoreCellClick="false"
+					rowNumVisible="true" rowStatusWidth="" scrollByColumn="false" style="height:243px;" useShiftKey="true" keepDefaultColumnWidth="true"
+					autoFitMinWidth="1024" sortable="false" defaultCellHeight="26" rowNumHeaderValue="No." oddEvenColorDisplay="false">
+					<w2:header id="header1" style="">
+						<w2:row id="row2" style="">
+							<!-- <w2:column blockSelect="false" displayMode="label" fixColumnWidth="true" id="chk" inputType="checkbox" style="" value="" width="40" checkboxLabel="선택"></w2:column> -->
+							<w2:column blockSelect="false" displayMode="label" id="H_CD_IND" inputType="text" style="" value="코드1"
+								width="100" hidden="true">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD" inputType="text" style="" value="코드1"
+								width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CDNAME" inputType="text" style="" value="소분류명"
+								width="150">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_QUERYSEQ" inputType="text" style="" value="순서"
+								width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD2" inputType="text" style="" value="코드2"
+								width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD2NAME" inputType="text" style="" value="코드명2"
+								width="150">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD3" inputType="text" style="" value="코드3"
+								width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD3NAME" inputType="text" style="" value="코드명3"
+								width="150">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD4" inputType="text" style="" value="코드4"
+								width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD4NAME" inputType="text" style="" value="코드명4"
+								width="150">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD5" inputType="text" style="" value="코드5"
+								width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD5NAME" inputType="text" style="" value="코드명5"
+								width="150">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD6" inputType="text" style="" value="코드6"
+								width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_CD6NAME" inputType="text" style="" value="코드명6"
+								width="150">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_RMK" inputType="text" style="" value="비고"
+								width="200">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column1" inputType="text" removeBorderStyle="false"
+								style="" value="사용여부" width="100">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="H_MODEMPNO" inputType="text" style="" value="등록자"
+								width="150">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column2" inputType="text" removeBorderStyle="false"
+								style="" value="삭제" width="100">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody id="gBody4" style="">
+						<w2:row id="row5" style="">
+							<!-- <w2:column blockSelect="false" displayMode="label" id="chk" inputType="checkbox" style="" width="40" checkboxLabel="선택"></w2:column> -->
+							<w2:column blockSelect="false" id="cdInd" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd" inputType="text" width="171" style="" readOnly="true"></w2:column>
+							<w2:column blockSelect="false" id="cdName" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="querySeq" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd2" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd2Name" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd3" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd3Name" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd4" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd4Name" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd5" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd5Name" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd6" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="cd6Name" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" id="rmk" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" checkboxLabel="선택" displayMode="label" id="useYn" inputType="checkbox"
+								removeBorderStyle="false" style="" value="" width="100" valueType="other" trueValue="Y" escapeFormatter="" falseValue="N"
+								defaultValue="N">
+							</w2:column>
+							<w2:column blockSelect="false" id="modEmpNo" inputType="text" width="171" style=""></w2:column>
+							<w2:column blockSelect="false" checkboxLabel="선택" displayMode="label" id="delYn" inputType="checkbox"
+								removeBorderStyle="false" style="" value="" width="100" valueType="other" trueValue="Y" escapeFormatter="" falseValue="N"
+								defaultValue="N">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group class="btn-area" id="" style="">
+				<xf:trigger class="btn_cm btn-blue" id="btn_saveGrp" style="" type="button" ev:onclick="scwin.btn_saveGrp_onclick">
+						<xf:label><![CDATA[저장]]></xf:label>
+					</xf:trigger>
+			</xf:group>
+
+		</xf:group>
+	</body>
+</html>

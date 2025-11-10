@@ -1,0 +1,66 @@
+mybatis:
+  mapper-locations: classpath:**/*mapper/*.xml
+  configuration:
+    default-executor-type: REUSE
+    default-fetch-size: 200
+    default-statement-timeout: 600
+    map-underscore-to-camel-case: true
+    jdbc-type-for-null: VARCHAR
+    default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler
+    cache-enabled: false
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 콘솔에 쿼리 출력
+
+logging:
+  level:
+    # MyBatis와 관련된 로그
+    org.mybatis: INFO
+    org.apache.ibatis: INFO
+    org.apache.ibatis.executor.statement: INFO
+    org.apache.ibatis.executor.resultset: OFF   
+
+    # log4jdbc 관련 로그
+    net.sf.log4jdbc: INFO
+    jdbc.spyloger.name: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile:
+        - test
+        - local
+  datasource:
+#    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+#    url: jdbc:log4jdbc:sqlserver://128.5.0.195:1433;databaseName=PPCONT_DEV;encrypt=true;trustServerCertificate=true;
+    url: jdbc:log4jdbc:sqlserver://etdr-krc-dev-sqlmi-db01.51b9fd87f34c.database.windows.net;databaseName=CONT_DEV;encrypt=true;trustServerCertificate=true;
+    username: azureadmin
+    password: kdetdrQaz12#wsx!@
+
+    hikari:
+      connection-timeout: 30000 # 30sec
+      maximum-pool-size: 50
+      max-lifetime: 1800000 # 30min
+      pool-name: HikariCP
+      read-only: false
+      connection-test-query: SELECT 1
+
+
+---
+spring:
+  config:
+    activate:
+      on-profile:
+        - prod
+  datasource:
+    driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+    url: jdbc:log4jdbc:sqlserver://etdr-krc-prod-sqlmi-db01.612cec4b7954.database.windows.net;databaseName=EC_PROD;encrypt=true;trustServerCertificate=true;
+    username: azureadmin
+    password: kdetdrQaz12#wsx!@
+    hikari:
+      connection-timeout: 30000 # 30sec
+      maximum-pool-size: 50
+      max-lifetime: 1800000 # 30min
+      pool-name: HikariCP
+      read-only: false
+      connection-test-query: SELECT 1

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head meta_programId="BM001M01" meta_programName="코드 관리" meta_programDesc="공통코드를 관리하는 화면" meta_date="2021.02.25">
+		<w2:type>COMPONENT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map"></w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbm_boardDtl" ref='data:json,dma_search' target='data:json,["dma_boardDetail","dlt_boardFileList","dlt_boardRelpyList","dma_boardPrevNext","dlt_boardReceptionList"]' action="/board/getBoardDetail" method="post"
+				mediatype="application/json" encoding="UTF-8" instance="" replace="" errorHandler="" customHandler="" mode="asynchronous" processMsg="조회중입니다."
+				ev:submit="" ev:submitdone="scwin.sbm_boardDtl_submitdone" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<w2:layoutInfo></w2:layoutInfo>
+		<w2:publicInfo method=""></w2:publicInfo>
+
+		<script type="text/javascript" lazy="false"><![CDATA[
+/**
+ * 초기 스크립트 수행 함수 정의
+ */
+scwin.onpageload = function () {
+	
+};
+
+
+/**
+ * 닫기
+ */
+scwin.btn_close_onclick = function(e) {
+	com.win.closePopup();
+};
+
+]]></script>
+		<style type="text/css"><![CDATA[
+		
+		.right-type div{ background:#f2f2f2 !important; }
+		 ]]></style>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+		<xf:group adaptiveThreshold="" class="pop_contents" id="" style="">
+			<xf:group id="" class="popup-head">
+				<xf:group style="" id="" class="title">
+					<xf:group id="" class="tit">
+						<w2:textbox tagname="strong" style="" id="" label="설문조사" ref=""></w2:textbox>
+					</xf:group>
+
+				</xf:group>
+				<xf:group class="" id="" style="">
+					<xf:trigger class="btn-popup-close" id="btn_close" style="" type="button" ev:onclick="scwin.btn_close_onclick">
+						<xf:label><![CDATA[닫기]]></xf:label>
+					</xf:trigger>
+				</xf:group>
+			</xf:group>
+			<xf:group style="" id="" class="board-head">
+				<w2:textbox tagname="p" style="" id="" label="영업관리팀" class="label3" ref=""></w2:textbox>
+				<w2:textbox tagname="h2" style="" id="" label="경동 CF에 어울리는 모델 설문조사" class="subj" ref=""></w2:textbox>
+				<xf:group class="etc" id="" style="">
+					<xf:group class="left" id="">
+						<xf:group class="" id="" style="" tagname="div">
+							<w2:textbox id="" label="경동 나비엔 차기 광고모델 적합조사 입니다." ref="" style="" tagname="span"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group class="right" id="" style="">
+						<xf:group class="" id="" tagname="div">
+							<xf:image id="" src="/cm/images/common/ico_time.svg" style="margin-right:4px;"></xf:image>
+							<w2:textbox id="" label="2025-03-24 ~ 종료 시간 없음" ref="" style="" tagname="span"></w2:textbox>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+
+			<xf:group tagname="div" style="" class="board-view">
+				<w2:attributes>
+					<w2:colspan>4</w2:colspan>
+				</w2:attributes>
+
+				<xf:group class="survey-wrap" id="" style="">
+					<xf:group class="shead" id="" style="">
+
+
+						<w2:textbox id="" label="Survey" ref="" style="" tagname="h3"></w2:textbox>
+					</xf:group>
+					<xf:group class="sbody" id="" style="">
+						<xf:group class="title" id="" style="">
+							<xf:group class="flex" id="">
+								<w2:textbox class="ans" id="" label="주관식" ref="" style="" tagname="em"></w2:textbox>
+								<w2:textbox id="" label="1. 경동 나비엔의 공고모델로 적합한 사람은?" ref="" style="" tagname="h4"></w2:textbox>
+							</xf:group>
+							<w2:textbox id="" label="* 답변필수" ref="" style="" tagname="small"></w2:textbox>
+						</xf:group>
+						<xf:group class="" id="" style="margin-bottom:40px;">
+							<xf:textarea id="" style="width:100%;height:120px;" placeholder="참여자의 답변 입력란( 최대 2000자)"></xf:textarea>
+						</xf:group>
+						<xf:group class="title" id="" style="">
+							<xf:group class="flex" id="">
+								<w2:textbox class="ans" id="" label="주관식" ref="" style="" tagname="em"></w2:textbox>
+								<w2:textbox id="" label="2. 경동 나비엔의 현재 모델 이름은?" ref="" style="" tagname="h4"></w2:textbox>
+							</xf:group>
+							<w2:textbox id="" label="* 답변필수" ref="" style="" tagname="small"></w2:textbox>
+						</xf:group><xf:group class="" id="" style="margin-bottom:40px;">
+							<xf:textarea id="" placeholder="참여자의 답변 입력란( 최대 2000자)" style="width:100%;height:120px;"></xf:textarea>
+						</xf:group>
+
+						
+					</xf:group>
+				</xf:group>
+				
+			</xf:group>
+
+			<xf:group class="btn-area right" id="" style="margin-bottom:40px;">
+				<xf:trigger class="btn_cm btn-blue " id="" style="" type="button">
+					<xf:label><![CDATA[제출]]></xf:label>
+				</xf:trigger>
+			</xf:group>
+		</xf:group>
+
+	</body>
+</html>

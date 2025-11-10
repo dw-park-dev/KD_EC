@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare" xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="dlt_dataList1" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="col1" name="업체코드" dataType="text"></w2:column>
+						<w2:column id="col2" name="업체명" dataType="text"></w2:column>
+						<w2:column id="col3" name="열람수" dataType="text"></w2:column>
+						<w2:column id="col4" name="열람일" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true">
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+						<w2:row>
+							<col1><![CDATA[18317]]></col1>
+							<col2><![CDATA[용산대리점]]></col2>
+							<col3><![CDATA[12]]></col3>
+							<col4><![CDATA[2025.01.23]]></col4>
+						</w2:row>
+					</w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[scwin.btn_cancel_onclick = function () {
+	com.win.closePopup();
+};
+
+scwin.btn_trigger1_onclick = function(e) {
+	com.win.closePopup();
+};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload">
+    <xf:group id="" class="pop_contents title-on">
+    	<xf:group style="" tagname="div" class="search-box1">
+
+    		<xf:group id="" class="box">
+    			<xf:group tagname="div" style="" class="">
+    				<w2:attributes>
+    					<w2:colspan>3</w2:colspan>
+    				</w2:attributes>
+    				<xf:select1 submenuSize="auto" ref="" appearance="minimal" disabledClass="w2selectbox_disabled" chooseOption=""
+    					style="width:120px;" disabled="false" id="" allOption="" direction="auto">
+    					<xf:choices>
+    						<xf:item>
+    							<xf:label><![CDATA[업체코드]]></xf:label>
+    							<xf:value><![CDATA[]]></xf:value>
+    						</xf:item>
+    						<xf:item>
+    							<xf:label><![CDATA[열람일]]></xf:label>
+    							<xf:value><![CDATA[]]></xf:value>
+    						</xf:item>
+    					</xf:choices>
+    				</xf:select1>
+    			</xf:group>
+    			<xf:group tagname="div" style="flex:1;" class="">
+    				<w2:attributes>
+    					<w2:colspan>3</w2:colspan>
+    				</w2:attributes>
+    				<xf:input style="width:100%;" id=""></xf:input>
+    			</xf:group>
+    			<xf:group tagname="div" style="" class="">
+    				<xf:trigger disabled="" style="" id="" type="button" class="btn_cm sch">
+    					<xf:label><![CDATA[검색]]></xf:label>
+    				</xf:trigger>
+    			</xf:group>
+    		</xf:group>
+    		
+    	</xf:group>
+    	<xf:group class="" id="" style="">
+    			<w2:gridView autoFit="allColumn" checkAllType="false" class="" dataList="data:dlt_dataList1" defaultCellHeight="46" id=""
+    				oddEvenColorDisplay="false" rowMouseOver="false" style="min-height:100px;" visibleRowNum="10" readOnly="true">
+    				<w2:caption style="" id="caption1" value="this is a grid caption."></w2:caption>
+    				<w2:header style="" id="header1">
+    					<w2:row style="" id="row1">
+    						<w2:column width="70" inputType="text" style="" id="column4" value="업체코드" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column3" value="업체명" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column2" value="열람수" displayMode="label"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="column1" value="열람일" displayMode="label"></w2:column>
+    					</w2:row>
+    				</w2:header>
+    				<w2:gBody style="" id="gBody1">
+    					<w2:row style="" id="row2">
+    						<w2:column width="70" inputType="text" style="" id="col1" value="" displayMode="label" readOnly="true"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="col2" value="" displayMode="label" readOnly="true"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="col3" value="" displayMode="label" readOnly="true"></w2:column>
+    						<w2:column width="70" inputType="text" style="" id="col4" value="" displayMode="label" readOnly="true"></w2:column>
+    					</w2:row>
+    				</w2:gBody>
+    			</w2:gridView>
+    	</xf:group>
+
+    	
+    </xf:group>
+	</body>
+</html>
